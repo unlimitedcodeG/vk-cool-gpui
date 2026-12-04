@@ -1,0 +1,8 @@
+{
+  "native_dependency_count": 480,
+  "webview_or_tauri_dependencies": [],
+  "ui_crate": "gpui-kit 0.12.0",
+  "video_default": "ffmpeg external child process",
+  "video_optional": "Windows Media Foundation",
+  "usb_default": "preview only; no open/claim"
+}

@@ -1,0 +1,33 @@
+   Compiling vk-cool-gpui v0.1.0 (D:\skPj\VKCooler\vk-cool-gpui)
+    Finished `release` profile [optimized] target(s) in 29.93s
+     Running unittests src\lib.rs (target\release\build\vk-cool-gpui/35e3b16023ff8381\out\vk_cool_gpui-35e3b16023ff8381.exe)
+
+running 25 tests
+test benchmark::tests::cached_hud_matches_fresh_render_and_invalidates_for_telemetry_and_flags ... ok
+test benchmark::tests::default_decoder_is_ffmpeg_and_old_configs_remain_compatible ... ok
+test benchmark::tests::ffmpeg_streaming_decodes_native_sizes_and_reports_bad_input ... ok
+test benchmark::tests::h264_mp4_decodes_at_24_and_resamples_to_30 ... ok
+test benchmark::tests::image_and_gif_use_native_dimensions ... ok
+test benchmark::tests::invalid_video_fails_without_external_process ... ok
+test compositor::native_tests::changing_one_panel_preserves_the_other_animation_cache_and_position ... ok
+test compositor::native_tests::different_images_render_independently_and_round_trip_in_config ... ok
+test compositor::native_tests::media_cover_targets_rectangular_pixels_without_borders ... ok
+test compositor::native_tests::missing_media_falls_back_only_for_the_affected_display ... ok
+test compositor::native_tests::native_render_and_preview_use_each_panels_dimensions ... ok
+test compositor::native_tests::oriented_renderer_sends_native_wire_dimensions_and_previews_upright_content ... ok
+test compositor::native_tests::renderer_bank_keeps_separate_native_buffers ... ok
+test display_geometry::tests::all_quarter_turns_preserve_labelled_non_square_pixels ... ok
+test display_geometry::tests::mounted_vk03_is_landscape_but_portrait_and_reverse_are_selectable ... ok
+test display_geometry::tests::orientation_is_per_display_and_old_configs_can_default_to_auto ... ok
+test engine::tests::preview_start_never_opens_usb_and_keeps_two_native_sizes ... ok
+test engine::tests::settings_namespace_is_independent ... ok
+test ms9132::tests::black_screen_diag ... ignored, exclusive access to attached MS9132 panels
+test ms9132::tests::detects_distinct_panels_sharing_vid_pid ... ok
+test ms9132::tests::endpoint_stays_associated_with_video_interface ... ok
+test ms9132::tests::native_pixels_fill_entire_wire_frame_without_letterboxing ... ok
+test ms9132::tests::non_multiple_of_16_width_is_encoded_in_header ... ok
+test usb_display::tests::success_on_one_screen_does_not_erase_another_screens_error ... ok
+test usb_display::tests::usb_diag ... ignored, requires explicit exclusive USB access; never run in ordinary checks
+
+test result: ok. 23 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 1.87s
+

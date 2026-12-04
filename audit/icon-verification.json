@@ -1,0 +1,19 @@
+{
+  "icon.ico": {
+    "same_as_original": true,
+    "sha256": "f95752920aa6bb6a0ac342c0540963cd904494219f8aa3ed464c383c592043d8"
+  },
+  "icon.png": {
+    "same_as_original": true,
+    "sha256": "bf340b3fa9a6e3d78f0fb1635bfc5166ed9e069d38de50e069c62d6705a8f46f"
+  },
+  "tray.png": {
+    "same_as_original": true,
+    "sha256": "74008cd38e97e34e25009c24344e395ba12632b25c01a30270eb72135b92520b"
+  },
+  "exe": {
+    "embedded_original_icon_images": 7,
+    "resource_group": 1,
+    "bytes": 25639936
+  }
+}

@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VK-Cool Lite</title>
+  <style>
+    :root {
+      --bg: #f3f5f8;
+      --surface: #ffffff;
+      --subtle: #f8fafc;
+      --inset: #eef2f6;
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.14);
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.1);
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.1);
+      --rose: #e11d48;
+      --rose-soft: rgba(225, 29, 72, 0.1);
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --muted: #64748b;
+      --sans: "Inter", "Segoe UI Variable", "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;
+      --mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03);
+      --shadow-lcd: 0 12px 28px -6px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; user-select: none; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 13px;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      zoom: var(--ui-scale, 1);
+      height: calc(100vh / var(--ui-scale, 1));
+      width: calc(100vw / var(--ui-scale, 1));
+    }
+
+    /* Topbar */
+    .topbar {
+      height: 48px;
+      padding: 0 20px;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .topbar-inner {
+      width: 100%;
+      max-width: 1120px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .brand-logo {
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-logo svg {
+      width: 22px;
+      height: 22px;
+      display: block;
+    }
+    .brand-name {
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: -0.02em;
+    }
+    .res-chip {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--inset);
+      color: var(--text-secondary);
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sync-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--muted);
+      transition: opacity 0.15s ease;
+    }
+    .spinner {
+      width: 12px;
+      height: 12px;
+      border: 2px solid rgba(2, 132, 199, 0.2);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+    .sync-status.busy .spinner { display: inline-block; }
+    .sync-status.busy { color: var(--accent); font-weight: 500; }
+    .sync-status.error { color: var(--rose); font-weight: 500; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .dev-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      box-shadow: var(--shadow-sm);
+    }
+    .dev-led {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--muted);
+    }
+    .dev-led.on { background: var(--emerald); box-shadow: 0 0 0 3px var(--emerald-soft); }
+    .dev-led.off { background: var(--rose); box-shadow: 0 0 0 3px var(--rose-soft); }
+
+    /* Centered Responsive Workspace (fluid across 960x640 up to 4K fullscreen) */
+    .workspace {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 20px;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .main {
+      width: 100%;
+      max-width: 1120px;
+      height: 100%;
+      max-height: 640px;
+      display: grid;
+      grid-template-columns: minmax(388px, 41%) 1fr;
+      gap: 16px;
+      min-height: 0;
+    }
+
+    /* Left Column: Preview + Hardware Controls */
+    .left-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 0;
+    }
+
+    .stage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .stage-head {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px;
+      font-size: 11px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .stage-label {
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .stage-meta {
+      font-family: var(--mono);
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--inset);
+      color: var(--text-secondary);
+    }
+
+    .dropzone.disabled { opacity: .55; pointer-events: none; }
+    .theme-btn:disabled { opacity: .55; cursor: default; }
+    .orientation-row { width: 100%; display: flex; align-items: center; gap: 8px; flex-shrink: 0; padding: 0 4px; font-size: 11px; color: var(--text-secondary); }
+    #orientation-select { padding: 5px 8px; color: var(--text-secondary); background: var(--inset); border: 1px solid var(--border); border-radius: 7px; font-size: 11px; }
+    #orientation-hint { margin-left: auto; font-family: var(--mono); font-size: 10px; color: var(--muted); }
+    #screen-select {
+      min-width: 0; max-width: 70%; padding: 5px 8px;
+      color: var(--text-secondary); background: var(--inset);
+      border: 1px solid var(--border); border-radius: 7px; font-size: 11px;
+    }
+    .preview-area { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    #preview-empty { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: #94a3b8; font-size: 12px; }
+    #preview-empty[hidden] { display: none; }
+    /* The bezel follows the selected device's real aspect ratio. */
+    .lcd-bezel {
+      position: relative;
+      height: 180px;
+      width: 180px;
+      flex-shrink: 0;
+      box-sizing: content-box;
+      max-width: 100%;
+      padding: 7px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #ffffff, #e2e8f0);
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      box-shadow: var(--shadow-lcd);
+    }
+
+    .lcd-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #0f172a;
+      container-type: size;
+    }
+
+    .lcd-media {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Live HUD Preview matching Rust compositor (container-scaled so fullscreen stays proportional) */
+    .hud-layer {
+      position: absolute;
+      inset: 0;
+      padding: 4.6cqmin;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .hud-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 2.6cqmin;
+    }
+
+    .hud-pill {
+      padding: 1.7cqmin 3.4cqmin;
+      border-radius: 3.2cqmin;
+      font-family: var(--mono);
+      font-size: 3.7cqmin;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.7cqmin;
+      line-height: 1.15;
+      transition: background 0.15s, color 0.15s;
+    }
+    .hud-pill-sub {
+      font-size: 3.2cqmin;
+      font-weight: 600;
+    }
+    .hud-layer.dark-hud .hud-pill {
+      background: rgba(10, 15, 26, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .hud-layer.dark-hud .hud-pill.cpu { color: #38bdf8; }
+    .hud-layer.dark-hud .hud-pill.gpu { color: #34d399; }
+    .hud-layer.dark-hud .hud-pill.ram { color: #a78bfa; }
+    .hud-layer.dark-hud .hud-pill-sub { color: #cbd5e1; }
+
+    .hud-layer.light-hud .hud-pill {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+    .hud-layer.light-hud .hud-pill.cpu { color: #0284c7; }
+    .hud-layer.light-hud .hud-pill.gpu { color: #059669; }
+    .hud-layer.light-hud .hud-pill.ram { color: #6366f1; }
+    .hud-layer.light-hud .hud-pill-sub { color: #334155; }
+
+    .hud-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: auto 0;
+    }
+    .hud-center-clock {
+      font-family: var(--mono);
+      font-size: 20.5cqmin;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .hud-center-date {
+      margin-top: 2cqmin;
+      font-family: var(--mono);
+      font-size: 4.3cqmin;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+    .hud-layer.dark-hud .hud-center-clock { color: #f8fafc; }
+    .hud-layer.dark-hud .hud-center-date { color: #94a3b8; }
+    .hud-layer.light-hud .hud-center-clock { color: #0f172a; }
+    .hud-layer.light-hud .hud-center-date { color: #475569; }
+
+    .hud-bottom {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 2.5cqmin;
+    }
+    .hud-bottom-clock {
+      padding: 1.8cqmin 5.2cqmin;
+      border-radius: 3.8cqmin;
+      font-family: var(--mono);
+      font-size: 8.2cqmin;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      background: rgba(10, 15, 26, 0.82);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .hud-bottom-ram {
+      padding: 1.8cqmin 3.8cqmin;
+      border-radius: 3.6cqmin;
+      font-family: var(--mono);
+      font-size: 4.4cqmin;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .hud-layer.dark-hud .hud-bottom-ram {
+      background: rgba(10, 15, 26, 0.82);
+      color: #a78bfa;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .hud-layer.light-hud .hud-bottom-ram {
+      background: rgba(255, 255, 255, 0.9);
+      color: #6366f1;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    /* Output controls */
+    .ctrl-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .ctrl-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .ctrl-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      min-width: 44px;
+    }
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+      margin: 0;
+    }
+    .ctrl-val {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      min-width: 34px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .seg {
+      display: flex;
+      background: var(--inset);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Right Column */
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .card-sub {
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    /* Builtin Theme Picker (3x2 compact grid: 4 bright light + 2 dark) */
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .theme-btn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 8px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+    }
+    .theme-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface);
+    }
+    .theme-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .swatch {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+    }
+    .swatch.glacier { background: linear-gradient(135deg, #ffffff 45%, #bae6fd 100%); }
+    .swatch.daylight { background: linear-gradient(135deg, #fdfcf8 60%, #fecaca 100%); }
+    .swatch.sky { background: linear-gradient(135deg, #e0f2fe, #38bdf8); }
+    .swatch.mint { background: linear-gradient(135deg, #ecfdf5, #6ee7b7); }
+    .swatch.aurora { background: linear-gradient(135deg, #0b1222, #14b8a6 55%, #818cf8); }
+    .swatch.precision { background: radial-gradient(circle, #1e293b 35%, #0f172a 100%); }
+
+    .theme-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .theme-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .theme-desc {
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    /* Unified Media Dropzone */
+    .dropzone {
+      border: 1.5px dashed rgba(15, 23, 42, 0.14);
+      background: var(--subtle);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .media-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+    .kind-chip {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--surface);
+      color: var(--accent);
+      border: 1px solid rgba(2, 132, 199, 0.25);
+      flex-shrink: 0;
+    }
+    .file-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .pick-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Telemetry switches (compact 2-column grid — zero scrollbar even with 11 toggles) */
+    .telemetry-card {
+      flex: 1;
+      min-height: 0;
+      justify-content: flex-start;
+      gap: 10px;
+    }
+    .toggle-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 12px;
+    }
+    .t-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 7px;
+      border-radius: 8px;
+      transition: background 0.12s ease;
+      gap: 6px;
+    }
+    .t-row:hover { background: var(--subtle); }
+    .t-row.full-row {
+      grid-column: 1 / -1;
+      margin-top: 2px;
+      padding-top: 7px;
+      border-top: 1px solid var(--border);
+      border-radius: 0 0 8px 8px;
+    }
+    .t-name {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .t-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .live-val {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .live-val.muted { color: var(--muted); font-weight: 400; }
+
+    .btn-mini {
+      border: 1px solid rgba(2, 132, 199, 0.28);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .btn-mini:hover { background: rgba(2, 132, 199, 0.18); }
+
+    /* iOS / macOS crisp switch */
+    .switch {
+      position: relative;
+      width: 36px;
+      height: 20px;
+      display: inline-block;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #cbd5e1;
+      border-radius: 999px;
+      transition: 0.18s ease;
+    }
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      left: 2px;
+      top: 2px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.2);
+      transition: 0.18s ease;
+    }
+    .switch input:checked + .slider { background: var(--accent); }
+    .switch input:checked + .slider::before { transform: translateX(16px); }
+
+    /* Footer */
+    .footer-note {
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span class="brand-logo" id="brand-logo" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+              <defs>
+                <linearGradient id="vkBrandBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#1E293B"/>
+                  <stop offset="100%" stop-color="#0B1220"/>
+                </linearGradient>
+              </defs>
+              <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#vkBrandBg)"/>
+              <rect x="13" y="13" width="230" height="230" rx="51" fill="none" stroke="#38BDF8" stroke-opacity="0.34" stroke-width="8"/>
+              <path d="M52 72 L96 186 L138 72" fill="none" stroke="#38BDF8" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M198 74 L146 128 L200 184" fill="none" stroke="#FFFFFF" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-name">VK-Cool Lite</span>
+          <span class="res-chip" id="resolution-chip">待识别</span>
+        </div>
+        <div class="top-right">
+          <div class="sync-status" id="sync-status">
+            <span class="spinner"></span>
+            <span id="sync-text">已同步</span>
+          </div>
+          <div class="dev-pill">
+            <span class="dev-led" id="dev-led"></span>
+            <span id="dev-text">连接中...</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="workspace">
+    <main class="main">
+      <!-- Native framebuffer preview and display controls -->
+      <section class="left-col">
+        <div class="stage-card">
+          <div class="stage-head">
+            <label class="stage-label" for="screen-select">屏幕预览</label>
+            <select id="screen-select" aria-label="选择预览屏幕" disabled><option>等待连接屏幕</option></select>
+            <span class="stage-meta" id="stage-meta">STATIC</span>
+          </div>
+
+          <div class="orientation-row">
+            <label for="orientation-select">显示方向</label>
+            <select id="orientation-select" aria-label="当前屏幕显示方向" title="调整实体屏幕的显示方向；安装方向不同可手动切换" disabled>
+              <option value="auto">自动（按型号）</option>
+              <option value="landscape">横屏</option>
+              <option value="portrait">竖屏</option>
+              <option value="landscape_flipped">横屏（反向）</option>
+              <option value="portrait_flipped">竖屏（反向）</option>
+            </select>
+            <span id="orientation-hint">等待连接</span>
+          </div>
+
+          <div class="preview-area" id="preview-area">
+            <div class="lcd-bezel" id="lcd-bezel">
+              <div class="lcd-screen" id="lcd-screen">
+                <canvas class="lcd-media" id="preview-canvas" style="display:none"></canvas>
+                <span id="preview-empty">等待连接屏幕</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ctrl-card">
+          <div class="ctrl-row">
+            <span class="ctrl-label">亮度</span>
+            <input type="range" id="brightness-range" min="10" max="100" value="88" />
+            <span class="ctrl-val" id="brightness-val">88%</span>
+          </div>
+          <div class="ctrl-row">
+            <span class="ctrl-label">帧率</span>
+            <div class="seg" id="fps-seg">
+              <button class="seg-btn" data-fps="0">静态</button>
+              <button class="seg-btn" data-fps="15">15</button>
+              <button class="seg-btn active" data-fps="24">24</button>
+              <button class="seg-btn" data-fps="30">30</button>
+              <button class="seg-btn" data-fps="60">60</button>
+            </div>
+          </div>
+          <div class="ctrl-row">
+            <span class="ctrl-label" style="min-width:60px">屏幕输出</span>
+            <span class="card-sub" id="push-state-label" style="flex:1;text-align:right;margin-right:4px">推流中</span>
+            <label class="switch" title="开启或暂停向水冷屏幕推送画面">
+              <input type="checkbox" id="push-toggle" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Builtin Themes + Unified Dropzone + Live Telemetry -->
+      <section class="right-col">
+        <div class="card">
+          <div class="card-title">
+            <span>内置主题与自定义媒体</span>
+            <span class="card-sub" id="media-target-label" aria-live="polite">请先连接并选择屏幕</span>
+          </div>
+
+          <div class="theme-grid" id="theme-grid">
+            <button class="theme-btn active" data-theme="glacier">
+              <span class="swatch glacier"></span>
+              <span class="theme-meta">
+                <span class="theme-name">冰川指针</span>
+                <span class="theme-desc">亮白 · 橙秒针</span>
+              </span>
+            </button>
+            <button class="theme-btn" data-theme="daylight">
+              <span class="swatch daylight"></span>
+              <span class="theme-meta">
+                <span class="theme-name">晨曦极简</span>
+                <span class="theme-desc">暖白 · 红扫秒</span>
+              </span>
+            </button>
+            <button class="theme-btn" data-theme="sky">
+              <span class="swatch sky"></span>
+              <span class="theme-meta">
+                <span class="theme-name">晴空仪表</span>
+                <span class="theme-desc">天蓝 · 亮环秒</span>
+              </span>
+            </button>
+            <button class="theme-btn" data-theme="mint">
+              <span class="swatch mint"></span>
+              <span class="theme-meta">
+                <span class="theme-name">薄荷青瓷</span>
+                <span class="theme-desc">清新 · 绿秒针</span>
+              </span>
+            </button>
+            <button class="theme-btn" data-theme="aurora">
+              <span class="swatch aurora"></span>
+              <span class="theme-meta">
+                <span class="theme-name">极光扫秒</span>
+                <span class="theme-desc">深蓝 · 霓虹环</span>
+              </span>
+            </button>
+            <button class="theme-btn" data-theme="precision">
+              <span class="swatch precision"></span>
+              <span class="theme-meta">
+                <span class="theme-name">机械表盘</span>
+                <span class="theme-desc">深灰 · 红秒针</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="dropzone" id="dropzone">
+            <div class="media-info">
+              <span class="kind-chip" id="kind-chip">BUILTIN</span>
+              <span class="file-label" id="file-label">拖入或选择 MP4 / GIF / PNG / JPG</span>
+            </div>
+            <span class="pick-tag">浏览文件</span>
+          </div>
+        </div>
+
+        <div class="card telemetry-card">
+          <div class="card-title">
+            <span>信息监控叠加</span>
+            <span class="card-sub">原生直读 · 实时同步</span>
+          </div>
+          <div class="toggle-grid">
+            <div class="t-row">
+              <span class="t-name">CPU 温度</span>
+              <div class="t-right">
+                <span class="live-val muted" id="val-cpu-temp">--°C</span>
+                <button class="btn-mini" id="admin-btn" style="display:none" title="以管理员重启以读取 CPU 温度与功耗">提权</button>
+                <label class="switch"><input type="checkbox" id="sw-cpu-temp" checked /><span class="slider"></span></label>
+              </div>
+            </div>
+            <div class="t-row">
+              <span class="t-name">GPU 温度</span>
+              <div class="t-right">
+                <span class="live-val" id="val-gpu-temp">--°C</span>
+                <label class="switch"><input type="checkbox" id="sw-gpu-temp" checked /><span class="slider"></span></label>
+              </div>
+            </div>
+
+            <div class="t-row">
+              <span class="t-name">CPU 占用</span>
+              <div class="t-right">
+                <span class="live-val" id="val-cpu-usage">--%</span>
+                <label class="switch"><input type="checkbox" id="sw-cpu-usage" checked /><span class="slider"></span></label>
+              </div>
+            </div>
+            <div class="t-row">
+              <span class="t-name">GPU 占用</span>
+              <div class="t-right">
+                <span class="live-val" id="val-gpu-usage">--%</span>
+                <label class="switch"><input type="checkbox" id="sw-gpu-usage" /><span class="slider"></span></label>
+              </div>
+            </div>
+
+            <div class="t-row">
+              <span class="t-name">CPU 功耗</span>
+              <div class="t-right">
+                <span class="live-val muted" id="val-cpu-power">--W</span>
+                <label class="switch"><input type="checkbox" id="sw-cpu-power" /><span class="slider"></span></label>
+              </div>
+            </div>
+            <div class="t-row">
+              <span class="t-name">GPU 功耗</span>
+              <div class="t-right">
+                <span class="live-val muted" id="val-gpu-power">--W</span>
+                <label class="switch"><input type="checkbox" id="sw-gpu-power" /><span class="slider"></span></label>
+              </div>
+            </div>
+
+            <div class="t-row">
+              <span class="t-name">CPU 频率</span>
+              <div class="t-right">
+                <span class="live-val muted" id="val-cpu-freq">--G</span>
+                <label class="switch"><input type="checkbox" id="sw-cpu-freq" /><span class="slider"></span></label>
+              </div>
+            </div>
+            <div class="t-row">
+              <span class="t-name">GPU 频率</span>
+              <div class="t-right">
+                <span class="live-val muted" id="val-gpu-freq">--M</span>
+                <label class="switch"><input type="checkbox" id="sw-gpu-freq" /><span class="slider"></span></label>
+              </div>
+            </div>
+
+            <div class="t-row">
+              <span class="t-name">内存占用</span>
+              <div class="t-right">
+                <span class="live-val" id="val-ram-usage">--%</span>
+                <label class="switch"><input type="checkbox" id="sw-ram-usage" /><span class="slider"></span></label>
+              </div>
+            </div>
+            <div class="t-row">
+              <span class="t-name">时钟日期</span>
+              <div class="t-right">
+                <span class="live-val" id="val-clock">--:--</span>
+                <label class="switch"><input type="checkbox" id="sw-clock" checked /><span class="slider"></span></label>
+              </div>
+            </div>
+
+            <div class="t-row full-row">
+              <span class="t-name">红蓝通道校准 (RGB / BGR)</span>
+              <div class="t-right">
+                <label class="switch"><input type="checkbox" id="sw-swap-rb" /><span class="slider"></span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-note">
+          <span>关闭窗口自动销毁界面，仅留托盘后台低功耗运行</span>
+          <span id="cache-meta">缓存 1 帧</span>
+        </div>
+      </section>
+    </main>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

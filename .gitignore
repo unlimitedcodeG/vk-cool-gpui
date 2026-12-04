@@ -1,0 +1,11 @@
+/target/
+/audit/local-config.json
+/audit/*.exe
+/audit/dependencies.json
+/tools/ffmpeg/
+/dist/
+/benchmarks/tauri-baseline/node_modules/
+/benchmarks/tauri-baseline/src-tauri/target/
+/benchmarks/results/profiles/
+**/__pycache__/
+*.pyc

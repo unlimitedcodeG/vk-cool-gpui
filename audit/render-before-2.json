@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "mode": "headless_no_usb_fixed_telemetry",
+  "build": "release",
+  "timestamp": "2026-12-03T08:42:11.660880100+00:00",
+  "cases": [
+    {
+      "case": "320x240",
+      "samples": 500,
+      "warmup_frames": 50,
+      "prepare_ms": 0.5402,
+      "compose": {
+        "mean_ms": 0.43522100000000075,
+        "p50_ms": 0.4323,
+        "p95_ms": 0.4548,
+        "p99_ms": 0.4843
+      },
+      "compose_rotate_preview": {
+        "mean_ms": 0.6336070000000003,
+        "p50_ms": 0.6292,
+        "p95_ms": 0.6592,
+        "p99_ms": 0.6956
+      }
+    },
+    {
+      "case": "960x360_rotated",
+      "samples": 500,
+      "warmup_frames": 50,
+      "prepare_ms": 1.2684,
+      "compose": {
+        "mean_ms": 2.189141999999998,
+        "p50_ms": 2.1816999999999998,
+        "p95_ms": 2.4108,
+        "p99_ms": 2.5175
+      },
+      "compose_rotate_preview": {
+        "mean_ms": 2.611090200000001,
+        "p50_ms": 2.6083,
+        "p95_ms": 2.8463999999999996,
+        "p99_ms": 2.9705999999999997
+      }
+    },
+    {
+      "case": "two_displays",
+      "samples": 500,
+      "warmup_frames": 50,
+      "prepare_ms": 1.732,
+      "compose": {
+        "mean_ms": 2.63693,
+        "p50_ms": 2.6323000000000003,
+        "p95_ms": 2.8991,
+        "p99_ms": 3.485
+      },
+      "compose_rotate_preview": {
+        "mean_ms": 3.270832000000002,
+        "p50_ms": 3.261,
+        "p95_ms": 3.6,
+        "p99_ms": 3.9439999999999995
+      }
+    }
+  ]
+}

@@ -1,0 +1,6616 @@
+{
+  "kind": "tauri",
+  "scenario": "gif",
+  "repeat": 3,
+  "startup_ms": 452.99880000038684,
+  "startup_private_mib_peak": 313.52734375,
+  "cpu_one_core_percent": 21.10527647086733,
+  "cpu_machine_percent": 0.6595398897146041,
+  "private_mib_mean": 341.8118963068182,
+  "private_mib_peak": 379.171875,
+  "working_set_mib_mean": 446.95589488636364,
+  "process_count_max": 7,
+  "duration_s": 11.99344629999996,
+  "raw": [
+    {
+      "t": 0.008433400000285474,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56807424,
+          "cpu_seconds": 0.578125
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38338560,
+          "working_set_bytes": 130818048,
+          "cpu_seconds": 0.625
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 228425728,
+          "working_set_bytes": 96751616,
+          "cpu_seconds": 0.484375
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11788288,
+          "working_set_bytes": 39616512,
+          "cpu_seconds": 0.0625
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 59228160,
+          "working_set_bytes": 105218048,
+          "cpu_seconds": 0.546875
+        }
+      ],
+      "private_bytes": 381128704,
+      "working_set_bytes": 461828096,
+      "process_count": 7
+    },
+    {
+      "t": 0.11759530000017548,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56807424,
+          "cpu_seconds": 0.578125
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38338560,
+          "working_set_bytes": 130818048,
+          "cpu_seconds": 0.640625
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 228302848,
+          "working_set_bytes": 96763904,
+          "cpu_seconds": 0.484375
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11788288,
+          "working_set_bytes": 39616512,
+          "cpu_seconds": 0.0625
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 60551168,
+          "working_set_bytes": 106504192,
+          "cpu_seconds": 0.546875
+        }
+      ],
+      "private_bytes": 382328832,
+      "working_set_bytes": 463126528,
+      "process_count": 7
+    },
+    {
+      "t": 0.22622520000004442,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56807424,
+          "cpu_seconds": 0.578125
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38338560,
+          "working_set_bytes": 130818048,
+          "cpu_seconds": 0.640625
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 228306944,
+          "working_set_bytes": 96776192,
+          "cpu_seconds": 0.484375
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11788288,
+          "working_set_bytes": 39616512,
+          "cpu_seconds": 0.0625
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 61886464,
+          "working_set_bytes": 107802624,
+          "cpu_seconds": 0.546875
+        }
+      ],
+      "private_bytes": 383668224,
+      "working_set_bytes": 464437248,
+      "process_count": 7
+    },
+    {
+      "t": 0.33506800000031944,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56807424,
+          "cpu_seconds": 0.59375
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38338560,
+          "working_set_bytes": 130818048,
+          "cpu_seconds": 0.640625
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 228311040,
+          "working_set_bytes": 96784384,
+          "cpu_seconds": 0.484375
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11788288,
+          "working_set_bytes": 39616512,
+          "cpu_seconds": 0.0625
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 62545920,
+          "working_set_bytes": 108445696,
+          "cpu_seconds": 0.5625
+        }
+      ],
+      "private_bytes": 384331776,
+      "working_set_bytes": 465088512,
+      "process_count": 7
+    },
+    {
+      "t": 0.44469630000003235,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56807424,
+          "cpu_seconds": 0.609375
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38338560,
+          "working_set_bytes": 130818048,
+          "cpu_seconds": 0.640625
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 228315136,
+          "working_set_bytes": 96792576,
+          "cpu_seconds": 0.484375
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11788288,
+          "working_set_bytes": 39616512,
+          "cpu_seconds": 0.0625
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 63877120,
+          "working_set_bytes": 109744128,
+          "cpu_seconds": 0.5625
+        }
+      ],
+      "private_bytes": 385667072,
+      "working_set_bytes": 466395136,
+      "process_count": 7
+    },
+    {
+      "t": 0.55332240000007,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56807424,
+          "cpu_seconds": 0.625
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38338560,
+          "working_set_bytes": 130822144,
+          "cpu_seconds": 0.640625
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 228315136,
+          "working_set_bytes": 96792576,
+          "cpu_seconds": 0.484375
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11788288,
+          "working_set_bytes": 39616512,
+          "cpu_seconds": 0.0625
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 65200128,
+          "working_set_bytes": 111038464,
+          "cpu_seconds": 0.578125
+        }
+      ],
+      "private_bytes": 386990080,
+      "working_set_bytes": 467693568,
+      "process_count": 7
+    },
+    {
+      "t": 0.6681109000001015,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56807424,
+          "cpu_seconds": 0.625
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38338560,
+          "working_set_bytes": 130822144,
+          "cpu_seconds": 0.640625
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 228315136,
+          "working_set_bytes": 96792576,
+          "cpu_seconds": 0.484375
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11788288,
+          "working_set_bytes": 39616512,
+          "cpu_seconds": 0.0625
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 65871872,
+          "working_set_bytes": 111689728,
+          "cpu_seconds": 0.578125
+        }
+      ],
+      "private_bytes": 387661824,
+      "working_set_bytes": 468344832,
+      "process_count": 7
+    },
+    {
+      "t": 0.7760753000002296,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56807424,
+          "cpu_seconds": 0.625
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38338560,
+          "working_set_bytes": 130822144,
+          "cpu_seconds": 0.640625
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 228315136,
+          "working_set_bytes": 96800768,
+          "cpu_seconds": 0.5
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11788288,
+          "working_set_bytes": 39616512,
+          "cpu_seconds": 0.0625
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 67207168,
+          "working_set_bytes": 112988160,
+          "cpu_seconds": 0.59375
+        }
+      ],
+      "private_bytes": 388997120,
+      "working_set_bytes": 469651456,
+      "process_count": 7
+    },
+    {
+      "t": 0.8847531000001254,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56807424,
+          "cpu_seconds": 0.625
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38338560,
+          "working_set_bytes": 130822144,
+          "cpu_seconds": 0.640625
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 228253696,
+          "working_set_bytes": 96743424,
+          "cpu_seconds": 0.5
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11788288,
+          "working_set_bytes": 39616512,
+          "cpu_seconds": 0.0625
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 48820224,
+          "working_set_bytes": 94109696,
+          "cpu_seconds": 0.609375
+        }
+      ],
+      "private_bytes": 370548736,
+      "working_set_bytes": 450715648,
+      "process_count": 7
+    },
+    {
+      "t": 0.9935501999998451,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56807424,
+          "cpu_seconds": 0.65625
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38338560,
+          "working_set_bytes": 130822144,
+          "cpu_seconds": 0.640625
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 228282368,
+          "working_set_bytes": 96800768,
+          "cpu_seconds": 0.53125
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11788288,
+          "working_set_bytes": 39616512,
+          "cpu_seconds": 0.0625
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 50253824,
+          "working_set_bytes": 95502336,
+          "cpu_seconds": 0.625
+        }
+      ],
+      "private_bytes": 372011008,
+      "working_set_bytes": 452165632,
+      "process_count": 7
+    },
+    {
+      "t": 1.1021670999998605,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56807424,
+          "cpu_seconds": 0.671875
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38338560,
+          "working_set_bytes": 130822144,
+          "cpu_seconds": 0.640625
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 228282368,
+          "working_set_bytes": 96800768,
+          "cpu_seconds": 0.53125
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11788288,
+          "working_set_bytes": 39616512,
+          "cpu_seconds": 0.0625
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 51576832,
+          "working_set_bytes": 96788480,
+          "cpu_seconds": 0.625
+        }
+      ],
+      "private_bytes": 373334016,
+      "working_set_bytes": 453451776,
+      "process_count": 7
+    },
+    {
+      "t": 1.2115052999997715,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 33976320,
+          "working_set_bytes": 57954304,
+          "cpu_seconds": 0.6875
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38338560,
+          "working_set_bytes": 130822144,
+          "cpu_seconds": 0.640625
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 228286464,
+          "working_set_bytes": 96804864,
+          "cpu_seconds": 0.53125
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11788288,
+          "working_set_bytes": 39616512,
+          "cpu_seconds": 0.0625
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 52244480,
+          "working_set_bytes": 97439744,
+          "cpu_seconds": 0.625
+        }
+      ],
+      "private_bytes": 375316480,
+      "working_set_bytes": 455254016,
+      "process_count": 7
+    },
+    {
+      "t": 1.320159799999601,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56807424,
+          "cpu_seconds": 0.703125
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38338560,
+          "working_set_bytes": 130822144,
+          "cpu_seconds": 0.640625
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 228298752,
+          "working_set_bytes": 96821248,
+          "cpu_seconds": 0.53125
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11788288,
+          "working_set_bytes": 39616512,
+          "cpu_seconds": 0.0625
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 53583872,
+          "working_set_bytes": 98738176,
+          "cpu_seconds": 0.640625
+        }
+      ],
+      "private_bytes": 375357440,
+      "working_set_bytes": 455421952,
+      "process_count": 7
+    },
+    {
+      "t": 1.429332499999873,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56807424,
+          "cpu_seconds": 0.703125
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38338560,
+          "working_set_bytes": 130822144,
+          "cpu_seconds": 0.640625
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 228298752,
+          "working_set_bytes": 96829440,
+          "cpu_seconds": 0.53125
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11788288,
+          "working_set_bytes": 39632896,
+          "cpu_seconds": 0.0625
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 54902784,
+          "working_set_bytes": 100028416,
+          "cpu_seconds": 0.640625
+        }
+      ],
+      "private_bytes": 376676352,
+      "working_set_bytes": 456736768,
+      "process_count": 7
+    },
+    {
+      "t": 1.5388308999999936,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56807424,
+          "cpu_seconds": 0.71875
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38338560,
+          "working_set_bytes": 130822144,
+          "cpu_seconds": 0.640625
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 228302848,
+          "working_set_bytes": 96841728,
+          "cpu_seconds": 0.546875
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11792384,
+          "working_set_bytes": 39636992,
+          "cpu_seconds": 0.0625
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 55562240,
+          "working_set_bytes": 100667392,
+          "cpu_seconds": 0.65625
+        }
+      ],
+      "private_bytes": 377344000,
+      "working_set_bytes": 457392128,
+      "process_count": 7
+    },
+    {
+      "t": 1.6481014999999388,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56807424,
+          "cpu_seconds": 0.734375
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38338560,
+          "working_set_bytes": 130822144,
+          "cpu_seconds": 0.640625
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 228306944,
+          "working_set_bytes": 96854016,
+          "cpu_seconds": 0.546875
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11792384,
+          "working_set_bytes": 39636992,
+          "cpu_seconds": 0.0625
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 56872960,
+          "working_set_bytes": 101945344,
+          "cpu_seconds": 0.65625
+        }
+      ],
+      "private_bytes": 378658816,
+      "working_set_bytes": 458682368,
+      "process_count": 7
+    },
+    {
+      "t": 1.7576515999999174,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56807424,
+          "cpu_seconds": 0.734375
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38338560,
+          "working_set_bytes": 130822144,
+          "cpu_seconds": 0.640625
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 228343808,
+          "working_set_bytes": 96862208,
+          "cpu_seconds": 0.5625
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11792384,
+          "working_set_bytes": 39636992,
+          "cpu_seconds": 0.0625
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 58187776,
+          "working_set_bytes": 103223296,
+          "cpu_seconds": 0.671875
+        }
+      ],
+      "private_bytes": 380010496,
+      "working_set_bytes": 459968512,
+      "process_count": 7
+    },
+    {
+      "t": 1.8672349999997095,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56807424,
+          "cpu_seconds": 0.734375
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38342656,
+          "working_set_bytes": 130830336,
+          "cpu_seconds": 0.640625
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 228327424,
+          "working_set_bytes": 96849920,
+          "cpu_seconds": 0.5625
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11792384,
+          "working_set_bytes": 39649280,
+          "cpu_seconds": 0.0625
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 58843136,
+          "working_set_bytes": 103849984,
+          "cpu_seconds": 0.671875
+        }
+      ],
+      "private_bytes": 380653568,
+      "working_set_bytes": 460603392,
+      "process_count": 7
+    },
+    {
+      "t": 1.9764622000002419,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56807424,
+          "cpu_seconds": 0.765625
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38342656,
+          "working_set_bytes": 130834432,
+          "cpu_seconds": 0.640625
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 228442112,
+          "working_set_bytes": 96964608,
+          "cpu_seconds": 0.59375
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11792384,
+          "working_set_bytes": 39649280,
+          "cpu_seconds": 0.0625
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 60833792,
+          "working_set_bytes": 105807872,
+          "cpu_seconds": 0.671875
+        }
+      ],
+      "private_bytes": 382758912,
+      "working_set_bytes": 462680064,
+      "process_count": 7
+    },
+    {
+      "t": 2.086526299999605,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56807424,
+          "cpu_seconds": 0.78125
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38342656,
+          "working_set_bytes": 130834432,
+          "cpu_seconds": 0.65625
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 228478976,
+          "working_set_bytes": 96980992,
+          "cpu_seconds": 0.625
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11792384,
+          "working_set_bytes": 39649280,
+          "cpu_seconds": 0.0625
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 62152704,
+          "working_set_bytes": 107106304,
+          "cpu_seconds": 0.671875
+        }
+      ],
+      "private_bytes": 384114688,
+      "working_set_bytes": 463994880,
+      "process_count": 7
+    },
+    {
+      "t": 2.1956420999995316,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56807424,
+          "cpu_seconds": 0.78125
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38342656,
+          "working_set_bytes": 130834432,
+          "cpu_seconds": 0.65625
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 228478976,
+          "working_set_bytes": 97009664,
+          "cpu_seconds": 0.625
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11792384,
+          "working_set_bytes": 39649280,
+          "cpu_seconds": 0.0625
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 62808064,
+          "working_set_bytes": 107761664,
+          "cpu_seconds": 0.671875
+        }
+      ],
+      "private_bytes": 384770048,
+      "working_set_bytes": 464678912,
+      "process_count": 7
+    },
+    {
+      "t": 2.30492890000005,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56807424,
+          "cpu_seconds": 0.796875
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38342656,
+          "working_set_bytes": 130834432,
+          "cpu_seconds": 0.65625
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 227762176,
+          "working_set_bytes": 96657408,
+          "cpu_seconds": 0.625
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11792384,
+          "working_set_bytes": 39649280,
+          "cpu_seconds": 0.0625
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 64126976,
+          "working_set_bytes": 109043712,
+          "cpu_seconds": 0.671875
+        }
+      ],
+      "private_bytes": 385372160,
+      "working_set_bytes": 465608704,
+      "process_count": 7
+    },
+    {
+      "t": 2.413908999999876,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56807424,
+          "cpu_seconds": 0.796875
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38342656,
+          "working_set_bytes": 130834432,
+          "cpu_seconds": 0.65625
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 227762176,
+          "working_set_bytes": 96657408,
+          "cpu_seconds": 0.625
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11792384,
+          "working_set_bytes": 39649280,
+          "cpu_seconds": 0.0625
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 65441792,
+          "working_set_bytes": 110841856,
+          "cpu_seconds": 0.671875
+        }
+      ],
+      "private_bytes": 386686976,
+      "working_set_bytes": 467406848,
+      "process_count": 7
+    },
+    {
+      "t": 2.523631199999727,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56807424,
+          "cpu_seconds": 0.796875
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38342656,
+          "working_set_bytes": 130834432,
+          "cpu_seconds": 0.65625
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 227762176,
+          "working_set_bytes": 96665600,
+          "cpu_seconds": 0.625
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11792384,
+          "working_set_bytes": 39649280,
+          "cpu_seconds": 0.0625
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 66101248,
+          "working_set_bytes": 110968832,
+          "cpu_seconds": 0.671875
+        }
+      ],
+      "private_bytes": 387346432,
+      "working_set_bytes": 467542016,
+      "process_count": 7
+    },
+    {
+      "t": 2.6329955999999584,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56807424,
+          "cpu_seconds": 0.8125
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38404096,
+          "working_set_bytes": 130895872,
+          "cpu_seconds": 0.65625
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 227799040,
+          "working_set_bytes": 96681984,
+          "cpu_seconds": 0.625
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39690240,
+          "cpu_seconds": 0.0625
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 67424256,
+          "working_set_bytes": 112324608,
+          "cpu_seconds": 0.671875
+        }
+      ],
+      "private_bytes": 388808704,
+      "working_set_bytes": 469016576,
+      "process_count": 7
+    },
+    {
+      "t": 2.74136290000024,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56807424,
+          "cpu_seconds": 0.8125
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38404096,
+          "working_set_bytes": 130895872,
+          "cpu_seconds": 0.65625
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 227799040,
+          "working_set_bytes": 96681984,
+          "cpu_seconds": 0.625
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39690240,
+          "cpu_seconds": 0.0625
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 68083712,
+          "working_set_bytes": 113033216,
+          "cpu_seconds": 0.671875
+        }
+      ],
+      "private_bytes": 389468160,
+      "working_set_bytes": 469725184,
+      "process_count": 7
+    },
+    {
+      "t": 2.8501157999999123,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56807424,
+          "cpu_seconds": 0.828125
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38404096,
+          "working_set_bytes": 130895872,
+          "cpu_seconds": 0.65625
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 227770368,
+          "working_set_bytes": 96661504,
+          "cpu_seconds": 0.640625
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39690240,
+          "cpu_seconds": 0.0625
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 69406720,
+          "working_set_bytes": 114307072,
+          "cpu_seconds": 0.703125
+        }
+      ],
+      "private_bytes": 390762496,
+      "working_set_bytes": 470978560,
+      "process_count": 7
+    },
+    {
+      "t": 2.9595712000000276,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56807424,
+          "cpu_seconds": 0.84375
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38404096,
+          "working_set_bytes": 130895872,
+          "cpu_seconds": 0.65625
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 227221504,
+          "working_set_bytes": 96370688,
+          "cpu_seconds": 0.65625
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39690240,
+          "cpu_seconds": 0.0625
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 71413760,
+          "working_set_bytes": 116305920,
+          "cpu_seconds": 0.703125
+        }
+      ],
+      "private_bytes": 392220672,
+      "working_set_bytes": 472686592,
+      "process_count": 7
+    },
+    {
+      "t": 3.067692700000407,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56807424,
+          "cpu_seconds": 0.859375
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38404096,
+          "working_set_bytes": 130895872,
+          "cpu_seconds": 0.671875
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 227225600,
+          "working_set_bytes": 96378880,
+          "cpu_seconds": 0.65625
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39690240,
+          "cpu_seconds": 0.0625
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 72073216,
+          "working_set_bytes": 116948992,
+          "cpu_seconds": 0.703125
+        }
+      ],
+      "private_bytes": 392884224,
+      "working_set_bytes": 473337856,
+      "process_count": 7
+    },
+    {
+      "t": 3.1758374999999432,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56807424,
+          "cpu_seconds": 0.859375
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38404096,
+          "working_set_bytes": 130895872,
+          "cpu_seconds": 0.671875
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 227074048,
+          "working_set_bytes": 96239616,
+          "cpu_seconds": 0.65625
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39690240,
+          "cpu_seconds": 0.0625
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 73420800,
+          "working_set_bytes": 118272000,
+          "cpu_seconds": 0.703125
+        }
+      ],
+      "private_bytes": 394080256,
+      "working_set_bytes": 474521600,
+      "process_count": 7
+    },
+    {
+      "t": 3.284889700000349,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56807424,
+          "cpu_seconds": 0.875
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38404096,
+          "working_set_bytes": 130895872,
+          "cpu_seconds": 0.671875
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 227082240,
+          "working_set_bytes": 96256000,
+          "cpu_seconds": 0.65625
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39690240,
+          "cpu_seconds": 0.0625
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 74739712,
+          "working_set_bytes": 119570432,
+          "cpu_seconds": 0.703125
+        }
+      ],
+      "private_bytes": 395407360,
+      "working_set_bytes": 475836416,
+      "process_count": 7
+    },
+    {
+      "t": 3.3936471999995774,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56807424,
+          "cpu_seconds": 0.875
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38404096,
+          "working_set_bytes": 130895872,
+          "cpu_seconds": 0.671875
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 227082240,
+          "working_set_bytes": 96260096,
+          "cpu_seconds": 0.65625
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39690240,
+          "cpu_seconds": 0.0625
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 75431936,
+          "working_set_bytes": 120233984,
+          "cpu_seconds": 0.703125
+        }
+      ],
+      "private_bytes": 396099584,
+      "working_set_bytes": 476504064,
+      "process_count": 7
+    },
+    {
+      "t": 3.5018214000001535,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56807424,
+          "cpu_seconds": 0.875
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38404096,
+          "working_set_bytes": 130895872,
+          "cpu_seconds": 0.671875
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 227123200,
+          "working_set_bytes": 96276480,
+          "cpu_seconds": 0.65625
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39690240,
+          "cpu_seconds": 0.0625
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 76881920,
+          "working_set_bytes": 121585664,
+          "cpu_seconds": 0.703125
+        }
+      ],
+      "private_bytes": 397590528,
+      "working_set_bytes": 477872128,
+      "process_count": 7
+    },
+    {
+      "t": 3.610456399999748,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56807424,
+          "cpu_seconds": 0.90625
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38404096,
+          "working_set_bytes": 130895872,
+          "cpu_seconds": 0.671875
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 227123200,
+          "working_set_bytes": 96280576,
+          "cpu_seconds": 0.65625
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39690240,
+          "cpu_seconds": 0.0625
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 49426432,
+          "working_set_bytes": 94969856,
+          "cpu_seconds": 0.703125
+        }
+      ],
+      "private_bytes": 370135040,
+      "working_set_bytes": 451260416,
+      "process_count": 7
+    },
+    {
+      "t": 3.718462499999987,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56807424,
+          "cpu_seconds": 0.90625
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38404096,
+          "working_set_bytes": 130895872,
+          "cpu_seconds": 0.671875
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 227123200,
+          "working_set_bytes": 96284672,
+          "cpu_seconds": 0.65625
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39690240,
+          "cpu_seconds": 0.0625
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 50737152,
+          "working_set_bytes": 96243712,
+          "cpu_seconds": 0.703125
+        }
+      ],
+      "private_bytes": 371445760,
+      "working_set_bytes": 452538368,
+      "process_count": 7
+    },
+    {
+      "t": 3.827428100000361,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56807424,
+          "cpu_seconds": 0.90625
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38404096,
+          "working_set_bytes": 130895872,
+          "cpu_seconds": 0.703125
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 227057664,
+          "working_set_bytes": 96227328,
+          "cpu_seconds": 0.65625
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39690240,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 52047872,
+          "working_set_bytes": 97488896,
+          "cpu_seconds": 0.71875
+        }
+      ],
+      "private_bytes": 372690944,
+      "working_set_bytes": 453726208,
+      "process_count": 7
+    },
+    {
+      "t": 3.936786100000063,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56807424,
+          "cpu_seconds": 0.921875
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38404096,
+          "working_set_bytes": 130895872,
+          "cpu_seconds": 0.703125
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 227061760,
+          "working_set_bytes": 96235520,
+          "cpu_seconds": 0.65625
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39690240,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 52707328,
+          "working_set_bytes": 98127872,
+          "cpu_seconds": 0.71875
+        }
+      ],
+      "private_bytes": 373354496,
+      "working_set_bytes": 454373376,
+      "process_count": 7
+    },
+    {
+      "t": 4.045987299999979,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56807424,
+          "cpu_seconds": 0.953125
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38404096,
+          "working_set_bytes": 130895872,
+          "cpu_seconds": 0.71875
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 228306944,
+          "working_set_bytes": 98623488,
+          "cpu_seconds": 0.65625
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39690240,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 54718464,
+          "working_set_bytes": 100712448,
+          "cpu_seconds": 0.71875
+        }
+      ],
+      "private_bytes": 376610816,
+      "working_set_bytes": 459345920,
+      "process_count": 7
+    },
+    {
+      "t": 4.1544999999996435,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56807424,
+          "cpu_seconds": 0.96875
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38404096,
+          "working_set_bytes": 130895872,
+          "cpu_seconds": 0.71875
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 228347904,
+          "working_set_bytes": 98639872,
+          "cpu_seconds": 0.65625
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39690240,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 56033280,
+          "working_set_bytes": 101990400,
+          "cpu_seconds": 0.71875
+        }
+      ],
+      "private_bytes": 377966592,
+      "working_set_bytes": 460640256,
+      "process_count": 7
+    },
+    {
+      "t": 4.264410900000257,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56807424,
+          "cpu_seconds": 0.96875
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38404096,
+          "working_set_bytes": 130895872,
+          "cpu_seconds": 0.71875
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 228347904,
+          "working_set_bytes": 98643968,
+          "cpu_seconds": 0.65625
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39690240,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 56692736,
+          "working_set_bytes": 102629376,
+          "cpu_seconds": 0.71875
+        }
+      ],
+      "private_bytes": 378626048,
+      "working_set_bytes": 461283328,
+      "process_count": 7
+    },
+    {
+      "t": 4.375782899999649,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56807424,
+          "cpu_seconds": 0.984375
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38404096,
+          "working_set_bytes": 130895872,
+          "cpu_seconds": 0.71875
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 228352000,
+          "working_set_bytes": 98656256,
+          "cpu_seconds": 0.65625
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39690240,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 58007552,
+          "working_set_bytes": 103907328,
+          "cpu_seconds": 0.71875
+        }
+      ],
+      "private_bytes": 379944960,
+      "working_set_bytes": 462573568,
+      "process_count": 7
+    },
+    {
+      "t": 4.48735729999953,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.0
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38404096,
+          "working_set_bytes": 130895872,
+          "cpu_seconds": 0.71875
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 228352000,
+          "working_set_bytes": 98664448,
+          "cpu_seconds": 0.65625
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39690240,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 59322368,
+          "working_set_bytes": 105185280,
+          "cpu_seconds": 0.71875
+        }
+      ],
+      "private_bytes": 381259776,
+      "working_set_bytes": 463876096,
+      "process_count": 7
+    },
+    {
+      "t": 4.597786499999529,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.015625
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38404096,
+          "working_set_bytes": 130895872,
+          "cpu_seconds": 0.71875
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 228352000,
+          "working_set_bytes": 98668544,
+          "cpu_seconds": 0.65625
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39690240,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 59977728,
+          "working_set_bytes": 105824256,
+          "cpu_seconds": 0.734375
+        }
+      ],
+      "private_bytes": 381915136,
+      "working_set_bytes": 464519168,
+      "process_count": 7
+    },
+    {
+      "t": 4.707995300000221,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.03125
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38404096,
+          "working_set_bytes": 130895872,
+          "cpu_seconds": 0.71875
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 228388864,
+          "working_set_bytes": 98680832,
+          "cpu_seconds": 0.65625
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39690240,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 61292544,
+          "working_set_bytes": 107175936,
+          "cpu_seconds": 0.734375
+        }
+      ],
+      "private_bytes": 383266816,
+      "working_set_bytes": 465883136,
+      "process_count": 7
+    },
+    {
+      "t": 4.8189485000002605,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.046875
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38404096,
+          "working_set_bytes": 130895872,
+          "cpu_seconds": 0.71875
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 227827712,
+          "working_set_bytes": 98197504,
+          "cpu_seconds": 0.65625
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39690240,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 62607360,
+          "working_set_bytes": 108453888,
+          "cpu_seconds": 0.75
+        }
+      ],
+      "private_bytes": 384020480,
+      "working_set_bytes": 466677760,
+      "process_count": 7
+    },
+    {
+      "t": 4.929556400000365,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.0625
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38404096,
+          "working_set_bytes": 130895872,
+          "cpu_seconds": 0.71875
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 227827712,
+          "working_set_bytes": 98201600,
+          "cpu_seconds": 0.65625
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39690240,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 63262720,
+          "working_set_bytes": 109076480,
+          "cpu_seconds": 0.75
+        }
+      ],
+      "private_bytes": 384675840,
+      "working_set_bytes": 467304448,
+      "process_count": 7
+    },
+    {
+      "t": 5.039840600000389,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.09375
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38404096,
+          "working_set_bytes": 130895872,
+          "cpu_seconds": 0.734375
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 227811328,
+          "working_set_bytes": 98201600,
+          "cpu_seconds": 0.6875
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39690240,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 65220608,
+          "working_set_bytes": 111009792,
+          "cpu_seconds": 0.75
+        }
+      ],
+      "private_bytes": 386617344,
+      "working_set_bytes": 469237760,
+      "process_count": 7
+    },
+    {
+      "t": 5.15074100000038,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.09375
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38404096,
+          "working_set_bytes": 130895872,
+          "cpu_seconds": 0.734375
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 227815424,
+          "working_set_bytes": 98205696,
+          "cpu_seconds": 0.6875
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39690240,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 66531328,
+          "working_set_bytes": 112287744,
+          "cpu_seconds": 0.75
+        }
+      ],
+      "private_bytes": 387932160,
+      "working_set_bytes": 470519808,
+      "process_count": 7
+    },
+    {
+      "t": 5.261743400000341,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.09375
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38404096,
+          "working_set_bytes": 130899968,
+          "cpu_seconds": 0.734375
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 227819520,
+          "working_set_bytes": 98209792,
+          "cpu_seconds": 0.703125
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39690240,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 67186688,
+          "working_set_bytes": 112926720,
+          "cpu_seconds": 0.75
+        }
+      ],
+      "private_bytes": 388591616,
+      "working_set_bytes": 471166976,
+      "process_count": 7
+    },
+    {
+      "t": 5.372862899999745,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.109375
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38404096,
+          "working_set_bytes": 130899968,
+          "cpu_seconds": 0.734375
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 227819520,
+          "working_set_bytes": 98213888,
+          "cpu_seconds": 0.703125
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39690240,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 68583424,
+          "working_set_bytes": 114278400,
+          "cpu_seconds": 0.75
+        }
+      ],
+      "private_bytes": 389988352,
+      "working_set_bytes": 472522752,
+      "process_count": 7
+    },
+    {
+      "t": 5.4832706999995935,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.109375
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38404096,
+          "working_set_bytes": 130899968,
+          "cpu_seconds": 0.734375
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 227819520,
+          "working_set_bytes": 98213888,
+          "cpu_seconds": 0.703125
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39690240,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 69898240,
+          "working_set_bytes": 115560448,
+          "cpu_seconds": 0.75
+        }
+      ],
+      "private_bytes": 391303168,
+      "working_set_bytes": 473804800,
+      "process_count": 7
+    },
+    {
+      "t": 5.5939533999999185,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.125
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38404096,
+          "working_set_bytes": 130899968,
+          "cpu_seconds": 0.734375
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 227819520,
+          "working_set_bytes": 98213888,
+          "cpu_seconds": 0.703125
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39690240,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 70557696,
+          "working_set_bytes": 116203520,
+          "cpu_seconds": 0.75
+        }
+      ],
+      "private_bytes": 391962624,
+      "working_set_bytes": 474447872,
+      "process_count": 7
+    },
+    {
+      "t": 5.70339150000018,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.125
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38404096,
+          "working_set_bytes": 130899968,
+          "cpu_seconds": 0.734375
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 227819520,
+          "working_set_bytes": 98213888,
+          "cpu_seconds": 0.703125
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39690240,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 71868416,
+          "working_set_bytes": 117485568,
+          "cpu_seconds": 0.75
+        }
+      ],
+      "private_bytes": 393273344,
+      "working_set_bytes": 475729920,
+      "process_count": 7
+    },
+    {
+      "t": 5.811619199999768,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 33976320,
+          "working_set_bytes": 57708544,
+          "cpu_seconds": 1.125
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38404096,
+          "working_set_bytes": 130899968,
+          "cpu_seconds": 0.734375
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 227819520,
+          "working_set_bytes": 98213888,
+          "cpu_seconds": 0.703125
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39690240,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 72527872,
+          "working_set_bytes": 118124544,
+          "cpu_seconds": 0.78125
+        }
+      ],
+      "private_bytes": 395243520,
+      "working_set_bytes": 477253632,
+      "process_count": 7
+    },
+    {
+      "t": 5.9223260999997365,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.125
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38404096,
+          "working_set_bytes": 130899968,
+          "cpu_seconds": 0.734375
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 227663872,
+          "working_set_bytes": 98123776,
+          "cpu_seconds": 0.703125
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39690240,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 73838592,
+          "working_set_bytes": 119402496,
+          "cpu_seconds": 0.78125
+        }
+      ],
+      "private_bytes": 395087872,
+      "working_set_bytes": 477556736,
+      "process_count": 7
+    },
+    {
+      "t": 6.032624100000248,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.15625
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38408192,
+          "working_set_bytes": 130904064,
+          "cpu_seconds": 0.765625
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 211890176,
+          "working_set_bytes": 98148352,
+          "cpu_seconds": 0.734375
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39690240,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 75837440,
+          "working_set_bytes": 121364480,
+          "cpu_seconds": 0.78125
+        }
+      ],
+      "private_bytes": 381317120,
+      "working_set_bytes": 479547392,
+      "process_count": 7
+    },
+    {
+      "t": 6.143323799999962,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.15625
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38408192,
+          "working_set_bytes": 130904064,
+          "cpu_seconds": 0.765625
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 211890176,
+          "working_set_bytes": 98148352,
+          "cpu_seconds": 0.734375
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39690240,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 76492800,
+          "working_set_bytes": 122003456,
+          "cpu_seconds": 0.78125
+        }
+      ],
+      "private_bytes": 381972480,
+      "working_set_bytes": 480186368,
+      "process_count": 7
+    },
+    {
+      "t": 6.253593399999772,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.171875
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38408192,
+          "working_set_bytes": 130904064,
+          "cpu_seconds": 0.765625
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 211890176,
+          "working_set_bytes": 98148352,
+          "cpu_seconds": 0.75
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39690240,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 77811712,
+          "working_set_bytes": 123289600,
+          "cpu_seconds": 0.78125
+        }
+      ],
+      "private_bytes": 383291392,
+      "working_set_bytes": 481472512,
+      "process_count": 7
+    },
+    {
+      "t": 6.364204299999983,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.1875
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38408192,
+          "working_set_bytes": 130904064,
+          "cpu_seconds": 0.765625
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 211890176,
+          "working_set_bytes": 98148352,
+          "cpu_seconds": 0.75
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39690240,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 79134720,
+          "working_set_bytes": 124579840,
+          "cpu_seconds": 0.78125
+        }
+      ],
+      "private_bytes": 384614400,
+      "working_set_bytes": 482762752,
+      "process_count": 7
+    },
+    {
+      "t": 6.475194800000281,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.1875
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38408192,
+          "working_set_bytes": 130904064,
+          "cpu_seconds": 0.765625
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 211890176,
+          "working_set_bytes": 98148352,
+          "cpu_seconds": 0.75
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39690240,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 79814656,
+          "working_set_bytes": 125235200,
+          "cpu_seconds": 0.78125
+        }
+      ],
+      "private_bytes": 385294336,
+      "working_set_bytes": 483418112,
+      "process_count": 7
+    },
+    {
+      "t": 6.585918599999786,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.21875
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38408192,
+          "working_set_bytes": 130904064,
+          "cpu_seconds": 0.78125
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 211894272,
+          "working_set_bytes": 98152448,
+          "cpu_seconds": 0.75
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39690240,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 81272832,
+          "working_set_bytes": 126595072,
+          "cpu_seconds": 0.796875
+        }
+      ],
+      "private_bytes": 386756608,
+      "working_set_bytes": 484782080,
+      "process_count": 7
+    },
+    {
+      "t": 6.6969381999997495,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.21875
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38408192,
+          "working_set_bytes": 130904064,
+          "cpu_seconds": 0.78125
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 211894272,
+          "working_set_bytes": 98152448,
+          "cpu_seconds": 0.75
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39690240,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 82599936,
+          "working_set_bytes": 127881216,
+          "cpu_seconds": 0.796875
+        }
+      ],
+      "private_bytes": 388083712,
+      "working_set_bytes": 486068224,
+      "process_count": 7
+    },
+    {
+      "t": 6.807104599999548,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.21875
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38555648,
+          "working_set_bytes": 131072000,
+          "cpu_seconds": 0.78125
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 211894272,
+          "working_set_bytes": 98152448,
+          "cpu_seconds": 0.75
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11837440,
+          "working_set_bytes": 39743488,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 83259392,
+          "working_set_bytes": 128524288,
+          "cpu_seconds": 0.8125
+        }
+      ],
+      "private_bytes": 388894720,
+      "working_set_bytes": 486932480,
+      "process_count": 7
+    },
+    {
+      "t": 6.917273299999579,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.21875
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38555648,
+          "working_set_bytes": 131080192,
+          "cpu_seconds": 0.78125
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 199081984,
+          "working_set_bytes": 98054144,
+          "cpu_seconds": 0.75
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11837440,
+          "working_set_bytes": 39743488,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 49750016,
+          "working_set_bytes": 95989760,
+          "cpu_seconds": 0.828125
+        }
+      ],
+      "private_bytes": 342573056,
+      "working_set_bytes": 454307840,
+      "process_count": 7
+    },
+    {
+      "t": 7.027298400000291,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.265625
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38555648,
+          "working_set_bytes": 131080192,
+          "cpu_seconds": 0.78125
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 199094272,
+          "working_set_bytes": 98066432,
+          "cpu_seconds": 0.765625
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11837440,
+          "working_set_bytes": 39743488,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 51798016,
+          "working_set_bytes": 97964032,
+          "cpu_seconds": 0.828125
+        }
+      ],
+      "private_bytes": 344633344,
+      "working_set_bytes": 456294400,
+      "process_count": 7
+    },
+    {
+      "t": 7.138158200000362,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.265625
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38555648,
+          "working_set_bytes": 131080192,
+          "cpu_seconds": 0.78125
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 189734912,
+          "working_set_bytes": 98074624,
+          "cpu_seconds": 0.765625
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11837440,
+          "working_set_bytes": 39743488,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 52453376,
+          "working_set_bytes": 98586624,
+          "cpu_seconds": 0.828125
+        }
+      ],
+      "private_bytes": 335929344,
+      "working_set_bytes": 456925184,
+      "process_count": 7
+    },
+    {
+      "t": 7.249418299999888,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.265625
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38555648,
+          "working_set_bytes": 131080192,
+          "cpu_seconds": 0.78125
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 188039168,
+          "working_set_bytes": 97968128,
+          "cpu_seconds": 0.78125
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11837440,
+          "working_set_bytes": 39743488,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 53768192,
+          "working_set_bytes": 99864576,
+          "cpu_seconds": 0.828125
+        }
+      ],
+      "private_bytes": 335548416,
+      "working_set_bytes": 458096640,
+      "process_count": 7
+    },
+    {
+      "t": 7.3601754000001165,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.28125
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38555648,
+          "working_set_bytes": 131080192,
+          "cpu_seconds": 0.78125
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 188039168,
+          "working_set_bytes": 97968128,
+          "cpu_seconds": 0.78125
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11837440,
+          "working_set_bytes": 39743488,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 55087104,
+          "working_set_bytes": 101142528,
+          "cpu_seconds": 0.828125
+        }
+      ],
+      "private_bytes": 336867328,
+      "working_set_bytes": 459374592,
+      "process_count": 7
+    },
+    {
+      "t": 7.471342199999526,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.28125
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38555648,
+          "working_set_bytes": 131080192,
+          "cpu_seconds": 0.78125
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 187465728,
+          "working_set_bytes": 97968128,
+          "cpu_seconds": 0.78125
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11837440,
+          "working_set_bytes": 39743488,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 55746560,
+          "working_set_bytes": 101781504,
+          "cpu_seconds": 0.828125
+        }
+      ],
+      "private_bytes": 336953344,
+      "working_set_bytes": 460013568,
+      "process_count": 7
+    },
+    {
+      "t": 7.581229800000074,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.296875
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38555648,
+          "working_set_bytes": 131080192,
+          "cpu_seconds": 0.78125
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 187465728,
+          "working_set_bytes": 97968128,
+          "cpu_seconds": 0.78125
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11837440,
+          "working_set_bytes": 39743488,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 57061376,
+          "working_set_bytes": 103059456,
+          "cpu_seconds": 0.828125
+        }
+      ],
+      "private_bytes": 338268160,
+      "working_set_bytes": 461291520,
+      "process_count": 7
+    },
+    {
+      "t": 7.692280399999618,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.296875
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38555648,
+          "working_set_bytes": 131080192,
+          "cpu_seconds": 0.78125
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 187318272,
+          "working_set_bytes": 97968128,
+          "cpu_seconds": 0.78125
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11837440,
+          "working_set_bytes": 39743488,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 58376192,
+          "working_set_bytes": 104337408,
+          "cpu_seconds": 0.828125
+        }
+      ],
+      "private_bytes": 339435520,
+      "working_set_bytes": 462569472,
+      "process_count": 7
+    },
+    {
+      "t": 7.802019200000359,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.3125
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38555648,
+          "working_set_bytes": 131080192,
+          "cpu_seconds": 0.78125
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 187318272,
+          "working_set_bytes": 97968128,
+          "cpu_seconds": 0.78125
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39739392,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 59031552,
+          "working_set_bytes": 104976384,
+          "cpu_seconds": 0.84375
+        }
+      ],
+      "private_bytes": 340086784,
+      "working_set_bytes": 463204352,
+      "process_count": 7
+    },
+    {
+      "t": 7.912802900000315,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.3125
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38555648,
+          "working_set_bytes": 131080192,
+          "cpu_seconds": 0.78125
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 186892288,
+          "working_set_bytes": 97869824,
+          "cpu_seconds": 0.78125
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39739392,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 60346368,
+          "working_set_bytes": 106254336,
+          "cpu_seconds": 0.859375
+        }
+      ],
+      "private_bytes": 340975616,
+      "working_set_bytes": 464384000,
+      "process_count": 7
+    },
+    {
+      "t": 8.022991199999524,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.359375
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38555648,
+          "working_set_bytes": 131080192,
+          "cpu_seconds": 0.8125
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 186912768,
+          "working_set_bytes": 97890304,
+          "cpu_seconds": 0.8125
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39739392,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 62349312,
+          "working_set_bytes": 108195840,
+          "cpu_seconds": 0.859375
+        }
+      ],
+      "private_bytes": 342999040,
+      "working_set_bytes": 466345984,
+      "process_count": 7
+    },
+    {
+      "t": 8.13376900000003,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.359375
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38555648,
+          "working_set_bytes": 131080192,
+          "cpu_seconds": 0.8125
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 182996992,
+          "working_set_bytes": 97890304,
+          "cpu_seconds": 0.8125
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39739392,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 63004672,
+          "working_set_bytes": 108834816,
+          "cpu_seconds": 0.859375
+        }
+      ],
+      "private_bytes": 339738624,
+      "working_set_bytes": 466984960,
+      "process_count": 7
+    },
+    {
+      "t": 8.242208599999685,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.359375
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38555648,
+          "working_set_bytes": 131080192,
+          "cpu_seconds": 0.8125
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 182996992,
+          "working_set_bytes": 97890304,
+          "cpu_seconds": 0.8125
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39739392,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 64315392,
+          "working_set_bytes": 110096384,
+          "cpu_seconds": 0.875
+        }
+      ],
+      "private_bytes": 341049344,
+      "working_set_bytes": 468246528,
+      "process_count": 7
+    },
+    {
+      "t": 8.353900000000067,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.390625
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38555648,
+          "working_set_bytes": 131080192,
+          "cpu_seconds": 0.8125
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 154333184,
+          "working_set_bytes": 97800192,
+          "cpu_seconds": 0.8125
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39739392,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 65630208,
+          "working_set_bytes": 111382528,
+          "cpu_seconds": 0.875
+        }
+      ],
+      "private_bytes": 313700352,
+      "working_set_bytes": 469442560,
+      "process_count": 7
+    },
+    {
+      "t": 8.464424400000098,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.390625
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38555648,
+          "working_set_bytes": 131080192,
+          "cpu_seconds": 0.8125
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 154333184,
+          "working_set_bytes": 97800192,
+          "cpu_seconds": 0.8125
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39739392,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 66289664,
+          "working_set_bytes": 112025600,
+          "cpu_seconds": 0.875
+        }
+      ],
+      "private_bytes": 314359808,
+      "working_set_bytes": 470085632,
+      "process_count": 7
+    },
+    {
+      "t": 8.575095500000316,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.40625
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38559744,
+          "working_set_bytes": 131084288,
+          "cpu_seconds": 0.8125
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 154333184,
+          "working_set_bytes": 97800192,
+          "cpu_seconds": 0.8125
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39739392,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 67600384,
+          "working_set_bytes": 113303552,
+          "cpu_seconds": 0.890625
+        }
+      ],
+      "private_bytes": 315674624,
+      "working_set_bytes": 471367680,
+      "process_count": 7
+    },
+    {
+      "t": 8.686137699999563,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.40625
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38559744,
+          "working_set_bytes": 131084288,
+          "cpu_seconds": 0.8125
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 154333184,
+          "working_set_bytes": 97800192,
+          "cpu_seconds": 0.8125
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39739392,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 68915200,
+          "working_set_bytes": 114581504,
+          "cpu_seconds": 0.890625
+        }
+      ],
+      "private_bytes": 316989440,
+      "working_set_bytes": 472645632,
+      "process_count": 7
+    },
+    {
+      "t": 8.79656040000009,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.40625
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38559744,
+          "working_set_bytes": 131084288,
+          "cpu_seconds": 0.8125
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 154337280,
+          "working_set_bytes": 97804288,
+          "cpu_seconds": 0.8125
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39743488,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 69578752,
+          "working_set_bytes": 115228672,
+          "cpu_seconds": 0.90625
+        }
+      ],
+      "private_bytes": 317657088,
+      "working_set_bytes": 473300992,
+      "process_count": 7
+    },
+    {
+      "t": 8.907510099999854,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.40625
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38559744,
+          "working_set_bytes": 131084288,
+          "cpu_seconds": 0.8125
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 154316800,
+          "working_set_bytes": 97787904,
+          "cpu_seconds": 0.828125
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39743488,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 70889472,
+          "working_set_bytes": 116510720,
+          "cpu_seconds": 0.921875
+        }
+      ],
+      "private_bytes": 318947328,
+      "working_set_bytes": 474566656,
+      "process_count": 7
+    },
+    {
+      "t": 9.017736099999638,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.4375
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38559744,
+          "working_set_bytes": 131084288,
+          "cpu_seconds": 0.8125
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 154329088,
+          "working_set_bytes": 97800192,
+          "cpu_seconds": 0.84375
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39743488,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 72847360,
+          "working_set_bytes": 118419456,
+          "cpu_seconds": 0.921875
+        }
+      ],
+      "private_bytes": 320917504,
+      "working_set_bytes": 476487680,
+      "process_count": 7
+    },
+    {
+      "t": 9.128043099999559,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.453125
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38559744,
+          "working_set_bytes": 131084288,
+          "cpu_seconds": 0.8125
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 154333184,
+          "working_set_bytes": 97804288,
+          "cpu_seconds": 0.84375
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39743488,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 73506816,
+          "working_set_bytes": 119062528,
+          "cpu_seconds": 0.9375
+        }
+      ],
+      "private_bytes": 321581056,
+      "working_set_bytes": 477134848,
+      "process_count": 7
+    },
+    {
+      "t": 9.238114499999938,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.453125
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38559744,
+          "working_set_bytes": 131084288,
+          "cpu_seconds": 0.8125
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 154333184,
+          "working_set_bytes": 97804288,
+          "cpu_seconds": 0.875
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39743488,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 74821632,
+          "working_set_bytes": 120344576,
+          "cpu_seconds": 0.9375
+        }
+      ],
+      "private_bytes": 322895872,
+      "working_set_bytes": 478416896,
+      "process_count": 7
+    },
+    {
+      "t": 9.348399900000004,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.484375
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38563840,
+          "working_set_bytes": 131088384,
+          "cpu_seconds": 0.8125
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 154333184,
+          "working_set_bytes": 97804288,
+          "cpu_seconds": 0.875
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39743488,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 76136448,
+          "working_set_bytes": 121622528,
+          "cpu_seconds": 0.953125
+        }
+      ],
+      "private_bytes": 324214784,
+      "working_set_bytes": 479698944,
+      "process_count": 7
+    },
+    {
+      "t": 9.459337700000106,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.484375
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38563840,
+          "working_set_bytes": 131088384,
+          "cpu_seconds": 0.8125
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 154333184,
+          "working_set_bytes": 97804288,
+          "cpu_seconds": 0.875
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11833344,
+          "working_set_bytes": 39743488,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 76791808,
+          "working_set_bytes": 122261504,
+          "cpu_seconds": 0.953125
+        }
+      ],
+      "private_bytes": 324870144,
+      "working_set_bytes": 480337920,
+      "process_count": 7
+    },
+    {
+      "t": 9.569722000000183,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.484375
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38600704,
+          "working_set_bytes": 131125248,
+          "cpu_seconds": 0.8125
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 154329088,
+          "working_set_bytes": 97800192,
+          "cpu_seconds": 0.875
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11915264,
+          "working_set_bytes": 39817216,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 78110720,
+          "working_set_bytes": 123543552,
+          "cpu_seconds": 0.984375
+        }
+      ],
+      "private_bytes": 326303744,
+      "working_set_bytes": 481726464,
+      "process_count": 7
+    },
+    {
+      "t": 9.680403100000149,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.5
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38600704,
+          "working_set_bytes": 131743744,
+          "cpu_seconds": 0.8125
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 154329088,
+          "working_set_bytes": 97800192,
+          "cpu_seconds": 0.875
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11915264,
+          "working_set_bytes": 39817216,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 78770176,
+          "working_set_bytes": 124186624,
+          "cpu_seconds": 0.984375
+        }
+      ],
+      "private_bytes": 326963200,
+      "working_set_bytes": 482988032,
+      "process_count": 7
+    },
+    {
+      "t": 9.790463499999532,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.5
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38600704,
+          "working_set_bytes": 131125248,
+          "cpu_seconds": 0.8125
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 154329088,
+          "working_set_bytes": 97800192,
+          "cpu_seconds": 0.875
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11915264,
+          "working_set_bytes": 39817216,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 80084992,
+          "working_set_bytes": 125464576,
+          "cpu_seconds": 1.0
+        }
+      ],
+      "private_bytes": 328278016,
+      "working_set_bytes": 483647488,
+      "process_count": 7
+    },
+    {
+      "t": 9.900824899999861,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.515625
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38600704,
+          "working_set_bytes": 131125248,
+          "cpu_seconds": 0.8125
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 154251264,
+          "working_set_bytes": 97722368,
+          "cpu_seconds": 0.875
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11915264,
+          "working_set_bytes": 39817216,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 81399808,
+          "working_set_bytes": 126758912,
+          "cpu_seconds": 1.015625
+        }
+      ],
+      "private_bytes": 329515008,
+      "working_set_bytes": 484864000,
+      "process_count": 7
+    },
+    {
+      "t": 10.010845699999663,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32669696,
+          "working_set_bytes": 56827904,
+          "cpu_seconds": 1.53125
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38600704,
+          "working_set_bytes": 131125248,
+          "cpu_seconds": 0.8125
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 154267648,
+          "working_set_bytes": 97738752,
+          "cpu_seconds": 0.890625
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11915264,
+          "working_set_bytes": 39817216,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 82870272,
+          "working_set_bytes": 128204800,
+          "cpu_seconds": 1.015625
+        }
+      ],
+      "private_bytes": 331005952,
+      "working_set_bytes": 486330368,
+      "process_count": 7
+    },
+    {
+      "t": 10.120637500000157,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.5625
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38600704,
+          "working_set_bytes": 131125248,
+          "cpu_seconds": 0.8125
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 154275840,
+          "working_set_bytes": 97746944,
+          "cpu_seconds": 0.890625
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11915264,
+          "working_set_bytes": 39817216,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 84185088,
+          "working_set_bytes": 129486848,
+          "cpu_seconds": 1.03125
+        }
+      ],
+      "private_bytes": 332324864,
+      "working_set_bytes": 487616512,
+      "process_count": 7
+    },
+    {
+      "t": 10.232517000000371,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.5625
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38600704,
+          "working_set_bytes": 131125248,
+          "cpu_seconds": 0.8125
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 154275840,
+          "working_set_bytes": 97746944,
+          "cpu_seconds": 0.90625
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11915264,
+          "working_set_bytes": 39817216,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 85508096,
+          "working_set_bytes": 130777088,
+          "cpu_seconds": 1.03125
+        }
+      ],
+      "private_bytes": 333647872,
+      "working_set_bytes": 488906752,
+      "process_count": 7
+    },
+    {
+      "t": 10.343203899999935,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.578125
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38600704,
+          "working_set_bytes": 131125248,
+          "cpu_seconds": 0.8125
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 154275840,
+          "working_set_bytes": 97746944,
+          "cpu_seconds": 0.90625
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11915264,
+          "working_set_bytes": 39817216,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 86175744,
+          "working_set_bytes": 131420160,
+          "cpu_seconds": 1.046875
+        }
+      ],
+      "private_bytes": 334315520,
+      "working_set_bytes": 489549824,
+      "process_count": 7
+    },
+    {
+      "t": 10.453897399999732,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.578125
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38600704,
+          "working_set_bytes": 131125248,
+          "cpu_seconds": 0.8125
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 154275840,
+          "working_set_bytes": 97746944,
+          "cpu_seconds": 0.90625
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11915264,
+          "working_set_bytes": 39817216,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 87629824,
+          "working_set_bytes": 132714496,
+          "cpu_seconds": 1.046875
+        }
+      ],
+      "private_bytes": 335769600,
+      "working_set_bytes": 490844160,
+      "process_count": 7
+    },
+    {
+      "t": 10.564277599999514,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.578125
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38600704,
+          "working_set_bytes": 131125248,
+          "cpu_seconds": 0.8125
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 152670208,
+          "working_set_bytes": 96518144,
+          "cpu_seconds": 0.90625
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11915264,
+          "working_set_bytes": 39817216,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 88973312,
+          "working_set_bytes": 134037504,
+          "cpu_seconds": 1.0625
+        }
+      ],
+      "private_bytes": 335507456,
+      "working_set_bytes": 490938368,
+      "process_count": 7
+    },
+    {
+      "t": 10.674764000000323,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32665600,
+          "working_set_bytes": 56823808,
+          "cpu_seconds": 1.59375
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38600704,
+          "working_set_bytes": 131125248,
+          "cpu_seconds": 0.8125
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 152670208,
+          "working_set_bytes": 96518144,
+          "cpu_seconds": 0.90625
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11915264,
+          "working_set_bytes": 39817216,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 89636864,
+          "working_set_bytes": 134701056,
+          "cpu_seconds": 1.0625
+        }
+      ],
+      "private_bytes": 336171008,
+      "working_set_bytes": 491601920,
+      "process_count": 7
+    },
+    {
+      "t": 10.785387599999922,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32669696,
+          "working_set_bytes": 56827904,
+          "cpu_seconds": 1.59375
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38600704,
+          "working_set_bytes": 131125248,
+          "cpu_seconds": 0.828125
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 150769664,
+          "working_set_bytes": 94752768,
+          "cpu_seconds": 0.90625
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11915264,
+          "working_set_bytes": 39817216,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 90972160,
+          "working_set_bytes": 136011776,
+          "cpu_seconds": 1.078125
+        }
+      ],
+      "private_bytes": 335609856,
+      "working_set_bytes": 491151360,
+      "process_count": 7
+    },
+    {
+      "t": 10.89608969999972,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32669696,
+          "working_set_bytes": 56827904,
+          "cpu_seconds": 1.59375
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38600704,
+          "working_set_bytes": 131125248,
+          "cpu_seconds": 0.828125
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 150749184,
+          "working_set_bytes": 94732288,
+          "cpu_seconds": 0.921875
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11915264,
+          "working_set_bytes": 39817216,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 50196480,
+          "working_set_bytes": 96575488,
+          "cpu_seconds": 1.09375
+        }
+      ],
+      "private_bytes": 294813696,
+      "working_set_bytes": 451694592,
+      "process_count": 7
+    },
+    {
+      "t": 11.006780699999581,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32669696,
+          "working_set_bytes": 56827904,
+          "cpu_seconds": 1.609375
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38600704,
+          "working_set_bytes": 131125248,
+          "cpu_seconds": 0.828125
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 150757376,
+          "working_set_bytes": 94560256,
+          "cpu_seconds": 0.921875
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11915264,
+          "working_set_bytes": 39817216,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 51519488,
+          "working_set_bytes": 97693696,
+          "cpu_seconds": 1.09375
+        }
+      ],
+      "private_bytes": 296144896,
+      "working_set_bytes": 452640768,
+      "process_count": 7
+    },
+    {
+      "t": 11.118399799999679,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32669696,
+          "working_set_bytes": 56827904,
+          "cpu_seconds": 1.625
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38600704,
+          "working_set_bytes": 131125248,
+          "cpu_seconds": 0.84375
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 150761472,
+          "working_set_bytes": 94568448,
+          "cpu_seconds": 0.953125
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11915264,
+          "working_set_bytes": 39817216,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 52813824,
+          "working_set_bytes": 98951168,
+          "cpu_seconds": 1.09375
+        }
+      ],
+      "private_bytes": 297443328,
+      "working_set_bytes": 453906432,
+      "process_count": 7
+    },
+    {
+      "t": 11.228380399999878,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32673792,
+          "working_set_bytes": 56832000,
+          "cpu_seconds": 1.625
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38600704,
+          "working_set_bytes": 131125248,
+          "cpu_seconds": 0.84375
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 150769664,
+          "working_set_bytes": 94576640,
+          "cpu_seconds": 0.96875
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11915264,
+          "working_set_bytes": 39817216,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 54132736,
+          "working_set_bytes": 100245504,
+          "cpu_seconds": 1.09375
+        }
+      ],
+      "private_bytes": 298774528,
+      "working_set_bytes": 455213056,
+      "process_count": 7
+    },
+    {
+      "t": 11.339440400000058,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32673792,
+          "working_set_bytes": 56832000,
+          "cpu_seconds": 1.640625
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38600704,
+          "working_set_bytes": 131125248,
+          "cpu_seconds": 0.84375
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 150769664,
+          "working_set_bytes": 94576640,
+          "cpu_seconds": 0.96875
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11915264,
+          "working_set_bytes": 39817216,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 54792192,
+          "working_set_bytes": 100888576,
+          "cpu_seconds": 1.125
+        }
+      ],
+      "private_bytes": 299433984,
+      "working_set_bytes": 455856128,
+      "process_count": 7
+    },
+    {
+      "t": 11.44909540000026,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32673792,
+          "working_set_bytes": 56832000,
+          "cpu_seconds": 1.65625
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38600704,
+          "working_set_bytes": 131125248,
+          "cpu_seconds": 0.84375
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 150769664,
+          "working_set_bytes": 94576640,
+          "cpu_seconds": 0.96875
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11915264,
+          "working_set_bytes": 39817216,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 56107008,
+          "working_set_bytes": 102166528,
+          "cpu_seconds": 1.125
+        }
+      ],
+      "private_bytes": 300748800,
+      "working_set_bytes": 457134080,
+      "process_count": 7
+    },
+    {
+      "t": 11.560074099999838,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32673792,
+          "working_set_bytes": 56832000,
+          "cpu_seconds": 1.671875
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38600704,
+          "working_set_bytes": 131125248,
+          "cpu_seconds": 0.84375
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 150769664,
+          "working_set_bytes": 94576640,
+          "cpu_seconds": 0.984375
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11915264,
+          "working_set_bytes": 39817216,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 57417728,
+          "working_set_bytes": 103837696,
+          "cpu_seconds": 1.140625
+        }
+      ],
+      "private_bytes": 302059520,
+      "working_set_bytes": 458805248,
+      "process_count": 7
+    },
+    {
+      "t": 11.670206599999801,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32673792,
+          "working_set_bytes": 56832000,
+          "cpu_seconds": 1.6875
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38600704,
+          "working_set_bytes": 131125248,
+          "cpu_seconds": 0.84375
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 150769664,
+          "working_set_bytes": 94576640,
+          "cpu_seconds": 0.984375
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11915264,
+          "working_set_bytes": 39817216,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 58077184,
+          "working_set_bytes": 104480768,
+          "cpu_seconds": 1.140625
+        }
+      ],
+      "private_bytes": 302718976,
+      "working_set_bytes": 459448320,
+      "process_count": 7
+    },
+    {
+      "t": 11.780812400000286,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32673792,
+          "working_set_bytes": 56832000,
+          "cpu_seconds": 1.6875
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38600704,
+          "working_set_bytes": 131125248,
+          "cpu_seconds": 0.84375
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 150769664,
+          "working_set_bytes": 94576640,
+          "cpu_seconds": 0.984375
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11915264,
+          "working_set_bytes": 39821312,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 59408384,
+          "working_set_bytes": 105779200,
+          "cpu_seconds": 1.15625
+        }
+      ],
+      "private_bytes": 304050176,
+      "working_set_bytes": 460750848,
+      "process_count": 7
+    },
+    {
+      "t": 11.891456899999866,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32673792,
+          "working_set_bytes": 56832000,
+          "cpu_seconds": 1.6875
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38604800,
+          "working_set_bytes": 131190784,
+          "cpu_seconds": 0.84375
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 150769664,
+          "working_set_bytes": 94576640,
+          "cpu_seconds": 1.0
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11915264,
+          "working_set_bytes": 39821312,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 60723200,
+          "working_set_bytes": 107057152,
+          "cpu_seconds": 1.171875
+        }
+      ],
+      "private_bytes": 305369088,
+      "working_set_bytes": 462094336,
+      "process_count": 7
+    },
+    {
+      "t": 12.001879700000245,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32673792,
+          "working_set_bytes": 56832000,
+          "cpu_seconds": 1.71875
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 38604800,
+          "working_set_bytes": 131190784,
+          "cpu_seconds": 0.84375
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11833344,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 150757376,
+          "working_set_bytes": 94568448,
+          "cpu_seconds": 1.015625
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11915264,
+          "working_set_bytes": 39821312,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7802880,
+          "working_set_bytes": 20783104,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 62070784,
+          "working_set_bytes": 108371968,
+          "cpu_seconds": 1.171875
+        }
+      ],
+      "private_bytes": 306704384,
+      "working_set_bytes": 463400960,
+      "process_count": 7
+    }
+  ],
+  "startup_raw": [
+    {
+      "t": 0.016612600000371458,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 1544192,
+          "working_set_bytes": 8056832,
+          "cpu_seconds": 0.0625
+        }
+      ],
+      "private_bytes": 1544192
+    },
+    {
+      "t": 0.07842800000071293,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 16764928,
+          "working_set_bytes": 34992128,
+          "cpu_seconds": 0.15625
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 737280,
+          "working_set_bytes": 3682304,
+          "cpu_seconds": 0.0
+        }
+      ],
+      "private_bytes": 17502208
+    },
+    {
+      "t": 0.14040590000058728,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 25296896,
+          "working_set_bytes": 46100480,
+          "cpu_seconds": 0.21875
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 9691136,
+          "working_set_bytes": 33402880,
+          "cpu_seconds": 0.03125
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2871296,
+          "working_set_bytes": 11812864,
+          "cpu_seconds": 0.015625
+        }
+      ],
+      "private_bytes": 37859328
+    },
+    {
+      "t": 0.20231590000003052,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 28086272,
+          "working_set_bytes": 46108672,
+          "cpu_seconds": 0.265625
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 22032384,
+          "working_set_bytes": 84512768,
+          "cpu_seconds": 0.203125
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2875392,
+          "working_set_bytes": 11825152,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 6930432,
+          "working_set_bytes": 13676544,
+          "cpu_seconds": 0.046875
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 6766592,
+          "working_set_bytes": 14479360,
+          "cpu_seconds": 0.03125
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2551808,
+          "working_set_bytes": 8425472,
+          "cpu_seconds": 0.03125
+        }
+      ],
+      "private_bytes": 69242880
+    },
+    {
+      "t": 0.2645955000007234,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 30859264,
+          "working_set_bytes": 52400128,
+          "cpu_seconds": 0.3125
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 26460160,
+          "working_set_bytes": 97357824,
+          "cpu_seconds": 0.234375
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11829248,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11071488,
+          "working_set_bytes": 30089216,
+          "cpu_seconds": 0.109375
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11460608,
+          "working_set_bytes": 36798464,
+          "cpu_seconds": 0.046875
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7651328,
+          "working_set_bytes": 20275200,
+          "cpu_seconds": 0.0625
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 17141760,
+          "working_set_bytes": 33693696,
+          "cpu_seconds": 0.046875
+        }
+      ],
+      "private_bytes": 107524096
+    },
+    {
+      "t": 0.32754170000043814,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32661504,
+          "working_set_bytes": 56238080,
+          "cpu_seconds": 0.3125
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 28008448,
+          "working_set_bytes": 103669760,
+          "cpu_seconds": 0.28125
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11829248,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 14438400,
+          "working_set_bytes": 39165952,
+          "cpu_seconds": 0.171875
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11788288,
+          "working_set_bytes": 39313408,
+          "cpu_seconds": 0.0625
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7753728,
+          "working_set_bytes": 20758528,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 23101440,
+          "working_set_bytes": 55242752,
+          "cpu_seconds": 0.0625
+        }
+      ],
+      "private_bytes": 120631296
+    },
+    {
+      "t": 0.3894936000006055,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32661504,
+          "working_set_bytes": 56242176,
+          "cpu_seconds": 0.3125
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 28356608,
+          "working_set_bytes": 105742336,
+          "cpu_seconds": 0.296875
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11829248,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 70742016,
+          "working_set_bytes": 72634368,
+          "cpu_seconds": 0.21875
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11788288,
+          "working_set_bytes": 39317504,
+          "cpu_seconds": 0.0625
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7757824,
+          "working_set_bytes": 20762624,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 29818880,
+          "working_set_bytes": 67117056,
+          "cpu_seconds": 0.109375
+        }
+      ],
+      "private_bytes": 184004608
+    },
+    {
+      "t": 0.4529288000003362,
+      "processes": [
+        {
+          "pid": 46656,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 32669696,
+          "working_set_bytes": 56807424,
+          "cpu_seconds": 0.3125
+        },
+        {
+          "pid": 27560,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 28581888,
+          "working_set_bytes": 106377216,
+          "cpu_seconds": 0.328125
+        },
+        {
+          "pid": 35156,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 2879488,
+          "working_set_bytes": 11829248,
+          "cpu_seconds": 0.015625
+        },
+        {
+          "pid": 27300,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 209338368,
+          "working_set_bytes": 92524544,
+          "cpu_seconds": 0.28125
+        },
+        {
+          "pid": 46708,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 11800576,
+          "working_set_bytes": 39550976,
+          "cpu_seconds": 0.0625
+        },
+        {
+          "pid": 4896,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 7757824,
+          "working_set_bytes": 20762624,
+          "cpu_seconds": 0.078125
+        },
+        {
+          "pid": 44348,
+          "name": "msedgewebview2.exe",
+          "private_bytes": 35729408,
+          "working_set_bytes": 80023552,
+          "cpu_seconds": 0.171875
+        }
+      ],
+      "private_bytes": 328757248
+    }
+  ]
+}

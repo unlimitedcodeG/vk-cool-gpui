@@ -1,0 +1,1904 @@
+{
+  "kind": "tauri",
+  "scenario": "hidden",
+  "repeat": 1,
+  "startup_ms": null,
+  "startup_private_mib_peak": 27.8125,
+  "cpu_one_core_percent": 4.859465313819497,
+  "cpu_machine_percent": 0.15185829105685927,
+  "private_mib_mean": 27.8125,
+  "private_mib_peak": 27.8125,
+  "working_set_mib_mean": 40.703125,
+  "process_count_max": 1,
+  "duration_s": 11.896885000000111,
+  "raw": [
+    {
+      "t": 0.007754699999168224,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.375
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 0.11603639999975712,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.375
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 0.22478689999934431,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.390625
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 0.33283140000003186,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.390625
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 0.44111699999939447,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.390625
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 0.549230699999498,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.390625
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 0.6575287999994543,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.390625
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 0.7655191999992894,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.40625
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 0.8735907999998744,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.40625
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 0.9817861999999877,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.421875
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 1.09012999999959,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.421875
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 1.1980446999996275,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.421875
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 1.306012600000031,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.4375
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 1.4150830999997197,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.4375
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 1.5233967999993183,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.453125
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 1.6319571999993059,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.453125
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 1.7399134999996022,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.453125
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 1.8477460999993127,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.453125
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 1.9557583999994677,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.46875
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 2.0672170999996524,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.46875
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 2.1754252999999153,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.46875
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 2.2842877999992197,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.484375
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 2.3926488999995854,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.484375
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 2.50065369999993,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.5
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 2.609629899999163,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.5
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 2.7174113999999463,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.515625
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 2.8252711999994062,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.515625
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 2.9329610999993747,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.515625
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 3.041153499999382,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.53125
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 3.1489389999997,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.53125
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 3.25622679999924,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.546875
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 3.364002199999959,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.546875
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 3.471458099999836,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.5625
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 3.5797499000000244,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.5625
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 3.6884000999998534,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.5625
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 3.796192499999961,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.5625
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 3.9043416999993497,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.5625
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 4.012427299999217,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.578125
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 4.120566899999176,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.578125
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 4.228528199999346,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.578125
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 4.3360909999992145,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.578125
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 4.443686399999933,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.59375
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 4.551911399999881,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.59375
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 4.6600399999997535,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.59375
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 4.768250199999784,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.59375
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 4.877144599999156,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.59375
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 4.985432399999809,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.609375
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 5.093292099999417,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.609375
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 5.201594899999691,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.609375
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 5.309351099999731,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.609375
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 5.4174771999996665,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.609375
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 5.525823999999375,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.625
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 5.633796899999652,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.625
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 5.742643899999166,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.625
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 5.8507026999996015,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.625
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 5.958550899999864,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.640625
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 6.0663558999995075,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.640625
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 6.174182899999323,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.65625
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 6.282347599999412,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.65625
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 6.3909201999995275,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.65625
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 6.499865499999942,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.65625
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 6.608183399999689,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.65625
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 6.716316399999414,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.671875
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 6.824214399999619,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.671875
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 6.932597899999564,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.6875
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 7.040685499999199,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.6875
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 7.148574899999403,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.703125
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 7.256247999999687,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.703125
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 7.3637371999993775,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.703125
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 7.471757699999216,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.703125
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 7.579972999999882,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.703125
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 7.687794999999824,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.71875
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 7.796409499999754,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.71875
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 7.904439399999319,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.734375
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 8.012506600000052,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.734375
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 8.120542199999363,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.734375
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 8.229819499999394,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.75
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 8.338041899999553,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.75
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 8.44566339999983,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.765625
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 8.553872799999226,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.765625
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 8.661666399999376,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.765625
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 8.769649999999274,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.765625
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 8.877827699999216,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.78125
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 8.985991699999431,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.78125
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 9.094248899999911,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.78125
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 9.20226349999939,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.796875
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 9.310390499999812,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.796875
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 9.418167799999537,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.8125
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 9.526868499999182,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.8125
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 9.635561099999904,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.828125
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 9.743828399999984,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.828125
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 9.852029699999548,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.84375
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 9.959922799999731,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.84375
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 10.067909200000031,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.84375
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 10.176474699999744,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.859375
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 10.284233200000017,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.859375
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 10.392282999999225,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.875
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 10.501461299999391,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.875
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 10.609576999999263,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.875
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 10.717484499999955,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.875
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 10.825477399999727,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.875
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 10.933361299999888,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.890625
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 11.041378599999916,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.890625
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 11.14952059999996,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.90625
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 11.257145599999603,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.90625
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 11.36505119999947,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.921875
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 11.472791499999403,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.921875
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 11.580888699999377,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.9375
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 11.688719599999786,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.9375
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 11.796848199999658,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.9375
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    },
+    {
+      "t": 11.90463969999928,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.953125
+        }
+      ],
+      "private_bytes": 29163520,
+      "working_set_bytes": 42680320,
+      "process_count": 1
+    }
+  ],
+  "startup_raw": [
+    {
+      "t": 0.013203900000007707,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 1560576,
+          "working_set_bytes": 9125888,
+          "cpu_seconds": 0.015625
+        }
+      ],
+      "private_bytes": 1560576
+    },
+    {
+      "t": 0.0731156000001647,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 17793024,
+          "working_set_bytes": 31498240,
+          "cpu_seconds": 0.078125
+        }
+      ],
+      "private_bytes": 17793024
+    },
+    {
+      "t": 0.1339919000001828,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 23334912,
+          "working_set_bytes": 37027840,
+          "cpu_seconds": 0.140625
+        }
+      ],
+      "private_bytes": 23334912
+    },
+    {
+      "t": 0.19453109999994922,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 27148288,
+          "working_set_bytes": 38703104,
+          "cpu_seconds": 0.203125
+        }
+      ],
+      "private_bytes": 27148288
+    },
+    {
+      "t": 0.2548122999996849,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42672128,
+          "cpu_seconds": 0.21875
+        }
+      ],
+      "private_bytes": 29163520
+    },
+    {
+      "t": 0.3150308000003861,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42672128,
+          "cpu_seconds": 0.21875
+        }
+      ],
+      "private_bytes": 29163520
+    },
+    {
+      "t": 0.37511240000003454,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42672128,
+          "cpu_seconds": 0.21875
+        }
+      ],
+      "private_bytes": 29163520
+    },
+    {
+      "t": 0.43561200000021927,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42676224,
+          "cpu_seconds": 0.21875
+        }
+      ],
+      "private_bytes": 29163520
+    },
+    {
+      "t": 0.4962492000004204,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42676224,
+          "cpu_seconds": 0.21875
+        }
+      ],
+      "private_bytes": 29163520
+    },
+    {
+      "t": 0.5558860000001005,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42676224,
+          "cpu_seconds": 0.21875
+        }
+      ],
+      "private_bytes": 29163520
+    },
+    {
+      "t": 0.6162501999997403,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42676224,
+          "cpu_seconds": 0.21875
+        }
+      ],
+      "private_bytes": 29163520
+    },
+    {
+      "t": 0.6756965000004129,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42676224,
+          "cpu_seconds": 0.21875
+        }
+      ],
+      "private_bytes": 29163520
+    },
+    {
+      "t": 0.73583090000011,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.234375
+        }
+      ],
+      "private_bytes": 29163520
+    },
+    {
+      "t": 0.7963180999995529,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.234375
+        }
+      ],
+      "private_bytes": 29163520
+    },
+    {
+      "t": 0.8569055999996635,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.234375
+        }
+      ],
+      "private_bytes": 29163520
+    },
+    {
+      "t": 0.9171238999997513,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.234375
+        }
+      ],
+      "private_bytes": 29163520
+    },
+    {
+      "t": 0.9764692999997351,
+      "processes": [
+        {
+          "pid": 46888,
+          "name": "vk-cool-lite.exe",
+          "private_bytes": 29163520,
+          "working_set_bytes": 42680320,
+          "cpu_seconds": 0.234375
+        }
+      ],
+      "private_bytes": 29163520
+    }
+  ]
+}

@@ -1,0 +1,672 @@
+   Compiling vk-cool-lite v0.2.1 (D:\skPj\VKCooler\vk-cool-gpui\benchmarks\tauri-baseline\src-tauri)
+warning: unused imports: `Direction`, `TransferType`, and `UsbContext`
+ --> src\usb_display.rs:1:35
+  |
+1 | use rusb::{Context, DeviceHandle, Direction, Error as UsbError, TransferType, UsbContext};
+  |                                   ^^^^^^^^^                     ^^^^^^^^^^^^  ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `TelemetryCollector`
+  --> src\lib.rs:20:63
+   |
+20 |     release_single_instance_mutex, spawn_wake_event_listener, TelemetryCollector,
+   |                                                               ^^^^^^^^^^^^^^^^^^
+
+warning: unused variable: `connected`
+  --> src\usb_display.rs:62:14
+   |
+62 |         let (connected, device_name, resolution) = match &self.link {
+   |              ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_connected`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `device_name`
+  --> src\usb_display.rs:62:25
+   |
+62 |         let (connected, device_name, resolution) = match &self.link {
+   |                         ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_device_name`
+
+warning: unused variable: `target`
+   --> src\usb_display.rs:219:34
+    |
+219 |     pub fn push_frame(&mut self, target: &str, frame_rgb565: &[u8]) -> Result<(), String> {
+    |                                  ^^^^^^ help: if this is intentional, prefix it with an underscore: `_target`
+
+warning: unused variable: `frame_rgb565`
+   --> src\usb_display.rs:219:48
+    |
+219 |     pub fn push_frame(&mut self, target: &str, frame_rgb565: &[u8]) -> Result<(), String> {
+    |                                                ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_frame_rgb565`
+
+warning: constant `VID` is never used
+ --> src\ms9132.rs:9:7
+  |
+9 | const VID: u16 = 0x345F;
+  |       ^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `PID` is never used
+  --> src\ms9132.rs:10:7
+   |
+10 | const PID: u16 = 0x9132;
+   |       ^^^
+
+warning: constant `VIDEO_INTERFACE` is never used
+  --> src\ms9132.rs:11:7
+   |
+11 | const VIDEO_INTERFACE: i32 = 3;
+   |       ^^^^^^^^^^^^^^^
+
+warning: constant `CHUNK_SIZE` is never used
+  --> src\ms9132.rs:12:7
+   |
+12 | const CHUNK_SIZE: usize = 64 * 1024;
+   |       ^^^^^^^^^^
+
+warning: constant `KEEP_ALIVE` is never used
+  --> src\ms9132.rs:13:7
+   |
+13 | const KEEP_ALIVE: Duration = Duration::from_millis(150);
+   |       ^^^^^^^^^^
+
+warning: constant `FOOTER` is never used
+  --> src\ms9132.rs:14:7
+   |
+14 | const FOOTER: [u8; 8] = [0xFF, 0xC0, 0, 0, 0, 0, 0, 0];
+   |       ^^^^^^
+
+warning: multiple fields are never read
+  --> src\ms9132.rs:57:5
+   |
+56 | struct Libusb {
+   |        ------ fields in this struct
+57 |     init: unsafe extern "C" fn(),
+   |     ^^^^
+58 |     find_busses: unsafe extern "C" fn() -> i32,
+   |     ^^^^^^^^^^^
+59 |     find_devices: unsafe extern "C" fn() -> i32,
+   |     ^^^^^^^^^^^^
+60 |     get_busses: unsafe extern "C" fn() -> *mut UsbBus,
+   |     ^^^^^^^^^^
+61 |     open: unsafe extern "C" fn(*mut UsbDevice) -> *mut c_void,
+   |     ^^^^
+62 |     close: unsafe extern "C" fn(*mut c_void) -> i32,
+63 |     claim: unsafe extern "C" fn(*mut c_void, i32) -> i32,
+   |     ^^^^^
+64 |     release: unsafe extern "C" fn(*mut c_void, i32) -> i32,
+65 |     clear_halt: unsafe extern "C" fn(*mut c_void, u32) -> i32,
+   |     ^^^^^^^^^^
+66 |     get_descriptor: unsafe extern "C" fn(*mut c_void, u8, u8, *mut u8, i32) -> i32,
+   |     ^^^^^^^^^^^^^^
+67 |     control: Control,
+   |     ^^^^^^^
+68 |     bulk_write: unsafe extern "C" fn(*mut c_void, i32, *mut u8, i32, i32) -> i32,
+   |     ^^^^^^^^^^
+69 |     strerror: unsafe extern "C" fn() -> *const i8,
+   |     ^^^^^^^^
+
+warning: function `usb_error` is never used
+   --> src\ms9132.rs:120:4
+    |
+120 | fn usb_error(api: &Libusb) -> String {
+    |    ^^^^^^^^^
+
+warning: function `mode_for_size` is never used
+   --> src\ms9132.rs:138:4
+    |
+138 | fn mode_for_size(width: u32, height: u32) -> Option<Mode> {
+    |    ^^^^^^^^^^^^^
+
+warning: function `mode_from_serial` is never used
+   --> src\ms9132.rs:154:4
+    |
+154 | fn mode_from_serial(serial: &str) -> Option<Mode> {
+    |    ^^^^^^^^^^^^^^^^
+
+warning: function `mode_from_edid` is never used
+   --> src\ms9132.rs:174:4
+    |
+174 | fn mode_from_edid(edid: &[u8; 128]) -> Option<Mode> {
+    |    ^^^^^^^^^^^^^^
+
+warning: function `frame_header` is never used
+   --> src\ms9132.rs:185:4
+    |
+185 | fn frame_header(mode: Mode) -> [u8; 8] {
+    |    ^^^^^^^^^^^^
+
+warning: function `parse_video_endpoint` is never used
+   --> src\ms9132.rs:205:4
+    |
+205 | fn parse_video_endpoint(config: &[u8]) -> Result<Endpoint, String> {
+    |    ^^^^^^^^^^^^^^^^^^^^
+
+warning: field `label` is never read
+   --> src\ms9132.rs:240:5
+    |
+236 | struct Bulk {
+    |        ---- field in this struct
+...
+240 |     label: String,
+    |     ^^^^^
+
+warning: methods `report`, `serial`, and `initialize` are never used
+   --> src\ms9132.rs:257:8
+    |
+256 | impl Bulk {
+    | --------- methods in this implementation
+257 |     fn report(&self, mut payload: [u8; 8], read: bool, pause: bool) -> Result<[u8; 8], String> {
+    |        ^^^^^^
+...
+308 |     fn serial(&self) -> Result<String, String> {
+    |        ^^^^^^
+...
+324 |     fn initialize(self) -> Result<Panel, String> {
+    |        ^^^^^^^^^^
+
+warning: multiple fields are never read
+   --> src\ms9132.rs:398:5
+    |
+397 | struct Panel {
+    |        ----- fields in this struct
+398 |     id: String,
+    |     ^^
+399 |     mount_rotation: u16,
+    |     ^^^^^^^^^^^^^^
+400 |     bulk: Bulk,
+    |     ^^^^
+401 |     mode: Mode,
+402 |     frame: Vec<u8>,
+    |     ^^^^^
+403 |     primed: bool,
+    |     ^^^^^^
+404 |     last_alive: Instant,
+    |     ^^^^^^^^^^
+405 |     last_output_enable: Instant,
+    |     ^^^^^^^^^^^^^^^^^^
+
+warning: methods `push`, `enable_output`, `keep_alive`, and `recover` are never used
+   --> src\ms9132.rs:409:8
+    |
+408 | impl Panel {
+    | ---------- methods in this implementation
+409 |     fn push(&mut self, rgb565: &[u8]) -> Result<(), String> {
+    |        ^^^^
+...
+471 |     fn enable_output(&mut self) -> Result<(), String> {
+    |        ^^^^^^^^^^^^^
+...
+479 |     fn keep_alive(&mut self) -> Result<(), String> {
+    |        ^^^^^^^^^^
+...
+495 |     fn recover(&mut self) -> Result<(), String> {
+    |        ^^^^^^^
+
+warning: methods `targets`, `push`, `keep_alive`, and `recover` are never used
+   --> src\ms9132.rs:529:12
+    |
+515 | impl Session {
+    | ------------ methods in this implementation
+...
+529 |     pub fn targets(&self) -> Vec<crate::usb_display::DisplayTarget> {
+    |            ^^^^^^^
+...
+542 |     pub fn push(&mut self, target: &str, rgb565: &[u8]) -> Result<(), String> {
+    |            ^^^^
+...
+554 |     pub fn keep_alive(&mut self) -> Result<(), String> {
+    |            ^^^^^^^^^^
+...
+560 |     pub fn recover(&mut self, target: &str) -> Result<(), String> {
+    |            ^^^^^^^
+
+warning: function `open_bulks` is never used
+   --> src\ms9132.rs:569:4
+    |
+569 | fn open_bulks() -> Result<Vec<Bulk>, String> {
+    |    ^^^^^^^^^^
+
+warning: function `open` is never used
+   --> src\ms9132.rs:639:8
+    |
+639 | pub fn open() -> Result<Session, String> {
+    |        ^^^^
+
+warning: type alias `Command` is never used
+   --> src\ms9132.rs:647:6
+    |
+647 | type Command = ([u8; 8], bool);
+    |      ^^^^^^^
+
+warning: function `power_sequence` is never used
+   --> src\ms9132.rs:649:4
+    |
+649 | fn power_sequence() -> Vec<Command> {
+    |    ^^^^^^^^^^^^^^
+
+warning: function `mode_sequence` is never used
+   --> src\ms9132.rs:663:4
+    |
+663 | fn mode_sequence(mode: Mode) -> Vec<Command> {
+    |    ^^^^^^^^^^^^^
+
+warning: function `output_sequence` is never used
+   --> src\ms9132.rs:711:4
+    |
+711 | fn output_sequence() -> Vec<Command> {
+    |    ^^^^^^^^^^^^^^^
+
+warning: function `encode_frame` is never used
+   --> src\ms9132.rs:720:4
+    |
+720 | fn encode_frame(source: &[u8], mode: Mode, frame: &mut [u8]) {
+    |    ^^^^^^^^^^^^
+
+warning: function `yuv` is never used
+   --> src\ms9132.rs:729:4
+    |
+729 | fn yuv(pixel: u16) -> (u8, u8, u8) {
+    |    ^^^
+
+warning: constant `AMD_FAMILY17_BIN` is never used
+ --> src\pawnio.rs:5:7
+  |
+5 | const AMD_FAMILY17_BIN: &[u8] = include_bytes!("../resources/AMDFamily17.bin");
+  |       ^^^^^^^^^^^^^^^^
+
+warning: constant `DEVICE_TYPE` is never used
+ --> src\pawnio.rs:8:7
+  |
+8 | const DEVICE_TYPE: u32 = 41394u32 << 16;
+  |       ^^^^^^^^^^^
+
+warning: constant `IOCTL_PIO_LOAD_BINARY` is never used
+ --> src\pawnio.rs:9:7
+  |
+9 | const IOCTL_PIO_LOAD_BINARY: u32 = DEVICE_TYPE | (0x821u32 << 2);
+  |       ^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `IOCTL_PIO_EXECUTE_FN` is never used
+  --> src\pawnio.rs:10:7
+   |
+10 | const IOCTL_PIO_EXECUTE_FN: u32 = DEVICE_TYPE | (0x841u32 << 2);
+   |       ^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `FN_NAME_LENGTH` is never used
+  --> src\pawnio.rs:11:7
+   |
+11 | const FN_NAME_LENGTH: usize = 32;
+   |       ^^^^^^^^^^^^^^
+
+warning: constant `F17H_M01H_THM_TCON_CUR_TMP` is never used
+  --> src\pawnio.rs:13:7
+   |
+13 | const F17H_M01H_THM_TCON_CUR_TMP: u32 = 0x0005_9800;
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `F17H_TEMP_RANGE_SEL_MASK` is never used
+  --> src\pawnio.rs:14:7
+   |
+14 | const F17H_TEMP_RANGE_SEL_MASK: u32 = 0x0008_0000;
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `MSR_AMD_RAPL_PWR_UNIT` is never used
+  --> src\pawnio.rs:15:7
+   |
+15 | const MSR_AMD_RAPL_PWR_UNIT: u32 = 0xC001_0299;
+   |       ^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `MSR_AMD_PKG_ENERGY_STAT` is never used
+  --> src\pawnio.rs:16:7
+   |
+16 | const MSR_AMD_PKG_ENERGY_STAT: u32 = 0xC001_029B;
+   |       ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `GENERIC_READ` is never used
+  --> src\pawnio.rs:18:7
+   |
+18 | const GENERIC_READ: u32 = 0x8000_0000;
+   |       ^^^^^^^^^^^^
+
+warning: constant `GENERIC_WRITE` is never used
+  --> src\pawnio.rs:19:7
+   |
+19 | const GENERIC_WRITE: u32 = 0x4000_0000;
+   |       ^^^^^^^^^^^^^
+
+warning: constant `FILE_SHARE_READ` is never used
+  --> src\pawnio.rs:20:7
+   |
+20 | const FILE_SHARE_READ: u32 = 0x0000_0001;
+   |       ^^^^^^^^^^^^^^^
+
+warning: constant `FILE_SHARE_WRITE` is never used
+  --> src\pawnio.rs:21:7
+   |
+21 | const FILE_SHARE_WRITE: u32 = 0x0000_0002;
+   |       ^^^^^^^^^^^^^^^^
+
+warning: constant `OPEN_EXISTING` is never used
+  --> src\pawnio.rs:22:7
+   |
+22 | const OPEN_EXISTING: u32 = 3;
+   |       ^^^^^^^^^^^^^
+
+warning: constant `FILE_ATTRIBUTE_NORMAL` is never used
+  --> src\pawnio.rs:23:7
+   |
+23 | const FILE_ATTRIBUTE_NORMAL: u32 = 0x0000_0080;
+   |       ^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `INVALID_HANDLE_VALUE` is never used
+  --> src\pawnio.rs:24:7
+   |
+24 | const INVALID_HANDLE_VALUE: *mut c_void = -1isize as *mut c_void;
+   |       ^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `ERROR_ACCESS_DENIED` is never used
+  --> src\pawnio.rs:26:7
+   |
+26 | const ERROR_ACCESS_DENIED: u32 = 5;
+   |       ^^^^^^^^^^^^^^^^^^^
+
+warning: enum `PawnIoStatus` is never used
+  --> src\pawnio.rs:68:10
+   |
+68 | pub enum PawnIoStatus {
+   |          ^^^^^^^^^^^^
+
+warning: struct `PawnIoAmdSensor` is never constructed
+  --> src\pawnio.rs:74:12
+   |
+74 | pub struct PawnIoAmdSensor {
+   |            ^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> src\pawnio.rs:86:12
+    |
+ 85 | impl PawnIoAmdSensor {
+    | -------------------- associated items in this implementation
+ 86 |     pub fn new() -> Self {
+    |            ^^^
+...
+ 99 |     pub fn status(&self) -> PawnIoStatus {
+    |            ^^^^^^
+...
+103 |     fn close(&mut self) {
+    |        ^^^^^
+...
+112 |     fn try_init(&mut self) {
+    |        ^^^^^^^^
+...
+165 |     fn read_smn(&mut self, offset: u32) -> Option<u32> {
+    |        ^^^^^^^^
+...
+206 |     fn read_msr(&mut self, msr: u32) -> Option<u64> {
+    |        ^^^^^^^^
+...
+244 |     pub fn read_cpu_power_w(&mut self) -> Option<u32> {
+    |            ^^^^^^^^^^^^^^^^
+...
+281 |     pub fn read_cpu_temp(&mut self) -> Option<u32> {
+    |            ^^^^^^^^^^^^^
+
+warning: function `CreateFileW` is never used
+  --> src\pawnio.rs:30:8
+   |
+30 |     fn CreateFileW(
+   |        ^^^^^^^^^^^
+
+warning: function `DeviceIoControl` is never used
+  --> src\pawnio.rs:40:8
+   |
+40 |     fn DeviceIoControl(
+   |        ^^^^^^^^^^^^^^^
+
+warning: function `CloseHandle` is never used
+  --> src\pawnio.rs:51:8
+   |
+51 |     fn CloseHandle(h_object: *mut c_void) -> i32;
+   |        ^^^^^^^^^^^
+
+warning: function `GetLastError` is never used
+  --> src\pawnio.rs:52:8
+   |
+52 |     fn GetLastError() -> u32;
+   |        ^^^^^^^^^^^^
+
+warning: struct `FileTime` is never constructed
+  --> src\telemetry.rs:42:8
+   |
+42 | struct FileTime {
+   |        ^^^^^^^^
+
+warning: method `to_u64` is never used
+  --> src\telemetry.rs:48:8
+   |
+47 | impl FileTime {
+   | ------------- method in this implementation
+48 |     fn to_u64(self) -> u64 {
+   |        ^^^^^^
+
+warning: struct `MemoryStatusEx` is never constructed
+  --> src\telemetry.rs:54:8
+   |
+54 | struct MemoryStatusEx {
+   |        ^^^^^^^^^^^^^^
+
+warning: struct `ProcessorPowerInformation` is never constructed
+  --> src\telemetry.rs:68:8
+   |
+68 | struct ProcessorPowerInformation {
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `PdhFmtCounterValueDouble` is never constructed
+  --> src\telemetry.rs:78:8
+   |
+78 | struct PdhFmtCounterValueDouble {
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `PdhFmtCountervalueItemW` is never constructed
+  --> src\telemetry.rs:85:8
+   |
+85 | struct PdhFmtCountervalueItemW {
+   |        ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `TelemetryCollector` is never constructed
+   --> src\telemetry.rs:416:12
+    |
+416 | pub struct TelemetryCollector {
+    |            ^^^^^^^^^^^^^^^^^^
+
+warning: function `query_cpu_base_mhz` is never used
+   --> src\telemetry.rs:443:4
+    |
+443 | fn query_cpu_base_mhz() -> u32 {
+    |    ^^^^^^^^^^^^^^^^^^
+
+warning: function `sample_ram_usage` is never used
+   --> src\telemetry.rs:466:4
+    |
+466 | fn sample_ram_usage() -> u32 {
+    |    ^^^^^^^^^^^^^^^^
+
+warning: associated items `new`, `collect_pdh`, `fallback_cpu_freq`, `sample_cpu_usage`, and `sample` are never used
+   --> src\telemetry.rs:486:12
+    |
+485 | impl TelemetryCollector {
+    | ----------------------- associated items in this implementation
+486 |     pub fn new() -> Self {
+    |            ^^^
+...
+532 |     fn collect_pdh(&mut self) -> (Option<f32>, Option<u32>) {
+    |        ^^^^^^^^^^^
+...
+631 |     fn fallback_cpu_freq(&self) -> Option<f32> {
+    |        ^^^^^^^^^^^^^^^^^
+...
+639 |     fn sample_cpu_usage(&mut self) -> u32 {
+    |        ^^^^^^^^^^^^^^^^
+...
+674 |     pub fn sample(&mut self) -> TelemetrySnapshot {
+    |            ^^^^^^
+
+warning: function `read_hwinfo_cpu_temp` is never used
+   --> src\telemetry.rs:753:4
+    |
+753 | fn read_hwinfo_cpu_temp() -> (Option<u32>, Option<String>) {
+    |    ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `wide_ptr_to_string` is never used
+   --> src\telemetry.rs:837:4
+    |
+837 | fn wide_ptr_to_string(ptr: *const u16) -> String {
+    |    ^^^^^^^^^^^^^^^^^^
+
+warning: function `cstr_lossy` is never used
+   --> src\telemetry.rs:850:4
+    |
+850 | fn cstr_lossy(bytes: &[u8]) -> String {
+    |    ^^^^^^^^^^
+
+warning: function `GlobalMemoryStatusEx` is never used
+  --> src\telemetry.rs:92:8
+   |
+92 |     fn GlobalMemoryStatusEx(lp_buffer: *mut MemoryStatusEx) -> i32;
+   |        ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `GetSystemTimes` is never used
+  --> src\telemetry.rs:93:8
+   |
+93 |     fn GetSystemTimes(
+   |        ^^^^^^^^^^^^^^
+
+warning: function `OpenFileMappingW` is never used
+  --> src\telemetry.rs:99:8
+   |
+99 |     fn OpenFileMappingW(dw_desired_access: u32, b_inherit_handle: i32, lp_name: *const u16) -> *mut c_void;
+   |        ^^^^^^^^^^^^^^^^
+
+warning: function `MapViewOfFile` is never used
+   --> src\telemetry.rs:100:8
+    |
+100 |     fn MapViewOfFile(
+    |        ^^^^^^^^^^^^^
+
+warning: function `UnmapViewOfFile` is never used
+   --> src\telemetry.rs:107:8
+    |
+107 |     fn UnmapViewOfFile(lp_base_address: *const u8) -> i32;
+    |        ^^^^^^^^^^^^^^^
+
+warning: function `CallNtPowerInformation` is never used
+   --> src\telemetry.rs:158:8
+    |
+158 |     fn CallNtPowerInformation(
+    |        ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `PdhOpenQueryW` is never used
+   --> src\telemetry.rs:169:8
+    |
+169 |     fn PdhOpenQueryW(sz_data_source: *const u16, dw_user_data: usize, ph_query: *mut *mut c_void) -> u32;
+    |        ^^^^^^^^^^^^^
+
+warning: function `PdhAddEnglishCounterW` is never used
+   --> src\telemetry.rs:170:8
+    |
+170 |     fn PdhAddEnglishCounterW(
+    |        ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `PdhCollectQueryData` is never used
+   --> src\telemetry.rs:176:8
+    |
+176 |     fn PdhCollectQueryData(h_query: *mut c_void) -> u32;
+    |        ^^^^^^^^^^^^^^^^^^^
+
+warning: function `PdhGetFormattedCounterValue` is never used
+   --> src\telemetry.rs:177:8
+    |
+177 |     fn PdhGetFormattedCounterValue(
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `PdhGetFormattedCounterArrayW` is never used
+   --> src\telemetry.rs:183:8
+    |
+183 |     fn PdhGetFormattedCounterArrayW(
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `PdhCloseQuery` is never used
+   --> src\telemetry.rs:190:8
+    |
+190 |     fn PdhCloseQuery(h_query: *mut c_void) -> u32;
+    |        ^^^^^^^^^^^^^
+
+warning: constant `VK_VID` is never used
+ --> src\usb_display.rs:5:11
+  |
+5 | pub const VK_VID: u16 = 0x374A;
+  |           ^^^^^^
+
+warning: constant `VK_PID` is never used
+ --> src\usb_display.rs:6:11
+  |
+6 | pub const VK_PID: u16 = 0xA005;
+  |           ^^^^^^
+
+warning: constant `CHUNK_SIZE` is never used
+ --> src\usb_display.rs:9:7
+  |
+9 | const CHUNK_SIZE: usize = 0x20000; // 128 KB
+  |       ^^^^^^^^^^
+
+warning: variants `A005` and `Ms` are never constructed
+  --> src\usb_display.rs:31:5
+   |
+30 | enum Link {
+   |      ---- variants in this enum
+31 |     A005 {
+   |     ^^^^
+...
+37 |     Ms(crate::ms9132::Session),
+   |     ^^
+
+warning: field `transfer_errors` is never read
+  --> src\usb_display.rs:42:5
+   |
+40 | pub struct UsbDisplay {
+   |            ---------- field in this struct
+41 |     link: Option<Link>,
+42 |     transfer_errors: BTreeMap<String, (u32, String)>,
+   |     ^^^^^^^^^^^^^^^
+
+warning: multiple methods are never used
+   --> src\usb_display.rs:104:8
+    |
+ 46 | impl UsbDisplay {
+    | --------------- methods in this implementation
+...
+104 |     fn a005(&self) -> Option<(&DeviceHandle<Context>, u8, u8)> {
+    |        ^^^^
+...
+116 |     fn drain_in(&self) {
+    |        ^^^^^^^^
+...
+131 |     fn write_bulk(&self, data: &[u8]) -> Result<(), UsbError> {
+    |        ^^^^^^^^^^
+...
+149 |     fn send_cmd_v2(&self, cmd: u16, payload: &[u8]) -> Result<Vec<u8>, String> {
+    |        ^^^^^^^^^^^
+...
+174 |     fn push_attempt(&mut self, target: &str, frame_rgb565: &[u8]) -> Result<(), String> {
+    |        ^^^^^^^^^^^^
+...
+187 |     fn recover(&mut self, target: &str) {
+    |        ^^^^^^^
+...
+209 |     fn clear_transfer_error(&mut self, target: &str) {
+    |        ^^^^^^^^^^^^^^^^^^^^
+
+warning: `vk-cool-lite` (lib) generated 87 warnings (run `cargo fix --lib -p vk-cool-lite` to apply 6 suggestions)
+    Finished `release` profile [optimized] target(s) in 1m 48s

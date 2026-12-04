@@ -1,0 +1,13 @@
+   Compiling bytemuck_derive v1.12.1
+   Compiling rust-i18n v4.2.4
+   Compiling rust-embed v8.14.0
+   Compiling rust-i18n-macro v4.2.4
+error: linking with `link.exe` failed: exit code: 1104
+  |
+  = note: "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe" "/DEF:D:\\skPj\\VKCooler\\vk-cool-gpui\\target\\debug\\build\\bytemuck_derive/a7d4c13ca8c1e040\\out\\rustcQNN8Ag\\lib.def" "/NOLOGO" "D:\\skPj\\VKCooler\\vk-cool-gpui\\target\\debug\\build\\bytemuck_derive/a7d4c13ca8c1e040\\out\\rustcQNN8Ag\\symbols.o" "<6 object files omitted>" "D:\\skPj\\VKCooler\\vk-cool-gpui\\target\\debug\\build\\bytemuck_derive/a7d4c13ca8c1e040\\out\\rustcQNN8Ag\\rmeta.o" "<1 object files omitted>" "D:\\skPj\\VKCooler\\vk-cool-gpui\\target\\debug\\build\\syn\\97395b844b7cb89c\\out/libsyn-97395b844b7cb89c.rlib" "D:\\skPj\\VKCooler\\vk-cool-gpui\\target\\debug\\build\\quote\\4ce4ac75f40df59b\\out/libquote-4ce4ac75f40df59b.rlib" "D:\\skPj\\VKCooler\\vk-cool-gpui\\target\\debug\\build\\proc-macro2\\5d00c4d5d2e06ac0\\out/libproc_macro2-5d00c4d5d2e06ac0.rlib" "D:\\skPj\\VKCooler\\vk-cool-gpui\\target\\debug\\build\\unicode-ident/2779944a5d73f7ef\\out/libunicode_ident-2779944a5d73f7ef.rlib" "<sysroot>\\lib\\rustlib\\x86_64-pc-windows-msvc\\lib/{libproc_macro-*,librustc_literal_escaper-*,libstd-*,libpanic_unwind-*,libcfg_if-*,libwindows_link-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libunwind-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "kernel32.lib" "kernel32.lib" "ntdll.lib" "userenv.lib" "ws2_32.lib" "dbghelp.lib" "synchronization.lib" "/defaultlib:msvcrt" "/NXCOMPAT" "/OUT:D:\\skPj\\VKCooler\\vk-cool-gpui\\target\\debug\\build\\bytemuck_derive/a7d4c13ca8c1e040\\out\\bytemuck_derive-a7d4c13ca8c1e040.dll" "/OPT:REF,NOICF" "/DLL" "/IMPLIB:D:\\skPj\\VKCooler\\vk-cool-gpui\\target\\debug\\build\\bytemuck_derive/a7d4c13ca8c1e040\\out\\bytemuck_derive-a7d4c13ca8c1e040.dll.lib" "/DEBUG" "/PDBALTPATH:%_PDB%" "/NATVIS:<sysroot>\\lib\\rustlib\\etc\\intrinsic.natvis" "/NATVIS:<sysroot>\\lib\\rustlib\\etc\\liballoc.natvis" "/NATVIS:<sysroot>\\lib\\rustlib\\etc\\libcore.natvis" "/NATVIS:<sysroot>\\lib\\rustlib\\etc\\libstd.natvis"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: LINK : fatal error LNK1104: cannot open file 'D:\skPj\VKCooler\vk-cool-gpui\target\debug\build\bytemuck_derive\a7d4c13ca8c1e040\out\bytemuck_derive-a7d4c13ca8c1e040.dll'
+          
+
+error: could not compile `bytemuck_derive` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...

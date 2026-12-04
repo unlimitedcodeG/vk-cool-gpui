@@ -1,0 +1,19 @@
+{
+  "reason": "saved brightness changed to 100; intended workload is 88",
+  "runs": [
+    {
+      "kind": "tauri",
+      "scenario": "builtin",
+      "repeat": 3,
+      "startup_ms": 392.2095000007175,
+      "startup_private_mib_peak": 280.70703125,
+      "cpu_one_core_percent": 5.339883401369289,
+      "cpu_machine_percent": 0.1668713562927903,
+      "private_mib_mean": 333.63462611607144,
+      "private_mib_peak": 342.109375,
+      "working_set_mib_mean": 424.40286690848217,
+      "process_count_max": 7,
+      "duration_s": 11.996984800000064
+    }
+  ]
+}

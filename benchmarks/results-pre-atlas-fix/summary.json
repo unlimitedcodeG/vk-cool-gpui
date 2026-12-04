@@ -1,0 +1,28 @@
+{
+  "hardware": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu_logical": 32,
+    "ram_bytes": 67811876864,
+    "native_exe_bytes": 24876544,
+    "baseline_exe_bytes": 15094784,
+    "sampled_at": "2026-12-03T16:33:36+0800",
+    "warmup_s": 3.0,
+    "sample_s": 12.0,
+    "repeats": 3
+  },
+  "runs": [
+    {
+      "kind": "gpui",
+      "scenario": "builtin",
+      "repeat": 1,
+      "startup_ms": 482.02799999944546,
+      "cpu_one_core_percent": 4.454769951319446,
+      "cpu_machine_percent": 0.1392115609787327,
+      "private_mib_mean": 98.96804617117117,
+      "private_mib_peak": 103.43359375,
+      "working_set_mib_mean": 84.13217905405405,
+      "process_count_max": 1,
+      "duration_s": 11.925419399999555
+    }
+  ]
+}

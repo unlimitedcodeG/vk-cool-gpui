@@ -1,0 +1,30 @@
+{
+  "media_kind": "builtin",
+  "builtin_theme": "glacier",
+  "media_path": null,
+  "fps": 24,
+  "brightness": 88,
+  "pushing": true,
+  "swap_rb": true,
+  "show_cpu_temp": true,
+  "show_cpu_usage": true,
+  "show_cpu_power": false,
+  "show_cpu_freq": false,
+  "show_gpu_temp": true,
+  "show_gpu_usage": false,
+  "show_gpu_power": false,
+  "show_gpu_freq": false,
+  "show_ram_usage": false,
+  "show_clock": true,
+  "screen_orientations": {
+    "preview:case": "landscape",
+    "preview:cooler": "portrait"
+  },
+  "screen_media": {
+    "preview:cooler": {
+      "media_kind": "builtin",
+      "builtin_theme": "glacier",
+      "media_path": null
+    }
+  }
+}

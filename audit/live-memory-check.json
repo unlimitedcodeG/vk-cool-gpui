@@ -1,0 +1,35 @@
+{
+  "checked_at": "2026-12-03T17:32:35.892971+08:00",
+  "instances": [
+    {
+      "pid": 12352,
+      "exe": "D:\\skPj\\VKCooler\\vk-cool-gpui\\dist\\vk-cool-gpui.exe",
+      "sha256": "f8ffa002effc5cda63f90594c4e8c15f4bfc16847462741b814734a97b0f390f",
+      "private_mib_tree": 0.68,
+      "working_set_mib_tree": 15.98,
+      "processes": [
+        {
+          "pid": 12352,
+          "name": "vk-cool-gpui.exe",
+          "private_mib": 0.68,
+          "working_set_mib": 15.98
+        }
+      ]
+    },
+    {
+      "pid": 23632,
+      "exe": "D:\\skPj\\VKCooler\\vk-cool-gpui\\dist\\vk-cool-gpui.exe",
+      "sha256": "f8ffa002effc5cda63f90594c4e8c15f4bfc16847462741b814734a97b0f390f",
+      "private_mib_tree": 117.29,
+      "working_set_mib_tree": 108.73,
+      "processes": [
+        {
+          "pid": 23632,
+          "name": "vk-cool-gpui.exe",
+          "private_mib": 117.29,
+          "working_set_mib": 108.73
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+    Checking vk-cool-gpui v0.1.0 (D:\skPj\VKCooler\vk-cool-gpui)
+warning[E0133]: call to unsafe function `ms9132::GetProcAddress` is unsafe and requires unsafe block
+  --> src\core\ms9132.rs:80:19
+   |
+80 |     let address = GetProcAddress(dll, name.as_ptr());
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+note: an unsafe function restricts its caller, but its body is safe by default
+  --> src\core\ms9132.rs:79:1
+   |
+79 | unsafe fn symbol<T: Copy>(dll: *mut c_void, name: &[u8]) -> Result<T, String> {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html>
+   = note: `#[warn(unsafe_op_in_unsafe_fn)]` (part of `#[warn(rust_2024_compatibility)]`) on by default
+
+warning[E0133]: call to unsafe function `std::mem::transmute_copy` is unsafe and requires unsafe block
+  --> src\core\ms9132.rs:87:8
+   |
+87 |     Ok(std::mem::transmute_copy(&address))
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+   = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html>
+
+warning[E0133]: call to unsafe function `ms9132::GetSystemDirectoryW` is unsafe and requires unsafe block
+  --> src\core\ms9132.rs:92:15
+   |
+92 |     let len = GetSystemDirectoryW(system.as_mut_ptr(), system.len() as u32) as usize;
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+note: an unsafe function restricts its caller, but its body is safe by default
+  --> src\core\ms9132.rs:90:1
+   |
+90 | unsafe fn load_libusb() -> Result<Libusb, String> {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html>
+
+warning[E0133]: call to unsafe function `ms9132::LoadLibraryW` is unsafe and requires unsafe block
+  --> src\core\ms9132.rs:99:15
+   |
+99 |     let dll = LoadLibraryW(wide.as_ptr());
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+   = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html>
+
+warning[E0133]: call to unsafe function `ms9132::symbol` is unsafe and requires unsafe block
+   --> src\core\ms9132.rs:104:15
+    |
+104 |         init: symbol(dll, b"usb_init\0")?,
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+    = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html>
+
+warning[E0133]: call to unsafe function `ms9132::symbol` is unsafe and requires unsafe block
+   --> src\core\ms9132.rs:105:22
+    |
+105 |         find_busses: symbol(dll, b"usb_find_busses\0")?,
+    |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+    = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html>
+
+warning[E0133]: call to unsafe function `ms9132::symbol` is unsafe and requires unsafe block
+   --> src\core\ms9132.rs:106:23
+    |
+106 |         find_devices: symbol(dll, b"usb_find_devices\0")?,
+    |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+    = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html>
+
+warning[E0133]: call to unsafe function `ms9132::symbol` is unsafe and requires unsafe block
+   --> src\core\ms9132.rs:107:21
+    |
+107 |         get_busses: symbol(dll, b"usb_get_busses\0")?,
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+    = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html>
+
+warning[E0133]: call to unsafe function `ms9132::symbol` is unsafe and requires unsafe block
+   --> src\core\ms9132.rs:108:15
+    |
+108 |         open: symbol(dll, b"usb_open\0")?,
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+    = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html>
+
+warning[E0133]: call to unsafe function `ms9132::symbol` is unsafe and requires unsafe block
+   --> src\core\ms9132.rs:109:16
+    |
+109 |         close: symbol(dll, b"usb_close\0")?,
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+    = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html>
+
+warning[E0133]: call to unsafe function `ms9132::symbol` is unsafe and requires unsafe block
+   --> src\core\ms9132.rs:110:16
+    |
+110 |         claim: symbol(dll, b"usb_claim_interface\0")?,
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+    = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html>
+
+warning[E0133]: call to unsafe function `ms9132::symbol` is unsafe and requires unsafe block
+   --> src\core\ms9132.rs:111:18
+    |
+111 |         release: symbol(dll, b"usb_release_interface\0")?,
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+    = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html>
+
+warning[E0133]: call to unsafe function `ms9132::symbol` is unsafe and requires unsafe block
+   --> src\core\ms9132.rs:112:21
+    |
+112 |         clear_halt: symbol(dll, b"usb_clear_halt\0")?,
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+    = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html>
+
+warning[E0133]: call to unsafe function `ms9132::symbol` is unsafe and requires unsafe block
+   --> src\core\ms9132.rs:113:25
+    |
+113 |         get_descriptor: symbol(dll, b"usb_get_descriptor\0")?,
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+    = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html>
+
+warning[E0133]: call to unsafe function `ms9132::symbol` is unsafe and requires unsafe block
+   --> src\core\ms9132.rs:114:18
+    |
+114 |         control: symbol(dll, b"usb_control_msg\0")?,
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+    = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html>
+
+warning[E0133]: call to unsafe function `ms9132::symbol` is unsafe and requires unsafe block
+   --> src\core\ms9132.rs:115:21
+    |
+115 |         bulk_write: symbol(dll, b"usb_bulk_write\0")?,
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+    = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html>
+
+warning[E0133]: call to unsafe function `ms9132::symbol` is unsafe and requires unsafe block
+   --> src\core\ms9132.rs:116:19
+    |
+116 |         strerror: symbol(dll, b"usb_strerror\0")?,
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+    = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html>
+
+For more information about this error, try `rustc --explain E0133`.
+warning: `vk-cool-gpui` (lib) generated 17 warnings (run `cargo fix --lib -p vk-cool-gpui` to apply 2 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.91s

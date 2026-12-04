@@ -1,0 +1,35 @@
+[package]
+name = "vk-cool-lite"
+version = "0.2.1"
+description = "Ultra-lightweight AIO LCD controller for Vk-Copl-08 (480x480)"
+authors = ["ysyms"]
+edition = "2021"
+
+[lib]
+name = "vk_cool_lite_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset", "tray-icon", "image-png"] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusb = { version = "0.9", features = ["vendored"] }
+nvml-wrapper = "0.10"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp"] }
+ab_glyph = "0.2"
+chrono = "0.4"
+parking_lot = "0.12"
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "debuginfo"

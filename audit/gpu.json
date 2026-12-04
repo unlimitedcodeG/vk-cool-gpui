@@ -1,0 +1,14 @@
+[
+  {
+    "Name": "AMD Radeon(TM) Graphics",
+    "DriverVersion": "32.0.21045.16010"
+  },
+  {
+    "Name": "NVIDIA GeForce RTX 5080",
+    "DriverVersion": "32.0.16.1088"
+  },
+  {
+    "Name": "GameViewer Virtual Display Adapter",
+    "DriverVersion": "15.6.5.199"
+  }
+]

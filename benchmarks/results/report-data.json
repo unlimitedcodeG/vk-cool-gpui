@@ -1,0 +1,786 @@
+{
+  "source": {
+    "hardware": {
+      "platform": "Windows-11-10.0.26300-SP0",
+      "cpu_logical": 32,
+      "ram_bytes": 67811876864,
+      "native_exe_bytes": 24957952,
+      "baseline_exe_bytes": 15094784,
+      "sampled_at": "2026-12-03T17:08:55+0800",
+      "warmup_s": 3.0,
+      "sample_s": 12.0,
+      "repeats": 3
+    },
+    "runs": [
+      {
+        "kind": "tauri",
+        "scenario": "builtin",
+        "repeat": 1,
+        "startup_ms": 431.8412000002354,
+        "startup_private_mib_peak": 154.97265625,
+        "cpu_one_core_percent": 9.773067435179238,
+        "cpu_machine_percent": 0.3054083573493512,
+        "private_mib_mean": 340.4760346283784,
+        "private_mib_peak": 346.4765625,
+        "working_set_mib_mean": 428.5137950450451,
+        "process_count_max": 7,
+        "duration_s": 11.990861699999186
+      },
+      {
+        "kind": "tauri",
+        "scenario": "builtin",
+        "repeat": 2,
+        "startup_ms": 455.87230000001,
+        "startup_private_mib_peak": 279.30078125,
+        "cpu_one_core_percent": 1.8342588367547814,
+        "cpu_machine_percent": 0.05732058864858692,
+        "private_mib_mean": 327.5596494932432,
+        "private_mib_peak": 335.66015625,
+        "working_set_mib_mean": 427.87869510135135,
+        "process_count_max": 7,
+        "duration_s": 11.9257977999996
+      },
+      {
+        "kind": "tauri",
+        "scenario": "builtin",
+        "repeat": 3,
+        "startup_ms": 392.2095000007175,
+        "startup_private_mib_peak": 280.70703125,
+        "cpu_one_core_percent": 5.339883401369289,
+        "cpu_machine_percent": 0.1668713562927903,
+        "private_mib_mean": 333.63462611607144,
+        "private_mib_peak": 342.109375,
+        "working_set_mib_mean": 424.40286690848217,
+        "process_count_max": 7,
+        "duration_s": 11.996984800000064
+      },
+      {
+        "kind": "tauri",
+        "scenario": "gif",
+        "repeat": 1,
+        "startup_ms": 383.8356999995085,
+        "startup_private_mib_peak": 199.0859375,
+        "cpu_one_core_percent": 17.629608009704654,
+        "cpu_machine_percent": 0.5509252503032704,
+        "private_mib_mean": 331.5702421171171,
+        "private_mib_peak": 368.734375,
+        "working_set_mib_mean": 453.6637809684685,
+        "process_count_max": 7,
+        "duration_s": 11.964956899999379
+      },
+      {
+        "kind": "tauri",
+        "scenario": "gif",
+        "repeat": 2,
+        "startup_ms": 465.00990000004094,
+        "startup_private_mib_peak": 303.046875,
+        "cpu_one_core_percent": 13.934832683406592,
+        "cpu_machine_percent": 0.435463521356456,
+        "private_mib_mean": 342.0854096283784,
+        "private_mib_peak": 367.1484375,
+        "working_set_mib_mean": 442.5164695945946,
+        "process_count_max": 7,
+        "duration_s": 11.997811799999909
+      },
+      {
+        "kind": "tauri",
+        "scenario": "gif",
+        "repeat": 3,
+        "startup_ms": 452.99880000038684,
+        "startup_private_mib_peak": 313.52734375,
+        "cpu_one_core_percent": 21.10527647086733,
+        "cpu_machine_percent": 0.6595398897146041,
+        "private_mib_mean": 341.8118963068182,
+        "private_mib_peak": 379.171875,
+        "working_set_mib_mean": 446.95589488636364,
+        "process_count_max": 7,
+        "duration_s": 11.99344629999996
+      },
+      {
+        "kind": "tauri",
+        "scenario": "mp4",
+        "repeat": 1,
+        "startup_ms": 530.3610999999364,
+        "startup_private_mib_peak": 342.109375,
+        "cpu_one_core_percent": 22.793486734442876,
+        "cpu_machine_percent": 0.7122964604513399,
+        "private_mib_mean": 363.142650462963,
+        "private_mib_peak": 405.81640625,
+        "working_set_mib_mean": 478.1925274884259,
+        "process_count_max": 7,
+        "duration_s": 11.927749499999663
+      },
+      {
+        "kind": "tauri",
+        "scenario": "mp4",
+        "repeat": 2,
+        "startup_ms": 468.85980000024574,
+        "startup_private_mib_peak": 341.01171875,
+        "cpu_one_core_percent": 22.568683689920043,
+        "cpu_machine_percent": 0.7052713653100013,
+        "private_mib_mean": 366.1311998279817,
+        "private_mib_peak": 406.87890625,
+        "working_set_mib_mean": 477.6313790137615,
+        "process_count_max": 7,
+        "duration_s": 11.9773267999999
+      },
+      {
+        "kind": "tauri",
+        "scenario": "mp4",
+        "repeat": 3,
+        "startup_ms": 471.2110999998913,
+        "startup_private_mib_peak": 332.0,
+        "cpu_one_core_percent": 23.56722520194234,
+        "cpu_machine_percent": 0.7364757875606981,
+        "private_mib_mean": 372.88671875,
+        "private_mib_peak": 421.13671875,
+        "working_set_mib_mean": 476.2694595756881,
+        "process_count_max": 7,
+        "duration_s": 11.93394630000057
+      },
+      {
+        "kind": "tauri",
+        "scenario": "hidden",
+        "repeat": 1,
+        "startup_ms": null,
+        "startup_private_mib_peak": 27.8125,
+        "cpu_one_core_percent": 4.859465313819497,
+        "cpu_machine_percent": 0.15185829105685927,
+        "private_mib_mean": 27.8125,
+        "private_mib_peak": 27.8125,
+        "working_set_mib_mean": 40.703125,
+        "process_count_max": 1,
+        "duration_s": 11.896885000000111
+      },
+      {
+        "kind": "tauri",
+        "scenario": "hidden",
+        "repeat": 2,
+        "startup_ms": null,
+        "startup_private_mib_peak": 27.72265625,
+        "cpu_one_core_percent": 4.818897597102943,
+        "cpu_machine_percent": 0.15059054990946696,
+        "private_mib_mean": 27.72265625,
+        "private_mib_peak": 27.72265625,
+        "working_set_mib_mean": 40.6953125,
+        "process_count_max": 1,
+        "duration_s": 11.99703849999969
+      },
+      {
+        "kind": "tauri",
+        "scenario": "hidden",
+        "repeat": 3,
+        "startup_ms": null,
+        "startup_private_mib_peak": 28.46484375,
+        "cpu_one_core_percent": 4.170946614018618,
+        "cpu_machine_percent": 0.1303420816880818,
+        "private_mib_mean": 27.702773085585587,
+        "private_mib_peak": 27.7265625,
+        "working_set_mib_mean": 40.686796171171174,
+        "process_count_max": 1,
+        "duration_s": 11.987686400000712
+      },
+      {
+        "kind": "gpui",
+        "scenario": "builtin",
+        "repeat": 1,
+        "startup_ms": 461.3027000004877,
+        "startup_private_mib_peak": 71.65234375,
+        "cpu_one_core_percent": 0.9129819175573398,
+        "cpu_machine_percent": 0.02853068492366687,
+        "private_mib_mean": 100.69228603603604,
+        "private_mib_peak": 101.55859375,
+        "working_set_mib_mean": 77.32844172297297,
+        "process_count_max": 1,
+        "duration_s": 11.979974400000174
+      },
+      {
+        "kind": "gpui",
+        "scenario": "builtin",
+        "repeat": 2,
+        "startup_ms": 227.29679999974906,
+        "startup_private_mib_peak": 77.94140625,
+        "cpu_one_core_percent": 2.4800526908132565,
+        "cpu_machine_percent": 0.07750164658791427,
+        "private_mib_mean": 100.62844876126127,
+        "private_mib_peak": 101.25390625,
+        "working_set_mib_mean": 77.309790259009,
+        "process_count_max": 1,
+        "duration_s": 11.970511799999258
+      },
+      {
+        "kind": "gpui",
+        "scenario": "builtin",
+        "repeat": 3,
+        "startup_ms": 215.68649999971967,
+        "startup_private_mib_peak": 78.77734375,
+        "cpu_one_core_percent": 2.476934183985176,
+        "cpu_machine_percent": 0.07740419324953675,
+        "private_mib_mean": 100.63985078828829,
+        "private_mib_peak": 101.546875,
+        "working_set_mib_mean": 77.31830658783784,
+        "process_count_max": 1,
+        "duration_s": 11.985582900000736
+      },
+      {
+        "kind": "gpui",
+        "scenario": "gif",
+        "repeat": 1,
+        "startup_ms": 254.07040000027337,
+        "startup_private_mib_peak": 118.9375,
+        "cpu_one_core_percent": 3.2625289861867337,
+        "cpu_machine_percent": 0.10195403081833543,
+        "private_mib_mean": 119.77185388513513,
+        "private_mib_peak": 120.5859375,
+        "working_set_mib_mean": 97.29057573198199,
+        "process_count_max": 1,
+        "duration_s": 11.973073699999986
+      },
+      {
+        "kind": "gpui",
+        "scenario": "gif",
+        "repeat": 2,
+        "startup_ms": 240.94629999945028,
+        "startup_private_mib_peak": 99.82421875,
+        "cpu_one_core_percent": 4.961152028047102,
+        "cpu_machine_percent": 0.15503600087647193,
+        "private_mib_mean": 119.90917088963964,
+        "private_mib_peak": 120.7578125,
+        "working_set_mib_mean": 97.38045467342343,
+        "process_count_max": 1,
+        "duration_s": 11.967986399999972
+      },
+      {
+        "kind": "gpui",
+        "scenario": "gif",
+        "repeat": 3,
+        "startup_ms": 221.1515999997573,
+        "startup_private_mib_peak": 99.64453125,
+        "cpu_one_core_percent": 5.223330036200231,
+        "cpu_machine_percent": 0.16322906363125722,
+        "private_mib_mean": 119.81943271396396,
+        "private_mib_peak": 120.63671875,
+        "working_set_mib_mean": 97.29821227477477,
+        "process_count_max": 1,
+        "duration_s": 11.965546800000084
+      },
+      {
+        "kind": "gpui",
+        "scenario": "mp4",
+        "repeat": 1,
+        "startup_ms": 211.43110000048182,
+        "startup_private_mib_peak": 130.3515625,
+        "cpu_one_core_percent": 5.095746558710127,
+        "cpu_machine_percent": 0.15924207995969147,
+        "private_mib_mean": 149.1389358108108,
+        "private_mib_peak": 149.9609375,
+        "working_set_mib_mean": 126.34920467342343,
+        "process_count_max": 1,
+        "duration_s": 11.958502899999985
+      },
+      {
+        "kind": "gpui",
+        "scenario": "mp4",
+        "repeat": 2,
+        "startup_ms": 216.47889999985637,
+        "startup_private_mib_peak": 130.76953125,
+        "cpu_one_core_percent": 7.067195168063628,
+        "cpu_machine_percent": 0.22084984900198837,
+        "private_mib_mean": 148.548828125,
+        "private_mib_peak": 149.36328125,
+        "working_set_mib_mean": 125.79186789772727,
+        "process_count_max": 1,
+        "duration_s": 11.938965600000301
+      },
+      {
+        "kind": "gpui",
+        "scenario": "mp4",
+        "repeat": 3,
+        "startup_ms": 210.61329999974987,
+        "startup_private_mib_peak": 132.00390625,
+        "cpu_one_core_percent": 5.238714384285861,
+        "cpu_machine_percent": 0.16370982450893315,
+        "private_mib_mean": 148.52865767045455,
+        "private_mib_peak": 149.359375,
+        "working_set_mib_mean": 125.72926136363637,
+        "process_count_max": 1,
+        "duration_s": 11.93040800000017
+      },
+      {
+        "kind": "gpui",
+        "scenario": "hidden",
+        "repeat": 1,
+        "startup_ms": null,
+        "startup_private_mib_peak": 34.328125,
+        "cpu_one_core_percent": 1.1785885744534916,
+        "cpu_machine_percent": 0.036830892951671614,
+        "private_mib_mean": 30.17578125,
+        "private_mib_peak": 30.17578125,
+        "working_set_mib_mean": 42.9609375,
+        "process_count_max": 1,
+        "duration_s": 11.931644600000254
+      },
+      {
+        "kind": "gpui",
+        "scenario": "hidden",
+        "repeat": 2,
+        "startup_ms": null,
+        "startup_private_mib_peak": 34.32421875,
+        "cpu_one_core_percent": 3.3873817997611972,
+        "cpu_machine_percent": 0.10585568124253741,
+        "private_mib_mean": 30.17578125,
+        "private_mib_peak": 30.17578125,
+        "working_set_mib_mean": 42.96555397727273,
+        "process_count_max": 1,
+        "duration_s": 11.993038400000842
+      },
+      {
+        "kind": "gpui",
+        "scenario": "hidden",
+        "repeat": 3,
+        "startup_ms": null,
+        "startup_private_mib_peak": 34.32421875,
+        "cpu_one_core_percent": 3.267713655645743,
+        "cpu_machine_percent": 0.10211605173892947,
+        "private_mib_mean": 30.17578125,
+        "private_mib_peak": 30.17578125,
+        "working_set_mib_mean": 42.96875,
+        "process_count_max": 1,
+        "duration_s": 11.954076800000621
+      }
+    ]
+  },
+  "aggregated": [
+    {
+      "scenario": "builtin",
+      "kind": "gpui",
+      "startup_ms": {
+        "mean": 301.42866666665213,
+        "min": 215.68649999971967,
+        "max": 461.3027000004877
+      },
+      "startup_private_mib_peak": {
+        "mean": 76.12369791666667,
+        "min": 71.65234375,
+        "max": 78.77734375
+      },
+      "cpu_one_core_percent": {
+        "mean": 1.9566562641185907,
+        "min": 0.9129819175573398,
+        "max": 2.4800526908132565
+      },
+      "cpu_machine_percent": {
+        "mean": 0.06114550825370596,
+        "min": 0.02853068492366687,
+        "max": 0.07750164658791427
+      },
+      "private_mib_mean": {
+        "mean": 100.65352852852853,
+        "min": 100.62844876126127,
+        "max": 100.69228603603604
+      },
+      "private_mib_peak": {
+        "mean": 101.453125,
+        "min": 101.25390625,
+        "max": 101.55859375
+      },
+      "working_set_mib_mean": {
+        "mean": 77.31884618993993,
+        "min": 77.309790259009,
+        "max": 77.32844172297297
+      },
+      "process_count_max": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      }
+    },
+    {
+      "scenario": "builtin",
+      "kind": "tauri",
+      "startup_ms": {
+        "mean": 426.64100000032096,
+        "min": 392.2095000007175,
+        "max": 455.87230000001
+      },
+      "startup_private_mib_peak": {
+        "mean": 238.32682291666666,
+        "min": 154.97265625,
+        "max": 280.70703125
+      },
+      "cpu_one_core_percent": {
+        "mean": 5.649069891101103,
+        "min": 1.8342588367547814,
+        "max": 9.773067435179238
+      },
+      "cpu_machine_percent": {
+        "mean": 0.17653343409690947,
+        "min": 0.05732058864858692,
+        "max": 0.3054083573493512
+      },
+      "private_mib_mean": {
+        "mean": 333.8901034125644,
+        "min": 327.5596494932432,
+        "max": 340.4760346283784
+      },
+      "private_mib_peak": {
+        "mean": 341.4153645833333,
+        "min": 335.66015625,
+        "max": 346.4765625
+      },
+      "working_set_mib_mean": {
+        "mean": 426.93178568495955,
+        "min": 424.40286690848217,
+        "max": 428.5137950450451
+      },
+      "process_count_max": {
+        "mean": 7,
+        "min": 7,
+        "max": 7
+      }
+    },
+    {
+      "scenario": "gif",
+      "kind": "gpui",
+      "startup_ms": {
+        "mean": 238.72276666649364,
+        "min": 221.1515999997573,
+        "max": 254.07040000027337
+      },
+      "startup_private_mib_peak": {
+        "mean": 106.13541666666667,
+        "min": 99.64453125,
+        "max": 118.9375
+      },
+      "cpu_one_core_percent": {
+        "mean": 4.482337016811355,
+        "min": 3.2625289861867337,
+        "max": 5.223330036200231
+      },
+      "cpu_machine_percent": {
+        "mean": 0.14007303177535485,
+        "min": 0.10195403081833543,
+        "max": 0.16322906363125722
+      },
+      "private_mib_mean": {
+        "mean": 119.83348582957957,
+        "min": 119.77185388513513,
+        "max": 119.90917088963964
+      },
+      "private_mib_peak": {
+        "mean": 120.66015625,
+        "min": 120.5859375,
+        "max": 120.7578125
+      },
+      "working_set_mib_mean": {
+        "mean": 97.3230808933934,
+        "min": 97.29057573198199,
+        "max": 97.38045467342343
+      },
+      "process_count_max": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      }
+    },
+    {
+      "scenario": "gif",
+      "kind": "tauri",
+      "startup_ms": {
+        "mean": 433.9481333333121,
+        "min": 383.8356999995085,
+        "max": 465.00990000004094
+      },
+      "startup_private_mib_peak": {
+        "mean": 271.88671875,
+        "min": 199.0859375,
+        "max": 313.52734375
+      },
+      "cpu_one_core_percent": {
+        "mean": 17.55657238799286,
+        "min": 13.934832683406592,
+        "max": 21.10527647086733
+      },
+      "cpu_machine_percent": {
+        "mean": 0.5486428871247768,
+        "min": 0.435463521356456,
+        "max": 0.6595398897146041
+      },
+      "private_mib_mean": {
+        "mean": 338.48918268410455,
+        "min": 331.5702421171171,
+        "max": 342.0854096283784
+      },
+      "private_mib_peak": {
+        "mean": 371.6848958333333,
+        "min": 367.1484375,
+        "max": 379.171875
+      },
+      "working_set_mib_mean": {
+        "mean": 447.7120484831422,
+        "min": 442.5164695945946,
+        "max": 453.6637809684685
+      },
+      "process_count_max": {
+        "mean": 7,
+        "min": 7,
+        "max": 7
+      }
+    },
+    {
+      "scenario": "mp4",
+      "kind": "gpui",
+      "startup_ms": {
+        "mean": 212.84110000002934,
+        "min": 210.61329999974987,
+        "max": 216.47889999985637
+      },
+      "startup_private_mib_peak": {
+        "mean": 131.04166666666666,
+        "min": 130.3515625,
+        "max": 132.00390625
+      },
+      "cpu_one_core_percent": {
+        "mean": 5.800552037019872,
+        "min": 5.095746558710127,
+        "max": 7.067195168063628
+      },
+      "cpu_machine_percent": {
+        "mean": 0.181267251156871,
+        "min": 0.15924207995969147,
+        "max": 0.22084984900198837
+      },
+      "private_mib_mean": {
+        "mean": 148.73880720208845,
+        "min": 148.52865767045455,
+        "max": 149.1389358108108
+      },
+      "private_mib_peak": {
+        "mean": 149.56119791666666,
+        "min": 149.359375,
+        "max": 149.9609375
+      },
+      "working_set_mib_mean": {
+        "mean": 125.95677797826235,
+        "min": 125.72926136363637,
+        "max": 126.34920467342343
+      },
+      "process_count_max": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      }
+    },
+    {
+      "scenario": "mp4",
+      "kind": "tauri",
+      "startup_ms": {
+        "mean": 490.1440000000245,
+        "min": 468.85980000024574,
+        "max": 530.3610999999364
+      },
+      "startup_private_mib_peak": {
+        "mean": 338.3736979166667,
+        "min": 332.0,
+        "max": 342.109375
+      },
+      "cpu_one_core_percent": {
+        "mean": 22.97646520876842,
+        "min": 22.568683689920043,
+        "max": 23.56722520194234
+      },
+      "cpu_machine_percent": {
+        "mean": 0.7180145377740131,
+        "min": 0.7052713653100013,
+        "max": 0.7364757875606981
+      },
+      "private_mib_mean": {
+        "mean": 367.3868563469816,
+        "min": 363.142650462963,
+        "max": 372.88671875
+      },
+      "private_mib_peak": {
+        "mean": 411.27734375,
+        "min": 405.81640625,
+        "max": 421.13671875
+      },
+      "working_set_mib_mean": {
+        "mean": 477.3644553592918,
+        "min": 476.2694595756881,
+        "max": 478.1925274884259
+      },
+      "process_count_max": {
+        "mean": 7,
+        "min": 7,
+        "max": 7
+      }
+    },
+    {
+      "scenario": "hidden",
+      "kind": "gpui",
+      "startup_private_mib_peak": {
+        "mean": 34.325520833333336,
+        "min": 34.32421875,
+        "max": 34.328125
+      },
+      "cpu_one_core_percent": {
+        "mean": 2.6112280099534773,
+        "min": 1.1785885744534916,
+        "max": 3.3873817997611972
+      },
+      "cpu_machine_percent": {
+        "mean": 0.08160087531104616,
+        "min": 0.036830892951671614,
+        "max": 0.10585568124253741
+      },
+      "private_mib_mean": {
+        "mean": 30.17578125,
+        "min": 30.17578125,
+        "max": 30.17578125
+      },
+      "private_mib_peak": {
+        "mean": 30.17578125,
+        "min": 30.17578125,
+        "max": 30.17578125
+      },
+      "working_set_mib_mean": {
+        "mean": 42.96508049242424,
+        "min": 42.9609375,
+        "max": 42.96875
+      },
+      "process_count_max": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      }
+    },
+    {
+      "scenario": "hidden",
+      "kind": "tauri",
+      "startup_private_mib_peak": {
+        "mean": 28.0,
+        "min": 27.72265625,
+        "max": 28.46484375
+      },
+      "cpu_one_core_percent": {
+        "mean": 4.616436508313686,
+        "min": 4.170946614018618,
+        "max": 4.859465313819497
+      },
+      "cpu_machine_percent": {
+        "mean": 0.14426364088480267,
+        "min": 0.1303420816880818,
+        "max": 0.15185829105685927
+      },
+      "private_mib_mean": {
+        "mean": 27.745976445195197,
+        "min": 27.702773085585587,
+        "max": 27.8125
+      },
+      "private_mib_peak": {
+        "mean": 27.75390625,
+        "min": 27.72265625,
+        "max": 27.8125
+      },
+      "working_set_mib_mean": {
+        "mean": 40.695077890390394,
+        "min": 40.686796171171174,
+        "max": 40.703125
+      },
+      "process_count_max": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      }
+    }
+  ],
+  "optimizations": [
+    {
+      "case": "320×240",
+      "before_ms": 0.4517344666666668,
+      "after_ms": 0.10099993333333344,
+      "reduction_percent": 77.6417473568912,
+      "after_p95_ms": 0.11926666666666667,
+      "after_full_ms": 0.3111496666666669
+    },
+    {
+      "case": "960×360（含旋转）",
+      "before_ms": 2.1243303333333334,
+      "after_ms": 0.6941014666666672,
+      "reduction_percent": 67.32610480698935,
+      "after_p95_ms": 0.768,
+      "after_full_ms": 1.1222141333333329
+    },
+    {
+      "case": "双屏合成",
+      "before_ms": 2.6117000666666668,
+      "after_ms": 0.8236247999999998,
+      "reduction_percent": 68.46403572477607,
+      "after_p95_ms": 0.9222,
+      "after_full_ms": 1.467138333333334
+    }
+  ],
+  "soak": {
+    "kind": "gpui",
+    "scenario": "gif",
+    "repeat": 99,
+    "startup_ms": 258.0934999996316,
+    "startup_private_mib_peak": 117.1953125,
+    "cpu_one_core_percent": 6.746626512946271,
+    "cpu_machine_percent": 0.21083207852957098,
+    "private_mib_mean": 119.94076344936708,
+    "private_mib_peak": 127.6953125,
+    "working_set_mib_mean": 97.28574960443038,
+    "process_count_max": 1,
+    "duration_s": 59.983682099999896,
+    "first_10s_private_mib": 121.55740489130434,
+    "last_10s_private_mib": 119.5178753396739,
+    "delta_mib": -2.0395295516304373
+  },
+  "cpu": {
+    "Name": "AMD Ryzen 9 7950X 16-Core Processor            ",
+    "NumberOfCores": 16,
+    "NumberOfLogicalProcessors": 32
+  },
+  "gpu": [
+    {
+      "Name": "AMD Radeon(TM) Graphics",
+      "DriverVersion": "32.0.21045.16010"
+    },
+    {
+      "Name": "NVIDIA GeForce RTX 5080",
+      "DriverVersion": "32.0.16.1088"
+    },
+    {
+      "Name": "GameViewer Virtual Display Adapter",
+      "DriverVersion": "15.6.5.199"
+    }
+  ],
+  "os": {
+    "Caption": "Microsoft Windows 11 专业版",
+    "Version": "10.0.26300",
+    "BuildNumber": "26300",
+    "TotalVisibleMemorySize": 66222536
+  },
+  "ffmpeg": {
+    "url": "https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.7z",
+    "sha256": "835b9a733445ba7a56a37a26cf7bde84e2f3ce7da2a8ec984276bb2abb1b922c",
+    "version": "ffmpeg version 9.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "downloaded_at": "2026-12-03T08:41:47.559048+00:00",
+    "exe_bytes": 110590976
+  },
+  "isolation": {
+    "source_files": 34,
+    "changed": [],
+    "old_config_unchanged": false,
+    "old_config_last_write": "2026-12-03T17:01:05.920364+08:00",
+    "old_config_before_sha256": "7c8d1b8f185d38782dff4b259cda9a0db7738351bc27d9382978fc04ddaa2a8a",
+    "old_config_current_sha256": "6303abbc8e8ff9513ef9737f0b6801ff37dd428852efcf8990b76e6de65ceab9",
+    "checked_at": "2026-12-03T09:18:46.122309+00:00"
+  },
+  "background_before_mib": 102.67052087598962,
+  "lifecycle": {
+    "windows_opened": 3,
+    "engine_frames": 7
+  }
+}

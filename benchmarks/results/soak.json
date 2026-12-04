@@ -1,0 +1,17 @@
+{
+  "kind": "gpui",
+  "scenario": "gif",
+  "repeat": 99,
+  "startup_ms": 258.0934999996316,
+  "startup_private_mib_peak": 117.1953125,
+  "cpu_one_core_percent": 6.746626512946271,
+  "cpu_machine_percent": 0.21083207852957098,
+  "private_mib_mean": 119.94076344936708,
+  "private_mib_peak": 127.6953125,
+  "working_set_mib_mean": 97.28574960443038,
+  "process_count_max": 1,
+  "duration_s": 59.983682099999896,
+  "first_10s_private_mib": 121.55740489130434,
+  "last_10s_private_mib": 119.5178753396739,
+  "delta_mib": -2.0395295516304373
+}

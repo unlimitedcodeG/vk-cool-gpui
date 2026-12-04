@@ -1,0 +1,1735 @@
+{
+  "kind": "gpui",
+  "scenario": "builtin",
+  "repeat": 3,
+  "startup_ms": 215.68649999971967,
+  "startup_private_mib_peak": 78.77734375,
+  "cpu_one_core_percent": 2.476934183985176,
+  "cpu_machine_percent": 0.07740419324953675,
+  "private_mib_mean": 100.63985078828829,
+  "private_mib_peak": 101.546875,
+  "working_set_mib_mean": 77.31830658783784,
+  "process_count_max": 1,
+  "duration_s": 11.985582900000736,
+  "raw": [
+    {
+      "t": 0.009412099999281054,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105693184,
+          "working_set_bytes": 81174528,
+          "cpu_seconds": 0.203125
+        }
+      ],
+      "private_bytes": 105693184,
+      "working_set_bytes": 81174528,
+      "process_count": 1
+    },
+    {
+      "t": 0.11866169999939302,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105693184,
+          "working_set_bytes": 81174528,
+          "cpu_seconds": 0.203125
+        }
+      ],
+      "private_bytes": 105693184,
+      "working_set_bytes": 81174528,
+      "process_count": 1
+    },
+    {
+      "t": 0.22722849999991013,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105693184,
+          "working_set_bytes": 81174528,
+          "cpu_seconds": 0.203125
+        }
+      ],
+      "private_bytes": 105693184,
+      "working_set_bytes": 81174528,
+      "process_count": 1
+    },
+    {
+      "t": 0.33640599999944243,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105693184,
+          "working_set_bytes": 81174528,
+          "cpu_seconds": 0.203125
+        }
+      ],
+      "private_bytes": 105693184,
+      "working_set_bytes": 81174528,
+      "process_count": 1
+    },
+    {
+      "t": 0.4457689999999275,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105693184,
+          "working_set_bytes": 81174528,
+          "cpu_seconds": 0.21875
+        }
+      ],
+      "private_bytes": 105693184,
+      "working_set_bytes": 81174528,
+      "process_count": 1
+    },
+    {
+      "t": 0.554472299999361,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105693184,
+          "working_set_bytes": 81174528,
+          "cpu_seconds": 0.21875
+        }
+      ],
+      "private_bytes": 105693184,
+      "working_set_bytes": 81174528,
+      "process_count": 1
+    },
+    {
+      "t": 0.6630696999991414,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105693184,
+          "working_set_bytes": 81174528,
+          "cpu_seconds": 0.21875
+        }
+      ],
+      "private_bytes": 105693184,
+      "working_set_bytes": 81174528,
+      "process_count": 1
+    },
+    {
+      "t": 0.7709985999999844,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105693184,
+          "working_set_bytes": 81174528,
+          "cpu_seconds": 0.21875
+        }
+      ],
+      "private_bytes": 105693184,
+      "working_set_bytes": 81174528,
+      "process_count": 1
+    },
+    {
+      "t": 0.8801211999998486,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 104652800,
+          "working_set_bytes": 80203776,
+          "cpu_seconds": 0.21875
+        }
+      ],
+      "private_bytes": 104652800,
+      "working_set_bytes": 80203776,
+      "process_count": 1
+    },
+    {
+      "t": 0.9890097999996215,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105271296,
+          "working_set_bytes": 80596992,
+          "cpu_seconds": 0.21875
+        }
+      ],
+      "private_bytes": 105271296,
+      "working_set_bytes": 80596992,
+      "process_count": 1
+    },
+    {
+      "t": 1.0974060999997164,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105496576,
+          "working_set_bytes": 81059840,
+          "cpu_seconds": 0.21875
+        }
+      ],
+      "private_bytes": 105496576,
+      "working_set_bytes": 81059840,
+      "process_count": 1
+    },
+    {
+      "t": 1.2065920999993978,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105496576,
+          "working_set_bytes": 81059840,
+          "cpu_seconds": 0.21875
+        }
+      ],
+      "private_bytes": 105496576,
+      "working_set_bytes": 81059840,
+      "process_count": 1
+    },
+    {
+      "t": 1.315278699999908,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105496576,
+          "working_set_bytes": 81059840,
+          "cpu_seconds": 0.21875
+        }
+      ],
+      "private_bytes": 105496576,
+      "working_set_bytes": 81059840,
+      "process_count": 1
+    },
+    {
+      "t": 1.423366499999247,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105496576,
+          "working_set_bytes": 81059840,
+          "cpu_seconds": 0.234375
+        }
+      ],
+      "private_bytes": 105496576,
+      "working_set_bytes": 81059840,
+      "process_count": 1
+    },
+    {
+      "t": 1.5313749999995707,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105496576,
+          "working_set_bytes": 81059840,
+          "cpu_seconds": 0.234375
+        }
+      ],
+      "private_bytes": 105496576,
+      "working_set_bytes": 81059840,
+      "process_count": 1
+    },
+    {
+      "t": 1.639015599999766,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105496576,
+          "working_set_bytes": 81059840,
+          "cpu_seconds": 0.234375
+        }
+      ],
+      "private_bytes": 105496576,
+      "working_set_bytes": 81059840,
+      "process_count": 1
+    },
+    {
+      "t": 1.7470843999999488,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105496576,
+          "working_set_bytes": 81059840,
+          "cpu_seconds": 0.234375
+        }
+      ],
+      "private_bytes": 105496576,
+      "working_set_bytes": 81059840,
+      "process_count": 1
+    },
+    {
+      "t": 1.8563944999996238,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105496576,
+          "working_set_bytes": 81059840,
+          "cpu_seconds": 0.234375
+        }
+      ],
+      "private_bytes": 105496576,
+      "working_set_bytes": 81059840,
+      "process_count": 1
+    },
+    {
+      "t": 1.965348499999891,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 104665088,
+          "working_set_bytes": 80236544,
+          "cpu_seconds": 0.234375
+        }
+      ],
+      "private_bytes": 104665088,
+      "working_set_bytes": 80236544,
+      "process_count": 1
+    },
+    {
+      "t": 2.0744502999996257,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105283584,
+          "working_set_bytes": 80859136,
+          "cpu_seconds": 0.234375
+        }
+      ],
+      "private_bytes": 105283584,
+      "working_set_bytes": 80859136,
+      "process_count": 1
+    },
+    {
+      "t": 2.182703699999365,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 106479616,
+          "working_set_bytes": 81821696,
+          "cpu_seconds": 0.234375
+        }
+      ],
+      "private_bytes": 106479616,
+      "working_set_bytes": 81821696,
+      "process_count": 1
+    },
+    {
+      "t": 2.2916551999996955,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 106479616,
+          "working_set_bytes": 81821696,
+          "cpu_seconds": 0.234375
+        }
+      ],
+      "private_bytes": 106479616,
+      "working_set_bytes": 81821696,
+      "process_count": 1
+    },
+    {
+      "t": 2.400653099999545,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 106479616,
+          "working_set_bytes": 81821696,
+          "cpu_seconds": 0.234375
+        }
+      ],
+      "private_bytes": 106479616,
+      "working_set_bytes": 81821696,
+      "process_count": 1
+    },
+    {
+      "t": 2.5094639999997526,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 106479616,
+          "working_set_bytes": 81821696,
+          "cpu_seconds": 0.234375
+        }
+      ],
+      "private_bytes": 106479616,
+      "working_set_bytes": 81821696,
+      "process_count": 1
+    },
+    {
+      "t": 2.6181019999994533,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 106479616,
+          "working_set_bytes": 81821696,
+          "cpu_seconds": 0.234375
+        }
+      ],
+      "private_bytes": 106479616,
+      "working_set_bytes": 81821696,
+      "process_count": 1
+    },
+    {
+      "t": 2.7269459999997707,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 106479616,
+          "working_set_bytes": 81821696,
+          "cpu_seconds": 0.234375
+        }
+      ],
+      "private_bytes": 106479616,
+      "working_set_bytes": 81821696,
+      "process_count": 1
+    },
+    {
+      "t": 2.835748099999364,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 106479616,
+          "working_set_bytes": 81821696,
+          "cpu_seconds": 0.234375
+        }
+      ],
+      "private_bytes": 106479616,
+      "working_set_bytes": 81821696,
+      "process_count": 1
+    },
+    {
+      "t": 2.9451492999996844,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 104964096,
+          "working_set_bytes": 80519168,
+          "cpu_seconds": 0.234375
+        }
+      ],
+      "private_bytes": 104964096,
+      "working_set_bytes": 80519168,
+      "process_count": 1
+    },
+    {
+      "t": 3.0533192999992025,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 104964096,
+          "working_set_bytes": 80519168,
+          "cpu_seconds": 0.25
+        }
+      ],
+      "private_bytes": 104964096,
+      "working_set_bytes": 80519168,
+      "process_count": 1
+    },
+    {
+      "t": 3.1622673999991093,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105582592,
+          "working_set_bytes": 81137664,
+          "cpu_seconds": 0.265625
+        }
+      ],
+      "private_bytes": 105582592,
+      "working_set_bytes": 81137664,
+      "process_count": 1
+    },
+    {
+      "t": 3.2709845999997924,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105807872,
+          "working_set_bytes": 81354752,
+          "cpu_seconds": 0.265625
+        }
+      ],
+      "private_bytes": 105807872,
+      "working_set_bytes": 81354752,
+      "process_count": 1
+    },
+    {
+      "t": 3.379536699999335,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105807872,
+          "working_set_bytes": 81354752,
+          "cpu_seconds": 0.265625
+        }
+      ],
+      "private_bytes": 105807872,
+      "working_set_bytes": 81354752,
+      "process_count": 1
+    },
+    {
+      "t": 3.4886255999999776,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105807872,
+          "working_set_bytes": 81354752,
+          "cpu_seconds": 0.28125
+        }
+      ],
+      "private_bytes": 105807872,
+      "working_set_bytes": 81354752,
+      "process_count": 1
+    },
+    {
+      "t": 3.598050499999772,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105807872,
+          "working_set_bytes": 81354752,
+          "cpu_seconds": 0.28125
+        }
+      ],
+      "private_bytes": 105807872,
+      "working_set_bytes": 81354752,
+      "process_count": 1
+    },
+    {
+      "t": 3.7080926999997246,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105807872,
+          "working_set_bytes": 81354752,
+          "cpu_seconds": 0.28125
+        }
+      ],
+      "private_bytes": 105807872,
+      "working_set_bytes": 81354752,
+      "process_count": 1
+    },
+    {
+      "t": 3.818206199999622,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105807872,
+          "working_set_bytes": 81354752,
+          "cpu_seconds": 0.28125
+        }
+      ],
+      "private_bytes": 105807872,
+      "working_set_bytes": 81354752,
+      "process_count": 1
+    },
+    {
+      "t": 3.930121199999121,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 104980480,
+          "working_set_bytes": 80539648,
+          "cpu_seconds": 0.28125
+        }
+      ],
+      "private_bytes": 104980480,
+      "working_set_bytes": 80539648,
+      "process_count": 1
+    },
+    {
+      "t": 4.040732499999649,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 104980480,
+          "working_set_bytes": 80539648,
+          "cpu_seconds": 0.3125
+        }
+      ],
+      "private_bytes": 104980480,
+      "working_set_bytes": 80539648,
+      "process_count": 1
+    },
+    {
+      "t": 4.150403599999663,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 104980480,
+          "working_set_bytes": 80539648,
+          "cpu_seconds": 0.3125
+        }
+      ],
+      "private_bytes": 104980480,
+      "working_set_bytes": 80539648,
+      "process_count": 1
+    },
+    {
+      "t": 4.259814899999583,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105766912,
+          "working_set_bytes": 81321984,
+          "cpu_seconds": 0.328125
+        }
+      ],
+      "private_bytes": 105766912,
+      "working_set_bytes": 81321984,
+      "process_count": 1
+    },
+    {
+      "t": 4.369071099999928,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105766912,
+          "working_set_bytes": 81321984,
+          "cpu_seconds": 0.328125
+        }
+      ],
+      "private_bytes": 105766912,
+      "working_set_bytes": 81321984,
+      "process_count": 1
+    },
+    {
+      "t": 4.477929399999994,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105766912,
+          "working_set_bytes": 81321984,
+          "cpu_seconds": 0.328125
+        }
+      ],
+      "private_bytes": 105766912,
+      "working_set_bytes": 81321984,
+      "process_count": 1
+    },
+    {
+      "t": 4.5863808999993125,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105766912,
+          "working_set_bytes": 81321984,
+          "cpu_seconds": 0.328125
+        }
+      ],
+      "private_bytes": 105766912,
+      "working_set_bytes": 81321984,
+      "process_count": 1
+    },
+    {
+      "t": 4.697241199999553,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105766912,
+          "working_set_bytes": 81321984,
+          "cpu_seconds": 0.328125
+        }
+      ],
+      "private_bytes": 105766912,
+      "working_set_bytes": 81321984,
+      "process_count": 1
+    },
+    {
+      "t": 4.806671800000004,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105766912,
+          "working_set_bytes": 81321984,
+          "cpu_seconds": 0.328125
+        }
+      ],
+      "private_bytes": 105766912,
+      "working_set_bytes": 81321984,
+      "process_count": 1
+    },
+    {
+      "t": 4.916090199999417,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 104960000,
+          "working_set_bytes": 80527360,
+          "cpu_seconds": 0.328125
+        }
+      ],
+      "private_bytes": 104960000,
+      "working_set_bytes": 80527360,
+      "process_count": 1
+    },
+    {
+      "t": 5.0248024999991685,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 104960000,
+          "working_set_bytes": 80527360,
+          "cpu_seconds": 0.328125
+        }
+      ],
+      "private_bytes": 104960000,
+      "working_set_bytes": 80527360,
+      "process_count": 1
+    },
+    {
+      "t": 5.133376699999644,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 104960000,
+          "working_set_bytes": 80527360,
+          "cpu_seconds": 0.328125
+        }
+      ],
+      "private_bytes": 104960000,
+      "working_set_bytes": 80527360,
+      "process_count": 1
+    },
+    {
+      "t": 5.242126499999358,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105578496,
+          "working_set_bytes": 81145856,
+          "cpu_seconds": 0.328125
+        }
+      ],
+      "private_bytes": 105578496,
+      "working_set_bytes": 81145856,
+      "process_count": 1
+    },
+    {
+      "t": 5.35129809999944,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105844736,
+          "working_set_bytes": 81399808,
+          "cpu_seconds": 0.34375
+        }
+      ],
+      "private_bytes": 105844736,
+      "working_set_bytes": 81399808,
+      "process_count": 1
+    },
+    {
+      "t": 5.4600580999995145,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105844736,
+          "working_set_bytes": 81399808,
+          "cpu_seconds": 0.34375
+        }
+      ],
+      "private_bytes": 105844736,
+      "working_set_bytes": 81399808,
+      "process_count": 1
+    },
+    {
+      "t": 5.568381999999474,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105844736,
+          "working_set_bytes": 81399808,
+          "cpu_seconds": 0.34375
+        }
+      ],
+      "private_bytes": 105844736,
+      "working_set_bytes": 81399808,
+      "process_count": 1
+    },
+    {
+      "t": 5.676806999999826,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105844736,
+          "working_set_bytes": 81399808,
+          "cpu_seconds": 0.34375
+        }
+      ],
+      "private_bytes": 105844736,
+      "working_set_bytes": 81399808,
+      "process_count": 1
+    },
+    {
+      "t": 5.785793699999886,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105844736,
+          "working_set_bytes": 81399808,
+          "cpu_seconds": 0.34375
+        }
+      ],
+      "private_bytes": 105844736,
+      "working_set_bytes": 81399808,
+      "process_count": 1
+    },
+    {
+      "t": 5.894534299999577,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105844736,
+          "working_set_bytes": 81399808,
+          "cpu_seconds": 0.34375
+        }
+      ],
+      "private_bytes": 105844736,
+      "working_set_bytes": 81399808,
+      "process_count": 1
+    },
+    {
+      "t": 6.002872099999877,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 104960000,
+          "working_set_bytes": 80527360,
+          "cpu_seconds": 0.34375
+        }
+      ],
+      "private_bytes": 104960000,
+      "working_set_bytes": 80527360,
+      "process_count": 1
+    },
+    {
+      "t": 6.1110924999993586,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 104960000,
+          "working_set_bytes": 80527360,
+          "cpu_seconds": 0.359375
+        }
+      ],
+      "private_bytes": 104960000,
+      "working_set_bytes": 80527360,
+      "process_count": 1
+    },
+    {
+      "t": 6.218558299999131,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 104960000,
+          "working_set_bytes": 80527360,
+          "cpu_seconds": 0.359375
+        }
+      ],
+      "private_bytes": 104960000,
+      "working_set_bytes": 80527360,
+      "process_count": 1
+    },
+    {
+      "t": 6.3271936999999525,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105775104,
+          "working_set_bytes": 81330176,
+          "cpu_seconds": 0.359375
+        }
+      ],
+      "private_bytes": 105775104,
+      "working_set_bytes": 81330176,
+      "process_count": 1
+    },
+    {
+      "t": 6.43539249999958,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105775104,
+          "working_set_bytes": 81330176,
+          "cpu_seconds": 0.359375
+        }
+      ],
+      "private_bytes": 105775104,
+      "working_set_bytes": 81330176,
+      "process_count": 1
+    },
+    {
+      "t": 6.544147699999485,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105775104,
+          "working_set_bytes": 81330176,
+          "cpu_seconds": 0.359375
+        }
+      ],
+      "private_bytes": 105775104,
+      "working_set_bytes": 81330176,
+      "process_count": 1
+    },
+    {
+      "t": 6.653486999999586,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105775104,
+          "working_set_bytes": 81330176,
+          "cpu_seconds": 0.359375
+        }
+      ],
+      "private_bytes": 105775104,
+      "working_set_bytes": 81330176,
+      "process_count": 1
+    },
+    {
+      "t": 6.76234469999963,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105775104,
+          "working_set_bytes": 81330176,
+          "cpu_seconds": 0.359375
+        }
+      ],
+      "private_bytes": 105775104,
+      "working_set_bytes": 81330176,
+      "process_count": 1
+    },
+    {
+      "t": 6.872527599999557,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105775104,
+          "working_set_bytes": 81330176,
+          "cpu_seconds": 0.375
+        }
+      ],
+      "private_bytes": 105775104,
+      "working_set_bytes": 81330176,
+      "process_count": 1
+    },
+    {
+      "t": 6.981289899999865,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 104955904,
+          "working_set_bytes": 80523264,
+          "cpu_seconds": 0.375
+        }
+      ],
+      "private_bytes": 104955904,
+      "working_set_bytes": 80523264,
+      "process_count": 1
+    },
+    {
+      "t": 7.089789599999676,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 104955904,
+          "working_set_bytes": 80523264,
+          "cpu_seconds": 0.375
+        }
+      ],
+      "private_bytes": 104955904,
+      "working_set_bytes": 80523264,
+      "process_count": 1
+    },
+    {
+      "t": 7.199153199999273,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 104955904,
+          "working_set_bytes": 80523264,
+          "cpu_seconds": 0.375
+        }
+      ],
+      "private_bytes": 104955904,
+      "working_set_bytes": 80523264,
+      "process_count": 1
+    },
+    {
+      "t": 7.307750799999667,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 104955904,
+          "working_set_bytes": 80523264,
+          "cpu_seconds": 0.390625
+        }
+      ],
+      "private_bytes": 104955904,
+      "working_set_bytes": 80523264,
+      "process_count": 1
+    },
+    {
+      "t": 7.4163338999996995,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105791488,
+          "working_set_bytes": 81350656,
+          "cpu_seconds": 0.390625
+        }
+      ],
+      "private_bytes": 105791488,
+      "working_set_bytes": 81350656,
+      "process_count": 1
+    },
+    {
+      "t": 7.525157799999761,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105791488,
+          "working_set_bytes": 81350656,
+          "cpu_seconds": 0.390625
+        }
+      ],
+      "private_bytes": 105791488,
+      "working_set_bytes": 81350656,
+      "process_count": 1
+    },
+    {
+      "t": 7.634377099999256,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105791488,
+          "working_set_bytes": 81350656,
+          "cpu_seconds": 0.390625
+        }
+      ],
+      "private_bytes": 105791488,
+      "working_set_bytes": 81350656,
+      "process_count": 1
+    },
+    {
+      "t": 7.7428579999996145,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105791488,
+          "working_set_bytes": 81350656,
+          "cpu_seconds": 0.390625
+        }
+      ],
+      "private_bytes": 105791488,
+      "working_set_bytes": 81350656,
+      "process_count": 1
+    },
+    {
+      "t": 7.851648899999418,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105791488,
+          "working_set_bytes": 81350656,
+          "cpu_seconds": 0.390625
+        }
+      ],
+      "private_bytes": 105791488,
+      "working_set_bytes": 81350656,
+      "process_count": 1
+    },
+    {
+      "t": 7.959965899999588,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 104955904,
+          "working_set_bytes": 80527360,
+          "cpu_seconds": 0.390625
+        }
+      ],
+      "private_bytes": 104955904,
+      "working_set_bytes": 80527360,
+      "process_count": 1
+    },
+    {
+      "t": 8.0682113999992,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 104955904,
+          "working_set_bytes": 80527360,
+          "cpu_seconds": 0.40625
+        }
+      ],
+      "private_bytes": 104955904,
+      "working_set_bytes": 80527360,
+      "process_count": 1
+    },
+    {
+      "t": 8.177047799999855,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 104955904,
+          "working_set_bytes": 80527360,
+          "cpu_seconds": 0.40625
+        }
+      ],
+      "private_bytes": 104955904,
+      "working_set_bytes": 80527360,
+      "process_count": 1
+    },
+    {
+      "t": 8.285052899999755,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 104947712,
+          "working_set_bytes": 80527360,
+          "cpu_seconds": 0.421875
+        }
+      ],
+      "private_bytes": 104947712,
+      "working_set_bytes": 80527360,
+      "process_count": 1
+    },
+    {
+      "t": 8.393442099999447,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 106094592,
+          "working_set_bytes": 81539072,
+          "cpu_seconds": 0.421875
+        }
+      ],
+      "private_bytes": 106094592,
+      "working_set_bytes": 81539072,
+      "process_count": 1
+    },
+    {
+      "t": 8.501402899999448,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 106094592,
+          "working_set_bytes": 81539072,
+          "cpu_seconds": 0.421875
+        }
+      ],
+      "private_bytes": 106094592,
+      "working_set_bytes": 81539072,
+      "process_count": 1
+    },
+    {
+      "t": 8.610447199999726,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 106094592,
+          "working_set_bytes": 81539072,
+          "cpu_seconds": 0.4375
+        }
+      ],
+      "private_bytes": 106094592,
+      "working_set_bytes": 81539072,
+      "process_count": 1
+    },
+    {
+      "t": 8.718594299999495,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 106094592,
+          "working_set_bytes": 81539072,
+          "cpu_seconds": 0.4375
+        }
+      ],
+      "private_bytes": 106094592,
+      "working_set_bytes": 81539072,
+      "process_count": 1
+    },
+    {
+      "t": 8.827264499999728,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 106094592,
+          "working_set_bytes": 81539072,
+          "cpu_seconds": 0.4375
+        }
+      ],
+      "private_bytes": 106094592,
+      "working_set_bytes": 81539072,
+      "process_count": 1
+    },
+    {
+      "t": 8.938002099999721,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 106094592,
+          "working_set_bytes": 81539072,
+          "cpu_seconds": 0.4375
+        }
+      ],
+      "private_bytes": 106094592,
+      "working_set_bytes": 81539072,
+      "process_count": 1
+    },
+    {
+      "t": 9.048067799999444,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105025536,
+          "working_set_bytes": 80605184,
+          "cpu_seconds": 0.4375
+        }
+      ],
+      "private_bytes": 105025536,
+      "working_set_bytes": 80605184,
+      "process_count": 1
+    },
+    {
+      "t": 9.157495399999789,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105025536,
+          "working_set_bytes": 80605184,
+          "cpu_seconds": 0.4375
+        }
+      ],
+      "private_bytes": 105025536,
+      "working_set_bytes": 80605184,
+      "process_count": 1
+    },
+    {
+      "t": 9.266780899999503,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105025536,
+          "working_set_bytes": 80605184,
+          "cpu_seconds": 0.4375
+        }
+      ],
+      "private_bytes": 105025536,
+      "working_set_bytes": 80605184,
+      "process_count": 1
+    },
+    {
+      "t": 9.376668699999755,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105852928,
+          "working_set_bytes": 81465344,
+          "cpu_seconds": 0.453125
+        }
+      ],
+      "private_bytes": 105852928,
+      "working_set_bytes": 81465344,
+      "process_count": 1
+    },
+    {
+      "t": 9.485713499999292,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105852928,
+          "working_set_bytes": 81465344,
+          "cpu_seconds": 0.453125
+        }
+      ],
+      "private_bytes": 105852928,
+      "working_set_bytes": 81465344,
+      "process_count": 1
+    },
+    {
+      "t": 9.594436999999743,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105852928,
+          "working_set_bytes": 81465344,
+          "cpu_seconds": 0.453125
+        }
+      ],
+      "private_bytes": 105852928,
+      "working_set_bytes": 81465344,
+      "process_count": 1
+    },
+    {
+      "t": 9.702833599999394,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105852928,
+          "working_set_bytes": 81465344,
+          "cpu_seconds": 0.453125
+        }
+      ],
+      "private_bytes": 105852928,
+      "working_set_bytes": 81465344,
+      "process_count": 1
+    },
+    {
+      "t": 9.811400099999446,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105852928,
+          "working_set_bytes": 81465344,
+          "cpu_seconds": 0.453125
+        }
+      ],
+      "private_bytes": 105852928,
+      "working_set_bytes": 81465344,
+      "process_count": 1
+    },
+    {
+      "t": 9.91985509999995,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105852928,
+          "working_set_bytes": 81465344,
+          "cpu_seconds": 0.453125
+        }
+      ],
+      "private_bytes": 105852928,
+      "working_set_bytes": 81465344,
+      "process_count": 1
+    },
+    {
+      "t": 10.028293999999732,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 104996864,
+          "working_set_bytes": 80621568,
+          "cpu_seconds": 0.453125
+        }
+      ],
+      "private_bytes": 104996864,
+      "working_set_bytes": 80621568,
+      "process_count": 1
+    },
+    {
+      "t": 10.137200599999233,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 104996864,
+          "working_set_bytes": 80621568,
+          "cpu_seconds": 0.453125
+        }
+      ],
+      "private_bytes": 104996864,
+      "working_set_bytes": 80621568,
+      "process_count": 1
+    },
+    {
+      "t": 10.245620999999119,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 104996864,
+          "working_set_bytes": 80621568,
+          "cpu_seconds": 0.453125
+        }
+      ],
+      "private_bytes": 104996864,
+      "working_set_bytes": 80621568,
+      "process_count": 1
+    },
+    {
+      "t": 10.36089609999999,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 104996864,
+          "working_set_bytes": 80621568,
+          "cpu_seconds": 0.453125
+        }
+      ],
+      "private_bytes": 104996864,
+      "working_set_bytes": 80621568,
+      "process_count": 1
+    },
+    {
+      "t": 10.469168399999944,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105799680,
+          "working_set_bytes": 81412096,
+          "cpu_seconds": 0.46875
+        }
+      ],
+      "private_bytes": 105799680,
+      "working_set_bytes": 81412096,
+      "process_count": 1
+    },
+    {
+      "t": 10.577603899999303,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105799680,
+          "working_set_bytes": 81412096,
+          "cpu_seconds": 0.46875
+        }
+      ],
+      "private_bytes": 105799680,
+      "working_set_bytes": 81412096,
+      "process_count": 1
+    },
+    {
+      "t": 10.686582499999531,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105799680,
+          "working_set_bytes": 81412096,
+          "cpu_seconds": 0.46875
+        }
+      ],
+      "private_bytes": 105799680,
+      "working_set_bytes": 81412096,
+      "process_count": 1
+    },
+    {
+      "t": 10.795117599999685,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105799680,
+          "working_set_bytes": 81412096,
+          "cpu_seconds": 0.46875
+        }
+      ],
+      "private_bytes": 105799680,
+      "working_set_bytes": 81412096,
+      "process_count": 1
+    },
+    {
+      "t": 10.90355559999989,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105799680,
+          "working_set_bytes": 81412096,
+          "cpu_seconds": 0.46875
+        }
+      ],
+      "private_bytes": 105799680,
+      "working_set_bytes": 81412096,
+      "process_count": 1
+    },
+    {
+      "t": 11.012493399999585,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 104988672,
+          "working_set_bytes": 80613376,
+          "cpu_seconds": 0.46875
+        }
+      ],
+      "private_bytes": 104988672,
+      "working_set_bytes": 80613376,
+      "process_count": 1
+    },
+    {
+      "t": 11.121086099999957,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 104988672,
+          "working_set_bytes": 80613376,
+          "cpu_seconds": 0.46875
+        }
+      ],
+      "private_bytes": 104988672,
+      "working_set_bytes": 80613376,
+      "process_count": 1
+    },
+    {
+      "t": 11.228270399999928,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 104988672,
+          "working_set_bytes": 80613376,
+          "cpu_seconds": 0.46875
+        }
+      ],
+      "private_bytes": 104988672,
+      "working_set_bytes": 80613376,
+      "process_count": 1
+    },
+    {
+      "t": 11.337478099999316,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 104464384,
+          "working_set_bytes": 80089088,
+          "cpu_seconds": 0.484375
+        }
+      ],
+      "private_bytes": 104464384,
+      "working_set_bytes": 80089088,
+      "process_count": 1
+    },
+    {
+      "t": 11.448116499999742,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 104464384,
+          "working_set_bytes": 80089088,
+          "cpu_seconds": 0.484375
+        }
+      ],
+      "private_bytes": 104464384,
+      "working_set_bytes": 80089088,
+      "process_count": 1
+    },
+    {
+      "t": 11.55704379999952,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105312256,
+          "working_set_bytes": 80924672,
+          "cpu_seconds": 0.484375
+        }
+      ],
+      "private_bytes": 105312256,
+      "working_set_bytes": 80924672,
+      "process_count": 1
+    },
+    {
+      "t": 11.66571919999933,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105312256,
+          "working_set_bytes": 80924672,
+          "cpu_seconds": 0.484375
+        }
+      ],
+      "private_bytes": 105312256,
+      "working_set_bytes": 80924672,
+      "process_count": 1
+    },
+    {
+      "t": 11.776816799999324,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105312256,
+          "working_set_bytes": 80924672,
+          "cpu_seconds": 0.5
+        }
+      ],
+      "private_bytes": 105312256,
+      "working_set_bytes": 80924672,
+      "process_count": 1
+    },
+    {
+      "t": 11.885597799999232,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 105312256,
+          "working_set_bytes": 80924672,
+          "cpu_seconds": 0.5
+        }
+      ],
+      "private_bytes": 105312256,
+      "working_set_bytes": 80924672,
+      "process_count": 1
+    },
+    {
+      "t": 11.994995000000017,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 104472576,
+          "working_set_bytes": 80097280,
+          "cpu_seconds": 0.5
+        }
+      ],
+      "private_bytes": 104472576,
+      "working_set_bytes": 80097280,
+      "process_count": 1
+    }
+  ],
+  "startup_raw": [
+    {
+      "t": 0.01423259999955917,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 2535424,
+          "working_set_bytes": 9428992,
+          "cpu_seconds": 0.015625
+        }
+      ],
+      "private_bytes": 2535424
+    },
+    {
+      "t": 0.0744924999999057,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 19058688,
+          "working_set_bytes": 35115008,
+          "cpu_seconds": 0.078125
+        }
+      ],
+      "private_bytes": 19058688
+    },
+    {
+      "t": 0.13470429999961198,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 48799744,
+          "working_set_bytes": 48103424,
+          "cpu_seconds": 0.125
+        }
+      ],
+      "private_bytes": 48799744
+    },
+    {
+      "t": 0.1949783000000025,
+      "processes": [
+        {
+          "pid": 27384,
+          "name": "vk-cool-gpui.exe",
+          "private_bytes": 82604032,
+          "working_set_bytes": 69885952,
+          "cpu_seconds": 0.15625
+        }
+      ],
+      "private_bytes": 82604032
+    }
+  ]
+}
