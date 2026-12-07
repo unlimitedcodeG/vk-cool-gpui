@@ -63,13 +63,14 @@ fn main() {
         engine.send(vk_cool_gpui::engine::Command::Visibility(true));
         application().with_assets(assets::Assets).run(move |cx| {
             init(cx);
+            ui::apply_theme(cx);
             let options = WindowOptions {
                 window_bounds: Some(WindowBounds::Windowed(Bounds::centered(
                     None,
-                    size(px(1180.), px(830.)),
+                    size(px(1120.), px(720.)),
                     cx,
                 ))),
-                window_min_size: Some(size(px(940.), px(730.))),
+                window_min_size: Some(size(px(960.), px(680.))),
                 titlebar: Some(TitlebarOptions {
                     title: Some(if std::env::var_os("VK_GPUI_BENCH_NAMESPACE").is_some() {
                         "VK-Cool GPUI · 基准预览".into()

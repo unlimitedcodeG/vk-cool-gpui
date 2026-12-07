@@ -1,8 +1,7 @@
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::{
     component::{
-        ActiveTheme, Sizable, StyledExt,
-        button::{Button, ButtonVariants},
+        StyledExt, Theme,
         slider::{Slider, SliderEvent, SliderState},
         switch::Switch,
     },
@@ -20,7 +19,7 @@ use tray_icon::{
 };
 use vk_cool_gpui::{
     branding,
-    compositor::{BuiltinTheme, DisplayConfig, MediaConfig, VideoDecoder},
+    compositor::{BuiltinTheme, DisplayConfig, MediaConfig, MediaKind, VideoDecoder},
     display_geometry::{self, Orientation},
     engine::{self, Command, Engine},
     telemetry,
@@ -30,6 +29,107 @@ use windows::Win32::{
     Foundation::HWND,
     UI::WindowsAndMessaging::{IsIconic, SW_HIDE, SW_RESTORE, SW_SHOW, ShowWindow},
 };
+
+mod palette {
+    use gpui_kit::*;
+
+    pub const CANVAS: u32 = 0xf1f5f9;
+    pub const SURFACE: u32 = 0xffffff;
+    pub const SURFACE_SUBTLE: u32 = 0xf8fafc;
+    pub const TRACK: u32 = 0xf1f5f9;
+    pub const BORDER: u32 = 0xe2e8f0;
+    pub const BORDER_STRONG: u32 = 0xcbd5e1;
+    pub const DIVIDER: u32 = 0xf1f5f9;
+
+    pub const INK_PRIMARY: u32 = 0x0f172a;
+    pub const INK_BODY: u32 = 0x334155;
+    pub const INK_MUTED: u32 = 0x64748b;
+    pub const INK_SUBTLE: u32 = 0x94a3b8;
+
+    pub const ACCENT: u32 = 0x0284c7;
+    pub const ACCENT_BRIGHT: u32 = 0x0ea5e9;
+    pub const ACCENT_HOVER: u32 = 0x0369a1;
+    pub const ACCENT_ACTIVE: u32 = 0x075985;
+    pub const ACCENT_SOFT: u32 = 0xf0f9ff;
+    pub const ACCENT_BADGE: u32 = 0xe0f2fe;
+    pub const ACCENT_BORDER: u32 = 0x7dd3fc;
+
+    pub const EMERALD: u32 = 0x10b981;
+    pub const EMERALD_SOFT: u32 = 0xecfdf5;
+    pub const EMERALD_BORDER: u32 = 0xa7f3d0;
+    pub const EMERALD_INK: u32 = 0x047857;
+
+    pub const AMBER_SOFT: u32 = 0xfffbeb;
+    pub const AMBER_BORDER: u32 = 0xfde68a;
+    pub const AMBER_INK: u32 = 0xb45309;
+
+    pub const DANGER_SOFT: u32 = 0xfef2f2;
+    pub const DANGER_BORDER: u32 = 0xfecaca;
+    pub const DANGER_INK: u32 = 0xb91c1c;
+
+    pub fn card_shadow() -> Vec<BoxShadow> {
+        vec![BoxShadow {
+            color: hsla(215. / 360., 0.28, 0.16, 0.045),
+            offset: point(px(0.), px(2.)),
+            blur_radius: px(10.),
+            spread_radius: px(0.),
+            inset: false,
+        }]
+    }
+
+    pub fn pill_shadow() -> Vec<BoxShadow> {
+        vec![BoxShadow {
+            color: hsla(215. / 360., 0.25, 0.16, 0.08),
+            offset: point(px(0.), px(1.)),
+            blur_radius: px(3.),
+            spread_radius: px(0.),
+            inset: false,
+        }]
+    }
+
+    pub fn preview_shadow() -> Vec<BoxShadow> {
+        vec![
+            BoxShadow {
+                color: hsla(215. / 360., 0.30, 0.15, 0.10),
+                offset: point(px(0.), px(8.)),
+                blur_radius: px(22.),
+                spread_radius: px(-2.),
+                inset: false,
+            },
+            BoxShadow {
+                color: hsla(215. / 360., 0.25, 0.15, 0.05),
+                offset: point(px(0.), px(2.)),
+                blur_radius: px(6.),
+                spread_radius: px(0.),
+                inset: false,
+            },
+        ]
+    }
+}
+
+pub fn apply_theme(cx: &mut App) {
+    Theme::update(cx, |theme| {
+        theme.colors.background = rgb(palette::SURFACE).into();
+        theme.colors.foreground = rgb(palette::INK_PRIMARY).into();
+        theme.colors.muted = rgb(palette::CANVAS).into();
+        theme.colors.muted_foreground = rgb(palette::INK_MUTED).into();
+        theme.colors.border = rgb(palette::BORDER).into();
+        theme.colors.primary = rgb(palette::ACCENT).into();
+        theme.colors.primary_hover = rgb(palette::ACCENT_HOVER).into();
+        theme.colors.primary_active = rgb(palette::ACCENT_ACTIVE).into();
+        theme.colors.primary_foreground = rgb(0xffffff).into();
+        theme.colors.button_primary = rgb(palette::ACCENT).into();
+        theme.colors.button_primary_hover = rgb(palette::ACCENT_HOVER).into();
+        theme.colors.button_primary_active = rgb(palette::ACCENT_ACTIVE).into();
+        theme.colors.button_primary_foreground = rgb(0xffffff).into();
+        theme.colors.slider_bar = rgb(palette::ACCENT_BRIGHT).into();
+        theme.colors.slider_thumb = rgb(palette::ACCENT).into();
+        theme.colors.switch = rgb(palette::BORDER_STRONG).into();
+        theme.colors.switch_thumb = rgb(0xffffff).into();
+        theme.radius = px(10.);
+        theme.radius_lg = px(16.);
+    });
+}
 
 pub struct NativeApp {
     engine: Engine,
@@ -363,21 +463,23 @@ impl NativeApp {
         })
         .detach();
     }
-    fn card(&self, cx: &App) -> Div {
+    fn card(&self) -> Div {
         div()
             .flex()
             .flex_col()
-            .gap_2()
+            .gap_3()
             .p_4()
-            .bg(cx.theme().background)
+            .bg(rgb(palette::SURFACE))
             .border_1()
-            .border_color(cx.theme().border)
-            .rounded_xl()
+            .border_color(rgb(palette::BORDER))
+            .rounded_2xl()
+            .shadow(palette::card_shadow())
     }
-    fn toggle(
+    fn hud_row(
         &self,
         key: usize,
         label: &str,
+        value: Option<String>,
         checked: bool,
         cx: &mut Context<Self>,
     ) -> impl IntoElement {
@@ -385,32 +487,198 @@ impl NativeApp {
             .flex()
             .items_center()
             .justify_between()
-            .gap_3()
-            .child(label.to_owned())
+            .gap_2()
+            .py_0p5()
             .child(
-                Switch::new(("hud", key))
-                    .accessibility_label(label.to_owned())
-                    .checked(checked)
-                    .on_change(cx.listener(move |this, v, _, cx| {
-                        let c = &mut this.config;
-                        *match key {
-                            0 => &mut c.show_cpu_temp,
-                            1 => &mut c.show_cpu_usage,
-                            2 => &mut c.show_cpu_power,
-                            3 => &mut c.show_cpu_freq,
-                            4 => &mut c.show_gpu_temp,
-                            5 => &mut c.show_gpu_usage,
-                            6 => &mut c.show_gpu_power,
-                            7 => &mut c.show_gpu_freq,
-                            8 => &mut c.show_ram_usage,
-                            9 => &mut c.show_clock,
-                            _ => &mut c.swap_rb,
-                        } = *v;
-                        this.apply(cx);
-                    })),
+                div()
+                    .text_sm()
+                    .text_color(rgb(palette::INK_BODY))
+                    .child(label.to_owned()),
+            )
+            .child(
+                div()
+                    .flex()
+                    .items_center()
+                    .gap_3()
+                    .when_some(value, |d, val| {
+                        d.child(
+                            div()
+                                .text_xs()
+                                .font_medium()
+                                .text_color(if checked {
+                                    rgb(palette::INK_BODY)
+                                } else {
+                                    rgb(palette::INK_SUBTLE)
+                                })
+                                .child(val),
+                        )
+                    })
+                    .child(
+                        Switch::new(("hud", key))
+                            .accessibility_label(label.to_owned())
+                            .checked(checked)
+                            .on_change(cx.listener(move |this, v, _, cx| {
+                                let c = &mut this.config;
+                                *match key {
+                                    0 => &mut c.show_cpu_temp,
+                                    1 => &mut c.show_cpu_usage,
+                                    2 => &mut c.show_cpu_power,
+                                    3 => &mut c.show_cpu_freq,
+                                    4 => &mut c.show_gpu_temp,
+                                    5 => &mut c.show_gpu_usage,
+                                    6 => &mut c.show_gpu_power,
+                                    7 => &mut c.show_gpu_freq,
+                                    8 => &mut c.show_ram_usage,
+                                    9 => &mut c.show_clock,
+                                    _ => &mut c.swap_rb,
+                                } = *v;
+                                this.apply(cx);
+                            })),
+                    ),
+            )
+    }
+    fn theme_card(
+        &self,
+        index: usize,
+        theme: BuiltinTheme,
+        title: &'static str,
+        subtitle: &'static str,
+        swatch_start: u32,
+        swatch_end: u32,
+        swatch_border: u32,
+        dot_color: u32,
+        active: bool,
+        cx: &mut Context<Self>,
+    ) -> impl IntoElement {
+        div()
+            .id(("theme-card", index))
+            .flex_1()
+            .min_w_0()
+            .flex()
+            .items_center()
+            .gap_2p5()
+            .px_2p5()
+            .py_2()
+            .rounded_xl()
+            .border_1()
+            .cursor_pointer()
+            .when(active, |d| {
+                d.bg(rgb(palette::ACCENT_SOFT))
+                    .border_color(rgb(palette::ACCENT_BORDER))
+                    .shadow(palette::pill_shadow())
+            })
+            .when(!active, |d| {
+                d.bg(rgb(palette::SURFACE_SUBTLE))
+                    .border_color(rgb(palette::BORDER))
+                    .hover(|s| {
+                        s.bg(rgb(palette::TRACK))
+                            .border_color(rgb(palette::BORDER_STRONG))
+                    })
+            })
+            .on_click(cx.listener(move |this, _, _, cx| {
+                this.config.screen_media.insert(
+                    this.selected.clone(),
+                    MediaConfig {
+                        builtin_theme: theme,
+                        ..Default::default()
+                    },
+                );
+                this.apply(cx);
+            }))
+            .child(
+                div()
+                    .w(px(28.))
+                    .h(px(28.))
+                    .flex_none()
+                    .rounded_lg()
+                    .border_1()
+                    .border_color(rgb(swatch_border))
+                    .bg(linear_gradient(
+                        135.,
+                        linear_color_stop(rgb(swatch_start), 0.0),
+                        linear_color_stop(rgb(swatch_end), 1.0),
+                    ))
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .child(
+                        div()
+                            .w(px(6.))
+                            .h(px(6.))
+                            .rounded_full()
+                            .bg(rgb(dot_color)),
+                    ),
+            )
+            .child(
+                div()
+                    .flex()
+                    .flex_col()
+                    .min_w_0()
+                    .overflow_hidden()
+                    .child(
+                        div()
+                            .text_xs()
+                            .font_semibold()
+                            .text_color(if active {
+                                rgb(palette::ACCENT_HOVER)
+                            } else {
+                                rgb(palette::INK_PRIMARY)
+                            })
+                            .child(title),
+                    )
+                    .child(
+                        div()
+                            .text_size(px(11.))
+                            .text_color(rgb(palette::INK_MUTED))
+                            .child(subtitle),
+                    ),
             )
     }
 }
+
+fn seg_pill(id: impl Into<ElementId>, label: impl Into<SharedString>, active: bool) -> Stateful<Div> {
+    div()
+        .id(id)
+        .px_2p5()
+        .py_1()
+        .rounded_md()
+        .text_xs()
+        .cursor_pointer()
+        .when(active, |d| {
+            d.bg(rgb(palette::SURFACE))
+                .text_color(rgb(palette::INK_PRIMARY))
+                .font_semibold()
+                .shadow(palette::pill_shadow())
+        })
+        .when(!active, |d| {
+            d.text_color(rgb(palette::INK_MUTED))
+                .font_medium()
+                .hover(|s| s.text_color(rgb(palette::INK_PRIMARY)))
+        })
+        .child(label.into())
+}
+
+fn ghost_btn(id: impl Into<ElementId>, label: impl Into<SharedString>) -> Stateful<Div> {
+    div()
+        .id(id)
+        .px_2p5()
+        .py_1()
+        .rounded_lg()
+        .border_1()
+        .border_color(rgb(palette::BORDER))
+        .bg(rgb(palette::SURFACE))
+        .text_xs()
+        .font_medium()
+        .text_color(rgb(palette::INK_BODY))
+        .cursor_pointer()
+        .hover(|s| {
+            s.bg(rgb(palette::SURFACE_SUBTLE))
+                .border_color(rgb(palette::BORDER_STRONG))
+                .text_color(rgb(palette::INK_PRIMARY))
+        })
+        .child(label.into())
+}
+
 impl Render for NativeApp {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         if self.preview.is_some()
@@ -421,13 +689,14 @@ impl Render for NativeApp {
             });
             window.request_animation_frame();
         }
-        let (targets, engine_selected, status, error, hardware, timing, t) = {
+        let (targets, engine_selected, status, error, hardware_connected, hardware_requested, timing, t) = {
             let s = self.engine.state.lock();
             (
                 s.targets.clone(),
                 s.selected.clone(),
                 s.status.clone(),
                 s.error.clone(),
+                s.hardware,
                 s.hardware_requested,
                 s.last_render_ms,
                 s.telemetry.clone(),
@@ -446,165 +715,280 @@ impl Render for NativeApp {
             .unwrap_or_default();
         let geometry = target.map(|t| display_geometry::resolve(t, orientation));
         let media = self.config.media_for(&self.selected);
-        let mut displays = div().flex().flex_wrap().gap_2();
-        for (i, target) in targets.iter().enumerate() {
-            let id = target.id.clone();
+
+        let native_res_badge = target
+            .map(|t| format!("{}×{}", t.width, t.height))
+            .unwrap_or_else(|| "320×240".into());
+        let canvas_caption = target
+            .zip(geometry)
+            .map(|(t, g)| {
+                if g.rotation == 0 {
+                    format!("原生 {}×{}", t.width, t.height)
+                } else {
+                    format!("原生 {}×{} · {}°", t.width, t.height, g.rotation)
+                }
+            })
+            .unwrap_or_default();
+        let selected_screen_name = target
+            .map(|t| t.name.clone())
+            .unwrap_or_else(|| "当前屏幕".into());
+
+        let mode_badge = if self.config.fps == 0 {
+            "STATIC"
+        } else {
+            match media.media_kind {
+                MediaKind::Builtin => "BUILTIN",
+                MediaKind::Image => "IMAGE",
+                MediaKind::Gif => "GIF",
+                MediaKind::Video => "VIDEO",
+            }
+        };
+        let media_kind_badge = match media.media_kind {
+            MediaKind::Builtin => "THEME",
+            MediaKind::Image => "IMAGE",
+            MediaKind::Gif => "GIF",
+            MediaKind::Video => "VIDEO",
+        };
+
+        // Screen selector pills
+        let mut displays = div()
+            .flex()
+            .flex_wrap()
+            .items_center()
+            .gap_1()
+            .p_1()
+            .rounded_lg()
+            .bg(rgb(palette::TRACK));
+        for (i, item) in targets.iter().enumerate() {
+            let id = item.id.clone();
             let active = id == self.selected;
+            let label = format!("{} · {}×{}", item.name, item.width, item.height);
             displays = displays.child(
-                Button::new(("display", i))
-                    .label(target.name.clone())
-                    .when(active, |b| b.primary())
-                    .on_click(cx.listener(move |this, _, _, cx| {
+                seg_pill(("display", i), label, active).on_click(cx.listener(
+                    move |this, _, _, cx| {
                         this.selected = id.clone();
                         this.engine.send(Command::Select(id.clone()));
                         cx.notify();
-                    })),
+                    },
+                )),
             );
         }
-        let mut orientations = div().flex().flex_wrap().gap_2();
+
+        // Orientation segmented bar
+        let mut orientations = div()
+            .flex()
+            .items_center()
+            .gap_0p5()
+            .p_1()
+            .rounded_lg()
+            .bg(rgb(palette::TRACK));
         for (i, (value, label)) in [
             (Orientation::Auto, "自动"),
             (Orientation::Landscape, "横屏"),
             (Orientation::Portrait, "竖屏"),
-            (Orientation::LandscapeFlipped, "横屏反向"),
-            (Orientation::PortraitFlipped, "竖屏反向"),
+            (Orientation::LandscapeFlipped, "横反"),
+            (Orientation::PortraitFlipped, "竖反"),
         ]
         .into_iter()
         .enumerate()
         {
             orientations = orientations.child(
-                Button::new(("orientation", i))
-                    .small()
-                    .label(label)
-                    .when(value == orientation, |b| b.primary())
-                    .on_click(cx.listener(move |this, _, _, cx| {
+                seg_pill(("orientation", i), label, value == orientation).on_click(cx.listener(
+                    move |this, _, _, cx| {
                         this.config
                             .screen_orientations
                             .insert(this.selected.clone(), value);
                         this.apply(cx);
-                    })),
+                    },
+                )),
             );
         }
-        let mut themes = div().flex().flex_wrap().gap_2();
-        for (i, (theme, label)) in [
-            (BuiltinTheme::Glacier, "冰川指针"),
-            (BuiltinTheme::Daylight, "晨曦极简"),
-            (BuiltinTheme::Sky, "晴空仪表"),
-            (BuiltinTheme::Mint, "薄荷青瓷"),
-            (BuiltinTheme::Aurora, "极光扫秒"),
-            (BuiltinTheme::Precision, "机械表盘"),
-        ]
-        .into_iter()
-        .enumerate()
-        {
-            themes = themes.child(
-                Button::new(("theme", i))
-                    .label(label)
-                    .when(
-                        media.media_path.is_none() && media.builtin_theme == theme,
-                        |b| b.primary(),
-                    )
-                    .on_click(cx.listener(move |this, _, _, cx| {
-                        this.config.screen_media.insert(
-                            this.selected.clone(),
-                            MediaConfig {
-                                builtin_theme: theme,
-                                ..Default::default()
-                            },
-                        );
-                        this.apply(cx);
-                    })),
-            );
-        }
-        let mut fps = div().flex().gap_2();
+
+        // FPS segmented bar
+        let mut fps = div()
+            .flex()
+            .items_center()
+            .gap_1()
+            .p_1()
+            .rounded_lg()
+            .bg(rgb(palette::TRACK));
         for rate in [0, 15, 24, 30, 60] {
+            let label: SharedString = if rate == 0 {
+                "静态".into()
+            } else {
+                rate.to_string().into()
+            };
             fps = fps.child(
-                Button::new(("fps", rate as usize))
-                    .small()
-                    .label(if rate == 0 {
-                        "静态".into()
-                    } else {
-                        rate.to_string()
-                    })
-                    .when(self.config.fps == rate, |b| b.primary())
-                    .on_click(cx.listener(move |this, _, _, cx| {
+                seg_pill(("fps", rate as usize), label, self.config.fps == rate).on_click(
+                    cx.listener(move |this, _, _, cx| {
                         this.config.fps = rate;
                         this.apply(cx);
-                    })),
+                    }),
+                ),
             );
         }
-        let mut preview = div()
+
+        // Preview stage with elevated bezel
+        let mut preview_stage = div()
             .flex()
+            .flex_1()
             .flex_col()
             .items_center()
             .justify_center()
-            .min_h(px(250.))
-            .h(px(280.))
+            .min_h(px(268.))
             .w_full()
-            .rounded_lg()
-            .bg(cx.theme().muted);
+            .p_4()
+            .rounded_xl()
+            .bg(rgb(palette::SURFACE_SUBTLE))
+            .border_1()
+            .border_color(rgb(palette::DIVIDER));
         if let (Some(image), Some(g)) = (&self.preview, geometry) {
-            let scale = (440.0 / g.width as f32)
-                .min(260.0 / g.height as f32)
-                .min(1.5);
-            preview = preview.child(
-                img(image.clone())
-                    .w(px(g.width as f32 * scale))
-                    .h(px(g.height as f32 * scale))
-                    .object_fit(ObjectFit::Contain),
+            let scale = (390.0 / g.width as f32)
+                .min(240.0 / g.height as f32)
+                .min(1.4);
+            let w = px(g.width as f32 * scale);
+            let h = px(g.height as f32 * scale);
+            preview_stage = preview_stage.child(
+                div()
+                    .p_2()
+                    .rounded_2xl()
+                    .bg(rgb(palette::SURFACE))
+                    .border_1()
+                    .border_color(rgb(palette::BORDER))
+                    .shadow(palette::preview_shadow())
+                    .child(
+                        div()
+                            .w(w)
+                            .h(h)
+                            .rounded_xl()
+                            .overflow_hidden()
+                            .child(
+                                img(image.clone())
+                                    .w(w)
+                                    .h(h)
+                                    .object_fit(ObjectFit::Contain),
+                            ),
+                    ),
             );
         } else {
-            preview = preview.child("正在准备原生帧…");
+            preview_stage = preview_stage.child(
+                div()
+                    .text_xs()
+                    .text_color(rgb(palette::INK_SUBTLE))
+                    .child("正在准备原生帧…"),
+            );
         }
-        let resolution = target
-            .zip(geometry)
-            .map(|(t, g)| {
-                format!(
-                    "原生 {}×{} · 画布 {}×{} · 旋转 {}°",
-                    t.width, t.height, g.width, g.height, g.rotation
-                )
-            })
-            .unwrap_or_default();
-        let file_label = media
-            .media_path
-            .as_deref()
-            .and_then(|p| std::path::Path::new(p).file_name())
-            .map(|p| p.to_string_lossy().into_owned())
-            .unwrap_or_else(|| "PNG / JPG / WebP / GIF / MP4".into());
-        let left = self
-            .card(cx)
+
+        // Left Column: Card 1 (Screen Preview) + Card 2 (Output Controls)
+        let preview_card = self
+            .card()
             .flex_1()
-            .min_w_0()
-            .child(div().font_semibold().child("屏幕预览"))
+            .child(
+                div()
+                    .flex()
+                    .items_center()
+                    .justify_between()
+                    .gap_2()
+                    .child(
+                        div()
+                            .text_sm()
+                            .font_semibold()
+                            .text_color(rgb(palette::INK_PRIMARY))
+                            .child("屏幕预览"),
+                    )
+                    .child(
+                        div()
+                            .px_2()
+                            .py_0p5()
+                            .rounded_md()
+                            .bg(rgb(palette::TRACK))
+                            .border_1()
+                            .border_color(rgb(palette::BORDER))
+                            .text_size(px(11.))
+                            .font_semibold()
+                            .text_color(rgb(palette::INK_MUTED))
+                            .child(mode_badge),
+                    ),
+            )
             .child(displays)
-            .child(orientations)
-            .child(
-                div()
-                    .text_sm()
-                    .text_color(cx.theme().muted_foreground)
-                    .child(resolution),
-            )
-            .child(preview)
             .child(
                 div()
                     .flex()
                     .items_center()
                     .justify_between()
-                    .child("亮度")
-                    .child(format!("{}%", self.config.brightness)),
+                    .gap_2()
+                    .child(
+                        div()
+                            .flex()
+                            .items_center()
+                            .gap_2()
+                            .child(
+                                div()
+                                    .text_xs()
+                                    .font_medium()
+                                    .text_color(rgb(palette::INK_MUTED))
+                                    .child("显示方向"),
+                            )
+                            .child(orientations),
+                    )
+                    .child(
+                        div()
+                            .text_xs()
+                            .text_color(rgb(palette::INK_SUBTLE))
+                            .child(canvas_caption),
+                    ),
             )
+            .child(preview_stage);
+
+        let output_card = self
+            .card()
+            .gap_3p5()
             .child(
-                Slider::new(&self.brightness)
-                    .flex_none()
-                    .h(px(28.))
-                    .accessibility_label("亮度"),
+                div()
+                    .flex()
+                    .items_center()
+                    .gap_3()
+                    .child(
+                        div()
+                            .w(px(56.))
+                            .flex_none()
+                            .text_sm()
+                            .font_medium()
+                            .text_color(rgb(palette::INK_BODY))
+                            .child("亮度"),
+                    )
+                    .child(
+                        div().flex_1().min_w_0().child(
+                            Slider::new(&self.brightness)
+                                .flex_none()
+                                .h(px(24.))
+                                .accessibility_label("亮度"),
+                        ),
+                    )
+                    .child(
+                        div()
+                            .w(px(40.))
+                            .flex_none()
+                            .text_right()
+                            .text_sm()
+                            .font_semibold()
+                            .text_color(rgb(palette::ACCENT))
+                            .child(format!("{}%", self.config.brightness)),
+                    ),
             )
             .child(
                 div()
                     .flex()
                     .items_center()
                     .justify_between()
-                    .child("帧率")
+                    .gap_3()
+                    .child(
+                        div()
+                            .text_sm()
+                            .font_medium()
+                            .text_color(rgb(palette::INK_BODY))
+                            .child("帧率"),
+                    )
                     .child(fps),
             )
             .child(
@@ -612,20 +996,403 @@ impl Render for NativeApp {
                     .flex()
                     .items_center()
                     .justify_between()
-                    .child("屏幕输出")
+                    .gap_3()
                     .child(
-                        Switch::new("output")
-                            .checked(self.config.pushing)
-                            .on_change(cx.listener(|this, v, _, cx| {
-                                this.config.pushing = *v;
-                                this.apply(cx);
-                            })),
+                        div()
+                            .text_sm()
+                            .font_medium()
+                            .text_color(rgb(palette::INK_BODY))
+                            .child("屏幕输出"),
+                    )
+                    .child(
+                        div()
+                            .flex()
+                            .items_center()
+                            .gap_3()
+                            .child(
+                                div()
+                                    .text_xs()
+                                    .font_medium()
+                                    .text_color(if self.config.pushing {
+                                        rgb(palette::ACCENT)
+                                    } else {
+                                        rgb(palette::INK_SUBTLE)
+                                    })
+                                    .child(if self.config.pushing {
+                                        "推流中"
+                                    } else {
+                                        "已暂停"
+                                    }),
+                            )
+                            .child(
+                                Switch::new("output")
+                                    .checked(self.config.pushing)
+                                    .on_change(cx.listener(|this, v, _, cx| {
+                                        this.config.pushing = *v;
+                                        this.apply(cx);
+                                    })),
+                            ),
                     ),
             );
+
+        let left = div()
+            .flex()
+            .flex_col()
+            .gap_4()
+            .w(px(450.))
+            .flex_none()
+            .child(preview_card)
+            .child(output_card);
+
+        // Right Column: Card 1 (Themes & Custom Media)
+        let is_builtin = media.media_path.is_none();
+        let theme_row_1 = div()
+            .flex()
+            .gap_2p5()
+            .child(self.theme_card(
+                0,
+                BuiltinTheme::Glacier,
+                "冰川指针",
+                "亮白 · 橙秒针",
+                0xf8fafc,
+                0xdbeafe,
+                0xcbd5e1,
+                0xf97316,
+                is_builtin && media.builtin_theme == BuiltinTheme::Glacier,
+                cx,
+            ))
+            .child(self.theme_card(
+                1,
+                BuiltinTheme::Daylight,
+                "晨曦极简",
+                "暖白 · 红扫秒",
+                0xfffbeb,
+                0xfef3c7,
+                0xfde68a,
+                0xef4444,
+                is_builtin && media.builtin_theme == BuiltinTheme::Daylight,
+                cx,
+            ))
+            .child(self.theme_card(
+                2,
+                BuiltinTheme::Sky,
+                "晴空仪表",
+                "天蓝 · 亮环秒",
+                0xe0f2fe,
+                0x38bdf8,
+                0x7dd3fc,
+                0xffffff,
+                is_builtin && media.builtin_theme == BuiltinTheme::Sky,
+                cx,
+            ));
+        let theme_row_2 = div()
+            .flex()
+            .gap_2p5()
+            .child(self.theme_card(
+                3,
+                BuiltinTheme::Mint,
+                "薄荷青瓷",
+                "清新 · 绿秒针",
+                0xdcfce7,
+                0x6ee7b7,
+                0x86efac,
+                0x059669,
+                is_builtin && media.builtin_theme == BuiltinTheme::Mint,
+                cx,
+            ))
+            .child(self.theme_card(
+                4,
+                BuiltinTheme::Aurora,
+                "极光扫秒",
+                "深蓝 · 霓虹环",
+                0x0f172a,
+                0x0d9488,
+                0x134e4a,
+                0x2dd4bf,
+                is_builtin && media.builtin_theme == BuiltinTheme::Aurora,
+                cx,
+            ))
+            .child(self.theme_card(
+                5,
+                BuiltinTheme::Precision,
+                "机械表盘",
+                "深灰 · 红秒针",
+                0x1e293b,
+                0x0f172a,
+                0x334155,
+                0xef4444,
+                is_builtin && media.builtin_theme == BuiltinTheme::Precision,
+                cx,
+            ));
+
+        let file_label = media
+            .media_path
+            .as_deref()
+            .and_then(|p| std::path::Path::new(p).file_name())
+            .map(|p| p.to_string_lossy().into_owned())
+            .unwrap_or_else(|| "拖放或选择 PNG / JPG / WebP / GIF / MP4".into());
+
+        let ffmpeg_label: SharedString = self
+            .config
+            .ffmpeg_path
+            .as_deref()
+            .and_then(|p| std::path::Path::new(p).file_name())
+            .map(|p| format!("FFmpeg: {}", p.to_string_lossy()).into())
+            .unwrap_or_else(|| "指定 FFmpeg".into());
+
+        let media_card = self
+            .card()
+            .child(
+                div()
+                    .flex()
+                    .items_center()
+                    .justify_between()
+                    .gap_2()
+                    .child(
+                        div()
+                            .text_sm()
+                            .font_semibold()
+                            .text_color(rgb(palette::INK_PRIMARY))
+                            .child("内置主题与自定义媒体"),
+                    )
+                    .child(
+                        div()
+                            .text_xs()
+                            .text_color(rgb(palette::INK_SUBTLE))
+                            .child(format!("{} · 独立设置", selected_screen_name)),
+                    ),
+            )
+            .child(div().flex().flex_col().gap_2().child(theme_row_1).child(theme_row_2))
+            .child(
+                div()
+                    .id("media-dropzone")
+                    .flex()
+                    .items_center()
+                    .justify_between()
+                    .gap_3()
+                    .px_3()
+                    .py_2p5()
+                    .rounded_xl()
+                    .bg(rgb(palette::SURFACE_SUBTLE))
+                    .border_1()
+                    .border_color(rgb(palette::BORDER_STRONG))
+                    .cursor_pointer()
+                    .hover(|s| {
+                        s.bg(rgb(palette::ACCENT_SOFT))
+                            .border_color(rgb(palette::ACCENT_BORDER))
+                    })
+                    .on_click(cx.listener(|this, _, window, cx| this.pick_media(window, cx)))
+                    .child(
+                        div()
+                            .flex()
+                            .items_center()
+                            .gap_2p5()
+                            .min_w_0()
+                            .overflow_hidden()
+                            .child(
+                                div()
+                                    .flex_none()
+                                    .px_2()
+                                    .py_0p5()
+                                    .rounded_md()
+                                    .bg(rgb(palette::ACCENT_BADGE))
+                                    .text_size(px(11.))
+                                    .font_semibold()
+                                    .text_color(rgb(palette::ACCENT))
+                                    .child(media_kind_badge),
+                            )
+                            .child(
+                                div()
+                                    .text_xs()
+                                    .font_medium()
+                                    .text_color(if media.media_path.is_some() {
+                                        rgb(palette::INK_PRIMARY)
+                                    } else {
+                                        rgb(palette::INK_MUTED)
+                                    })
+                                    .overflow_hidden()
+                                    .child(file_label),
+                            ),
+                    )
+                    .child(
+                        div()
+                            .flex_none()
+                            .text_xs()
+                            .font_semibold()
+                            .text_color(rgb(palette::ACCENT))
+                            .child("浏览文件"),
+                    ),
+            )
+            .child(
+                div()
+                    .flex()
+                    .items_center()
+                    .justify_between()
+                    .gap_2()
+                    .pt_2()
+                    .border_t_1()
+                    .border_color(rgb(palette::DIVIDER))
+                    .child(
+                        div()
+                            .flex()
+                            .items_center()
+                            .gap_2()
+                            .child(
+                                div()
+                                    .text_xs()
+                                    .font_medium()
+                                    .text_color(rgb(palette::INK_MUTED))
+                                    .child("视频解码"),
+                            )
+                            .child(
+                                div()
+                                    .flex()
+                                    .items_center()
+                                    .gap_0p5()
+                                    .p_0p5()
+                                    .rounded_lg()
+                                    .bg(rgb(palette::TRACK))
+                                    .child(
+                                        seg_pill(
+                                            "decoder-ffmpeg",
+                                            "FFmpeg",
+                                            self.config.video_decoder == VideoDecoder::Ffmpeg,
+                                        )
+                                        .on_click(cx.listener(|this, _, _, cx| {
+                                            this.config.video_decoder = VideoDecoder::Ffmpeg;
+                                            this.apply(cx);
+                                        })),
+                                    )
+                                    .child(
+                                        seg_pill(
+                                            "decoder-native",
+                                            "Windows 原生",
+                                            self.config.video_decoder == VideoDecoder::WindowsNative,
+                                        )
+                                        .on_click(cx.listener(|this, _, _, cx| {
+                                            this.config.video_decoder = VideoDecoder::WindowsNative;
+                                            this.apply(cx);
+                                        })),
+                                    ),
+                            ),
+                    )
+                    .child(
+                        div()
+                            .id("ffmpeg-path")
+                            .px_2()
+                            .py_1()
+                            .rounded_md()
+                            .text_xs()
+                            .font_medium()
+                            .text_color(rgb(palette::INK_MUTED))
+                            .cursor_pointer()
+                            .hover(|s| {
+                                s.bg(rgb(palette::TRACK))
+                                    .text_color(rgb(palette::INK_PRIMARY))
+                            })
+                            .on_click(cx.listener(|this, _, _, cx| this.pick_ffmpeg(cx)))
+                            .child(ffmpeg_label),
+                    ),
+            );
+
+        // Right Column: Card 2 (HUD Telemetry Overlay with live values)
         let c = self.config.clone();
-        let hud = self
-            .card(cx)
-            .child(div().font_semibold().child("信息监控叠加"))
+        let cpu_temp_str = t
+            .cpu_temp
+            .map(|v| format!("{v}°C"))
+            .unwrap_or_else(|| "--".into());
+        let cpu_usage_str = format!("{}%", t.cpu_usage);
+        let cpu_power_str = t
+            .cpu_power_w
+            .map(|v| format!("{v}W"))
+            .unwrap_or_else(|| "--".into());
+        let cpu_freq_str = t
+            .cpu_freq_ghz
+            .map(|v| format!("{v:.2}G"))
+            .unwrap_or_else(|| "--".into());
+        let ram_str = format!("{}%", t.ram_usage);
+
+        let gpu_temp_str = t
+            .gpu_temp
+            .map(|v| format!("{v}°C"))
+            .unwrap_or_else(|| "--".into());
+        let gpu_usage_str = t
+            .gpu_usage
+            .map(|v| format!("{v}%"))
+            .unwrap_or_else(|| "--".into());
+        let gpu_power_str = t
+            .gpu_power_w
+            .map(|v| format!("{v}W"))
+            .unwrap_or_else(|| "--".into());
+        let gpu_freq_str = t
+            .gpu_freq_mhz
+            .map(|v| format!("{v}M"))
+            .unwrap_or_else(|| "--".into());
+        let clock_str = t.clock.clone();
+
+        let action = t.cpu_temp_action.clone();
+        let hud_header_right = div()
+            .flex()
+            .items_center()
+            .gap_2()
+            .when_some(action, |d, act| {
+                d.child(
+                    div()
+                        .id("sensor")
+                        .px_2p5()
+                        .py_0p5()
+                        .rounded_full()
+                        .bg(rgb(palette::AMBER_SOFT))
+                        .border_1()
+                        .border_color(rgb(palette::AMBER_BORDER))
+                        .text_size(px(11.))
+                        .font_semibold()
+                        .text_color(rgb(palette::AMBER_INK))
+                        .cursor_pointer()
+                        .on_click(cx.listener(move |this, _, window, cx| {
+                            if act == "install_pawnio" {
+                                if let Err(e) = vk_cool_gpui::pawnio::install_embedded_pawnio() {
+                                    this.engine.set_error(Some(e));
+                                    cx.notify();
+                                }
+                                return;
+                            }
+                            match telemetry::relaunch_as_admin() {
+                                Ok(()) => this.quit(Some(window), cx),
+                                Err(e) => {
+                                    this.engine.set_error(Some(e));
+                                    cx.notify();
+                                }
+                            }
+                        }))
+                        .child("启用 CPU 温度"),
+                )
+            })
+            .child(
+                div()
+                    .text_xs()
+                    .text_color(rgb(palette::INK_SUBTLE))
+                    .child("原生直读 · 实时同步"),
+            );
+
+        let hud_card = self
+            .card()
+            .flex_1()
+            .child(
+                div()
+                    .flex()
+                    .items_center()
+                    .justify_between()
+                    .gap_2()
+                    .child(
+                        div()
+                            .text_sm()
+                            .font_semibold()
+                            .text_color(rgb(palette::INK_PRIMARY))
+                            .child("信息监控叠加"),
+                    )
+                    .child(hud_header_right),
+            )
             .child(
                 div()
                     .flex()
@@ -634,165 +1401,232 @@ impl Render for NativeApp {
                         div()
                             .flex()
                             .flex_col()
-                            .gap_3()
+                            .gap_2p5()
                             .flex_1()
-                            .child(self.toggle(0, "CPU 温度", c.show_cpu_temp, cx))
-                            .child(self.toggle(1, "CPU 占用", c.show_cpu_usage, cx))
-                            .child(self.toggle(2, "CPU 功耗", c.show_cpu_power, cx))
-                            .child(self.toggle(3, "CPU 频率", c.show_cpu_freq, cx))
-                            .child(self.toggle(8, "内存占用", c.show_ram_usage, cx)),
+                            .min_w_0()
+                            .child(self.hud_row(0, "CPU 温度", Some(cpu_temp_str), c.show_cpu_temp, cx))
+                            .child(self.hud_row(1, "CPU 占用", Some(cpu_usage_str), c.show_cpu_usage, cx))
+                            .child(self.hud_row(2, "CPU 功耗", Some(cpu_power_str), c.show_cpu_power, cx))
+                            .child(self.hud_row(3, "CPU 频率", Some(cpu_freq_str), c.show_cpu_freq, cx))
+                            .child(self.hud_row(8, "内存占用", Some(ram_str), c.show_ram_usage, cx)),
                     )
                     .child(
                         div()
                             .flex()
                             .flex_col()
-                            .gap_3()
+                            .gap_2p5()
                             .flex_1()
-                            .child(self.toggle(4, "GPU 温度", c.show_gpu_temp, cx))
-                            .child(self.toggle(5, "GPU 占用", c.show_gpu_usage, cx))
-                            .child(self.toggle(6, "GPU 功耗", c.show_gpu_power, cx))
-                            .child(self.toggle(7, "GPU 频率", c.show_gpu_freq, cx))
-                            .child(self.toggle(9, "时钟日期", c.show_clock, cx)),
+                            .min_w_0()
+                            .child(self.hud_row(4, "GPU 温度", Some(gpu_temp_str), c.show_gpu_temp, cx))
+                            .child(self.hud_row(5, "GPU 占用", Some(gpu_usage_str), c.show_gpu_usage, cx))
+                            .child(self.hud_row(6, "GPU 功耗", Some(gpu_power_str), c.show_gpu_power, cx))
+                            .child(self.hud_row(7, "GPU 频率", Some(gpu_freq_str), c.show_gpu_freq, cx))
+                            .child(self.hud_row(9, "时钟日期", Some(clock_str), c.show_clock, cx)),
                     ),
             )
-            .child(self.toggle(10, "红蓝通道校准（RGB / BGR）", c.swap_rb, cx));
-        let action = t.cpu_temp_action.clone();
-        let mut device =
-            self.card(cx)
-                .child(div().font_semibold().child("设备与状态"))
-                .child(div().text_sm().child(format!(
-                        "CPU {}% · GPU {}°C / {}% · RAM {}%",
-                        t.cpu_usage,
-                        t.gpu_temp
-                            .map(|v| v.to_string())
-                            .unwrap_or_else(|| "--".into()),
-                        t.gpu_usage.unwrap_or(0),
-                        t.ram_usage
-                    )))
-                .child(
-                    div()
-                        .text_sm()
-                        .text_color(cx.theme().muted_foreground)
-                        .child(format!("合成 {:.2} ms · {}", timing, status)),
-                )
-                .child(
-                    div()
-                        .flex()
-                        .gap_2()
-                        .child(
-                            Button::new("connect")
-                                .label(if hardware {
-                                    "释放 USB · 返回预览"
-                                } else {
-                                    "连接 USB 屏幕"
-                                })
-                                .on_click(cx.listener(move |this, _, _, _| {
-                                    this.engine.send(Command::Hardware(!hardware))
-                                })),
-                        )
-                        .child(Button::new("retry").label("重新加载").on_click(
-                            cx.listener(|this, _, _, _| this.engine.send(Command::Refresh)),
-                        )),
-                );
-        if action.is_some() {
-            device = device.child(Button::new("sensor").label("启用 CPU 温度").on_click(
-                cx.listener(move |this, _, window, cx| {
-                    if action.as_deref() == Some("install_pawnio") {
-                        if let Err(e) = vk_cool_gpui::pawnio::install_embedded_pawnio() {
-                            this.engine.set_error(Some(e));
-                            cx.notify();
-                        }
-                        return;
-                    }
-                    match telemetry::relaunch_as_admin() {
-                        Ok(()) => this.quit(Some(window), cx),
-                        Err(e) => {
-                            this.engine.set_error(Some(e));
-                            cx.notify();
-                        }
-                    }
-                }),
-            ));
-        }
+            .child(
+                div()
+                    .pt_2p5()
+                    .mt_auto()
+                    .border_t_1()
+                    .border_color(rgb(palette::DIVIDER))
+                    .child(self.hud_row(10, "红蓝通道校准 (RGB / BGR)", None, c.swap_rb, cx)),
+            );
+
         let mut right = div()
             .flex()
             .flex_col()
             .gap_4()
             .flex_1()
             .min_w_0()
-            .child(
-                self.card(cx)
-                    .child(div().font_semibold().child("每块屏幕独立的主题与媒体"))
-                    .child(themes)
-                    .child(
-                        div()
-                            .flex()
-                            .flex_wrap()
-                            .items_center()
-                            .gap_2()
-                            .child("视频解码")
-                            .child(
-                                Button::new("decoder-ffmpeg")
-                                    .small()
-                                    .label("FFmpeg（默认）")
-                                    .when(self.config.video_decoder == VideoDecoder::Ffmpeg, |b| {
-                                        b.primary()
-                                    })
-                                    .on_click(cx.listener(|this, _, _, cx| {
-                                        this.config.video_decoder = VideoDecoder::Ffmpeg;
-                                        this.apply(cx);
-                                    })),
-                            )
-                            .child(
-                                Button::new("decoder-native")
-                                    .small()
-                                    .label("Windows 原生")
-                                    .when(
-                                        self.config.video_decoder == VideoDecoder::WindowsNative,
-                                        |b| b.primary(),
-                                    )
-                                    .on_click(cx.listener(|this, _, _, cx| {
-                                        this.config.video_decoder = VideoDecoder::WindowsNative;
-                                        this.apply(cx);
-                                    })),
-                            )
-                            .child(
-                                Button::new("ffmpeg-path")
-                                    .small()
-                                    .label("指定 FFmpeg")
-                                    .on_click(cx.listener(|this, _, _, cx| this.pick_ffmpeg(cx))),
-                            ),
-                    )
-                    .child(
-                        div()
-                            .flex()
-                            .items_center()
-                            .justify_between()
-                            .gap_2()
-                            .child(div().text_sm().overflow_hidden().child(file_label))
-                            .child(Button::new("browse").label("选择文件").on_click(
-                                cx.listener(|this, _, window, cx| this.pick_media(window, cx)),
-                            )),
-                    )
-                    .child(
-                        div()
-                            .text_sm()
-                            .text_color(cx.theme().muted_foreground)
-                            .child("更改仅应用于当前选择的屏幕"),
-                    ),
-            )
-            .child(hud)
-            .child(device);
+            .child(media_card)
+            .child(hud_card);
+
         if let Some(error) = error {
             right = right.child(
                 div()
-                    .p_3()
-                    .rounded_md()
-                    .bg(cx.theme().background)
-                    .text_sm()
+                    .px_3p5()
+                    .py_2p5()
+                    .rounded_xl()
+                    .bg(rgb(palette::DANGER_SOFT))
+                    .border_1()
+                    .border_color(rgb(palette::DANGER_BORDER))
+                    .text_xs()
+                    .text_color(rgb(palette::DANGER_INK))
                     .child(error),
             );
         }
+
+        // Connection pill in header
+        let screen_count = targets.len();
+        let conn_label = if hardware_connected {
+            format!("USB 屏幕 ×{} · 已连接", screen_count)
+        } else if hardware_requested {
+            "正在连接 USB 屏幕…".into()
+        } else {
+            format!("预览模式 · {} 屏", screen_count)
+        };
+        let conn_pill = div()
+            .id("connect-pill")
+            .flex()
+            .items_center()
+            .gap_2()
+            .px_3()
+            .py_1()
+            .rounded_full()
+            .border_1()
+            .cursor_pointer()
+            .when(hardware_connected, |d| {
+                d.bg(rgb(palette::EMERALD_SOFT))
+                    .border_color(rgb(palette::EMERALD_BORDER))
+                    .text_color(rgb(palette::EMERALD_INK))
+            })
+            .when(!hardware_connected, |d| {
+                d.bg(rgb(palette::SURFACE_SUBTLE))
+                    .border_color(rgb(palette::BORDER))
+                    .text_color(rgb(palette::INK_BODY))
+                    .hover(|s| {
+                        s.bg(rgb(palette::ACCENT_SOFT))
+                            .border_color(rgb(palette::ACCENT_BORDER))
+                            .text_color(rgb(palette::ACCENT_HOVER))
+                    })
+            })
+            .on_click(cx.listener(move |this, _, _, _| {
+                this.engine.send(Command::Hardware(!hardware_requested))
+            }))
+            .child(
+                div()
+                    .w(px(7.))
+                    .h(px(7.))
+                    .rounded_full()
+                    .bg(if hardware_connected {
+                        rgb(palette::EMERALD)
+                    } else {
+                        rgb(palette::ACCENT_BRIGHT)
+                    }),
+            )
+            .child(div().text_xs().font_semibold().child(conn_label))
+            .child(
+                div()
+                    .text_size(px(11.))
+                    .text_color(if hardware_connected {
+                        rgb(palette::EMERALD_INK)
+                    } else {
+                        rgb(palette::ACCENT)
+                    })
+                    .child(if hardware_requested {
+                        "释放"
+                    } else {
+                        "连接"
+                    }),
+            );
+
+        // Top Navigation Header
+        let header = div()
+            .flex()
+            .items_center()
+            .justify_between()
+            .px_5()
+            .py_3()
+            .bg(rgb(palette::SURFACE))
+            .border_b_1()
+            .border_color(rgb(palette::BORDER))
+            .child(
+                div()
+                    .flex()
+                    .items_center()
+                    .gap_2p5()
+                    .child(
+                        div()
+                            .w(px(28.))
+                            .h(px(28.))
+                            .rounded_lg()
+                            .bg(rgb(palette::INK_PRIMARY))
+                            .flex()
+                            .items_center()
+                            .justify_center()
+                            .text_xs()
+                            .font_bold()
+                            .text_color(rgb(0xffffff))
+                            .child("VK"),
+                    )
+                    .child(
+                        div()
+                            .text_base()
+                            .font_bold()
+                            .text_color(rgb(palette::INK_PRIMARY))
+                            .child("VK-Cool GPUI"),
+                    )
+                    .child(
+                        div()
+                            .px_2()
+                            .py_0p5()
+                            .rounded_md()
+                            .bg(rgb(palette::TRACK))
+                            .text_size(px(11.))
+                            .font_medium()
+                            .text_color(rgb(palette::INK_MUTED))
+                            .child(native_res_badge),
+                    ),
+            )
+            .child(
+                div()
+                    .flex()
+                    .items_center()
+                    .gap_2()
+                    .child(
+                        div()
+                            .text_xs()
+                            .text_color(rgb(palette::INK_SUBTLE))
+                            .mr_1()
+                            .child("已同步"),
+                    )
+                    .child(conn_pill)
+                    .child(
+                        ghost_btn("retry", "刷新").on_click(cx.listener(|this, _, _, _| {
+                            this.engine.send(Command::Refresh);
+                        })),
+                    )
+                    .child(ghost_btn("folder", "配置目录").on_click(cx.listener(
+                        |this, _, _, cx| {
+                            let path = engine::config_path();
+                            if let Some(dir) = path.parent() {
+                                if let Err(e) = std::fs::create_dir_all(dir) {
+                                    this.engine
+                                        .set_error(Some(format!("无法创建配置目录: {e}")));
+                                    cx.notify();
+                                    return;
+                                }
+                                if path.exists() {
+                                    cx.reveal_path(&path);
+                                } else {
+                                    cx.open_with_system(dir);
+                                }
+                            } else {
+                                cx.reveal_path(&path);
+                            }
+                        },
+                    )))
+                    .child(ghost_btn("quit", "退出").on_click(cx.listener(
+                        |this, _, window, cx| {
+                            this.quit(Some(window), cx);
+                        },
+                    ))),
+            );
+
+        // Footer bar
+        let footer = div()
+            .flex()
+            .items_center()
+            .justify_between()
+            .px_5()
+            .pb_3()
+            .pt_0p5()
+            .text_xs()
+            .text_color(rgb(palette::INK_SUBTLE))
+            .child("关闭窗口自动销毁界面，仅留托盘后台低功耗运行 · 连接实体屏幕前请退出 VKtool")
+            .child(format!("合成 {:.2} ms · {}", timing, status));
+
         div()
             .id("native-app")
             .on_drop(cx.listener(|this, paths: &ExternalPaths, _, cx| {
@@ -809,79 +1643,20 @@ impl Render for NativeApp {
             .size_full()
             .flex()
             .flex_col()
-            .bg(cx.theme().muted)
-            .text_color(cx.theme().foreground)
+            .bg(rgb(palette::CANVAS))
+            .text_color(rgb(palette::INK_PRIMARY))
             .font_family("Microsoft YaHei UI")
             .text_sm()
-            .child(
-                div()
-                    .flex()
-                    .items_center()
-                    .justify_between()
-                    .px_6()
-                    .py_4()
-                    .bg(cx.theme().background)
-                    .border_b_1()
-                    .border_color(cx.theme().border)
-                    .child(
-                        div()
-                            .flex()
-                            .gap_3()
-                            .items_center()
-                            .child(div().text_xl().font_semibold().child("VK-Cool GPUI"))
-                            .child(
-                                div()
-                                    .text_sm()
-                                    .text_color(cx.theme().muted_foreground)
-                                    .child("Rust 原生"),
-                            ),
-                    )
-                    .child(
-                        div()
-                            .flex()
-                            .gap_2()
-                            .child(Button::new("folder").small().label("配置目录").on_click(
-                                cx.listener(|this, _, _, cx| {
-                                    let path = engine::config_path();
-                                    if let Some(dir) = path.parent() {
-                                        if let Err(e) = std::fs::create_dir_all(dir) {
-                                            this.engine
-                                                .set_error(Some(format!("无法创建配置目录: {e}")));
-                                            cx.notify();
-                                            return;
-                                        }
-                                        if path.exists() {
-                                            cx.reveal_path(&path);
-                                        } else {
-                                            cx.open_with_system(dir);
-                                        }
-                                    } else {
-                                        cx.reveal_path(&path);
-                                    }
-                                }),
-                            ))
-                            .child(Button::new("quit").small().label("退出").on_click(
-                                cx.listener(|this, _, window, cx| {
-                                    this.quit(Some(window), cx);
-                                }),
-                            )),
-                    ),
-            )
+            .child(header)
             .child(
                 div()
                     .id("content")
                     .flex_1()
                     .overflow_y_scroll()
-                    .p_5()
-                    .child(div().flex().gap_5().child(left).child(right)),
+                    .px_5()
+                    .py_4()
+                    .child(div().flex().gap_4().items_stretch().child(left).child(right)),
             )
-            .child(
-                div()
-                    .px_6()
-                    .pb_3()
-                    .text_xs()
-                    .text_color(cx.theme().muted_foreground)
-                    .child("独立配置 · 关闭窗口收至托盘 · 连接实体屏幕前请退出 VKtool"),
-            )
+            .child(footer)
     }
 }
