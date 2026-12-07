@@ -8,6 +8,30 @@ use windows::{
     core::PCWSTR,
 };
 
+pub fn tray_guid() -> u128 {
+    const BASE_GUID: u128 = 0x7c8e_4a31_9f2b_4d6e_a1b5_83c4_9201_7f3a;
+    let Ok(ns) = std::env::var("VK_GPUI_BENCH_NAMESPACE") else {
+        return BASE_GUID;
+    };
+    if ns.is_empty() {
+        return BASE_GUID;
+    }
+    // Derive a deterministic, distinct UUIDv4-formatted GUID for isolated benchmark namespaces
+    // so benchmark runs never disturb the user's pinned Windows taskbar tray icon.
+    let mut hash: u128 = 0x6c62_272e_07bb_0142_62b8_2175_6295_c58d;
+    for byte in ns.as_bytes() {
+        hash ^= *byte as u128;
+        hash = hash.wrapping_mul(0x0000_0000_0100_0000_0000_0000_0000_013b);
+    }
+    let derived = (hash & !0x0000_0000_0000_f000_c000_0000_0000_0000)
+        | 0x0000_0000_0000_4000_8000_0000_0000_0000;
+    if derived == BASE_GUID {
+        derived ^ 1
+    } else {
+        derived
+    }
+}
+
 pub fn tray_icon() -> Result<tray_icon::Icon, String> {
     let rgba = image::load_from_memory(include_bytes!("../resources/icons/tray.png"))
         .map_err(|e| e.to_string())?

@@ -14,7 +14,7 @@ use std::{
     time::{Duration, Instant},
 };
 use tray_icon::{
-    TrayIcon, TrayIconBuilder, TrayIconEvent,
+    TrayIcon, TrayIconBuilder,
     menu::{Menu, MenuEvent, MenuId, MenuItem},
 };
 use vk_cool_gpui::{
@@ -161,9 +161,12 @@ impl NativeApp {
         args: &[String],
         wake: Arc<AtomicBool>,
         background_requested: Arc<AtomicBool>,
+        foreground_on_open: bool,
     ) -> Self {
-        let cfg = engine.state.lock().config.clone();
-        let selected = engine.state.lock().selected.clone();
+        let (cfg, selected) = {
+            let s = engine.state.lock();
+            (s.active_config.clone(), s.selected.clone())
+        };
         let brightness = cx.new(|_| {
             SliderState::new()
                 .min(0.)
@@ -187,6 +190,7 @@ impl NativeApp {
             let _ = menu.append(&quit);
             let tray = branding::tray_icon().ok().and_then(|icon| {
                 TrayIconBuilder::new()
+                    .with_guid(branding::tray_guid())
                     .with_tooltip("VK-Cool GPUI · 原生 Rust")
                     .with_icon(icon)
                     .with_menu(Box::new(menu))
@@ -211,6 +215,7 @@ impl NativeApp {
             window.on_window_should_close(cx, move |window, cx| {
                 let _ = weak.update(cx, |this, cx| {
                     this.hidden = true;
+                    this.wake.store(false, Ordering::Relaxed);
                     this.set_engine_visibility(false);
                     this.clear_preview(Some(window), cx);
                     this.background_requested.store(true, Ordering::Relaxed);
@@ -254,6 +259,8 @@ impl NativeApp {
                 let _ = ShowWindow(HWND(hwnd as _), SW_HIDE);
             }
             engine.send(Command::Visibility(false));
+        } else if foreground_on_open {
+            telemetry::bring_hwnd_to_foreground(hwnd);
         }
         let ready_file = args
             .windows(2)
@@ -326,6 +333,10 @@ impl NativeApp {
         cx.notify();
     }
     fn poll(&mut self, cx: &mut Context<Self>) {
+        if self.engine.is_stopped() {
+            self.quit(None, cx);
+            return;
+        }
         if self.cycle_test && self.started.elapsed() > Duration::from_millis(900) {
             self.set_engine_visibility(false);
             self.clear_preview(None, cx);
@@ -334,11 +345,6 @@ impl NativeApp {
             return;
         }
         let mut should_show = self.wake.swap(false, Ordering::Relaxed);
-        while let Ok(event) = TrayIconEvent::receiver().try_recv() {
-            if branding::is_tray_wake_event(&event) {
-                should_show = true;
-            }
-        }
         while let Ok(event) = MenuEvent::receiver().try_recv() {
             if self.quit_id.as_ref() == Some(&event.id) {
                 self.quit(None, cx);
@@ -540,16 +546,11 @@ impl NativeApp {
     fn theme_card(
         &self,
         index: usize,
-        theme: BuiltinTheme,
-        title: &'static str,
-        subtitle: &'static str,
-        swatch_start: u32,
-        swatch_end: u32,
-        swatch_border: u32,
-        dot_color: u32,
+        spec: ThemeCardSpec,
         active: bool,
         cx: &mut Context<Self>,
     ) -> impl IntoElement {
+        let theme = spec.theme;
         div()
             .id(("theme-card", index))
             .flex_1()
@@ -592,11 +593,11 @@ impl NativeApp {
                     .flex_none()
                     .rounded_lg()
                     .border_1()
-                    .border_color(rgb(swatch_border))
+                    .border_color(rgb(spec.swatch_border))
                     .bg(linear_gradient(
                         135.,
-                        linear_color_stop(rgb(swatch_start), 0.0),
-                        linear_color_stop(rgb(swatch_end), 1.0),
+                        linear_color_stop(rgb(spec.swatch_start), 0.0),
+                        linear_color_stop(rgb(spec.swatch_end), 1.0),
                     ))
                     .flex()
                     .items_center()
@@ -606,7 +607,7 @@ impl NativeApp {
                             .w(px(6.))
                             .h(px(6.))
                             .rounded_full()
-                            .bg(rgb(dot_color)),
+                            .bg(rgb(spec.dot_color)),
                     ),
             )
             .child(
@@ -624,17 +625,85 @@ impl NativeApp {
                             } else {
                                 rgb(palette::INK_PRIMARY)
                             })
-                            .child(title),
+                            .child(spec.title),
                     )
                     .child(
                         div()
                             .text_size(px(11.))
                             .text_color(rgb(palette::INK_MUTED))
-                            .child(subtitle),
+                            .child(spec.subtitle),
                     ),
             )
     }
 }
+
+#[derive(Clone, Copy)]
+struct ThemeCardSpec {
+    theme: BuiltinTheme,
+    title: &'static str,
+    subtitle: &'static str,
+    swatch_start: u32,
+    swatch_end: u32,
+    swatch_border: u32,
+    dot_color: u32,
+}
+
+const THEME_SPECS: [ThemeCardSpec; 6] = [
+    ThemeCardSpec {
+        theme: BuiltinTheme::Glacier,
+        title: "冰川指针",
+        subtitle: "亮白 · 橙秒针",
+        swatch_start: 0xf8fafc,
+        swatch_end: 0xdbeafe,
+        swatch_border: 0xcbd5e1,
+        dot_color: 0xf97316,
+    },
+    ThemeCardSpec {
+        theme: BuiltinTheme::Daylight,
+        title: "晨曦极简",
+        subtitle: "暖白 · 红扫秒",
+        swatch_start: 0xfffbeb,
+        swatch_end: 0xfef3c7,
+        swatch_border: 0xfde68a,
+        dot_color: 0xef4444,
+    },
+    ThemeCardSpec {
+        theme: BuiltinTheme::Sky,
+        title: "晴空仪表",
+        subtitle: "天蓝 · 亮环秒",
+        swatch_start: 0xe0f2fe,
+        swatch_end: 0x38bdf8,
+        swatch_border: 0x7dd3fc,
+        dot_color: 0xffffff,
+    },
+    ThemeCardSpec {
+        theme: BuiltinTheme::Mint,
+        title: "薄荷青瓷",
+        subtitle: "清新 · 绿秒针",
+        swatch_start: 0xdcfce7,
+        swatch_end: 0x6ee7b7,
+        swatch_border: 0x86efac,
+        dot_color: 0x059669,
+    },
+    ThemeCardSpec {
+        theme: BuiltinTheme::Aurora,
+        title: "极光扫秒",
+        subtitle: "深蓝 · 霓虹环",
+        swatch_start: 0x0f172a,
+        swatch_end: 0x0d9488,
+        swatch_border: 0x134e4a,
+        dot_color: 0x2dd4bf,
+    },
+    ThemeCardSpec {
+        theme: BuiltinTheme::Precision,
+        title: "机械表盘",
+        subtitle: "深灰 · 红秒针",
+        swatch_start: 0x1e293b,
+        swatch_end: 0x0f172a,
+        swatch_border: 0x334155,
+        dot_color: 0xef4444,
+    },
+];
 
 fn seg_pill(id: impl Into<ElementId>, label: impl Into<SharedString>, active: bool) -> Stateful<Div> {
     div()
@@ -1046,84 +1115,24 @@ impl Render for NativeApp {
 
         // Right Column: Card 1 (Themes & Custom Media)
         let is_builtin = media.media_path.is_none();
-        let theme_row_1 = div()
-            .flex()
-            .gap_2p5()
-            .child(self.theme_card(
-                0,
-                BuiltinTheme::Glacier,
-                "冰川指针",
-                "亮白 · 橙秒针",
-                0xf8fafc,
-                0xdbeafe,
-                0xcbd5e1,
-                0xf97316,
-                is_builtin && media.builtin_theme == BuiltinTheme::Glacier,
-                cx,
-            ))
-            .child(self.theme_card(
-                1,
-                BuiltinTheme::Daylight,
-                "晨曦极简",
-                "暖白 · 红扫秒",
-                0xfffbeb,
-                0xfef3c7,
-                0xfde68a,
-                0xef4444,
-                is_builtin && media.builtin_theme == BuiltinTheme::Daylight,
-                cx,
-            ))
-            .child(self.theme_card(
-                2,
-                BuiltinTheme::Sky,
-                "晴空仪表",
-                "天蓝 · 亮环秒",
-                0xe0f2fe,
-                0x38bdf8,
-                0x7dd3fc,
-                0xffffff,
-                is_builtin && media.builtin_theme == BuiltinTheme::Sky,
+        let mut theme_row_1 = div().flex().gap_2p5();
+        for (i, spec) in THEME_SPECS[0..3].iter().enumerate() {
+            theme_row_1 = theme_row_1.child(self.theme_card(
+                i,
+                *spec,
+                is_builtin && media.builtin_theme == spec.theme,
                 cx,
             ));
-        let theme_row_2 = div()
-            .flex()
-            .gap_2p5()
-            .child(self.theme_card(
-                3,
-                BuiltinTheme::Mint,
-                "薄荷青瓷",
-                "清新 · 绿秒针",
-                0xdcfce7,
-                0x6ee7b7,
-                0x86efac,
-                0x059669,
-                is_builtin && media.builtin_theme == BuiltinTheme::Mint,
-                cx,
-            ))
-            .child(self.theme_card(
-                4,
-                BuiltinTheme::Aurora,
-                "极光扫秒",
-                "深蓝 · 霓虹环",
-                0x0f172a,
-                0x0d9488,
-                0x134e4a,
-                0x2dd4bf,
-                is_builtin && media.builtin_theme == BuiltinTheme::Aurora,
-                cx,
-            ))
-            .child(self.theme_card(
-                5,
-                BuiltinTheme::Precision,
-                "机械表盘",
-                "深灰 · 红秒针",
-                0x1e293b,
-                0x0f172a,
-                0x334155,
-                0xef4444,
-                is_builtin && media.builtin_theme == BuiltinTheme::Precision,
+        }
+        let mut theme_row_2 = div().flex().gap_2p5();
+        for (i, spec) in THEME_SPECS[3..6].iter().enumerate() {
+            theme_row_2 = theme_row_2.child(self.theme_card(
+                i + 3,
+                *spec,
+                is_builtin && media.builtin_theme == spec.theme,
                 cx,
             ));
+        }
 
         let file_label = media
             .media_path
@@ -1349,20 +1358,29 @@ impl Render for NativeApp {
                         .font_semibold()
                         .text_color(rgb(palette::AMBER_INK))
                         .cursor_pointer()
-                        .on_click(cx.listener(move |this, _, window, cx| {
-                            if act == "install_pawnio" {
-                                if let Err(e) = vk_cool_gpui::pawnio::install_embedded_pawnio() {
-                                    this.engine.set_error(Some(e));
-                                    cx.notify();
-                                }
-                                return;
-                            }
-                            match telemetry::relaunch_as_admin() {
-                                Ok(()) => this.quit(Some(window), cx),
-                                Err(e) => {
-                                    this.engine.set_error(Some(e));
-                                    cx.notify();
-                                }
+                        .on_click(cx.listener(move |this, _, _, _cx| {
+                            // Run UAC ShellExecute on an independent OS thread so it neither
+                            // pumps nested Win32 messages on the GPUI STA thread nor gets
+                            // dropped if the settings window closes to tray before UAC completes.
+                            let is_install = act == "install_pawnio";
+                            let engine = this.engine.clone();
+                            if let Err(e) = std::thread::Builder::new()
+                                .name("vk-uac-action".into())
+                                .spawn(move || {
+                                    let result = if is_install {
+                                        vk_cool_gpui::pawnio::install_embedded_pawnio()
+                                    } else {
+                                        telemetry::relaunch_as_admin()
+                                    };
+                                    match result {
+                                        Ok(()) if !is_install => engine.send(Command::Stop),
+                                        Ok(()) => {}
+                                        Err(err) => engine.set_error(Some(err)),
+                                    }
+                                })
+                            {
+                                this.engine
+                                    .set_error(Some(format!("无法启动后台授权线程: {e}")));
                             }
                         }))
                         .child("启用 CPU 温度"),

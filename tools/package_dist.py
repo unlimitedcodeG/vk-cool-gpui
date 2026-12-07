@@ -170,12 +170,39 @@ def check_ffmpeg_bundle() -> tuple[list[str], int | None, str | None]:
                         f"FFmpeg size mismatch: dist/ffmpeg.exe is {ffmpeg_bytes} B "
                         f"but ffmpeg-provenance.json records exe_bytes={exe_bytes}"
                     )
-                for key in ("url", "sha256", "version"):
+                for key in ("url", "version"):
                     val = provenance.get(key)
                     if not isinstance(val, str) or not val.strip():
                         errors.append(f"{PROVENANCE_PATH} missing non-empty '{key}'")
+                archive_sha = provenance.get("sha256")
+                if not is_lower_sha256(archive_sha):
+                    errors.append(
+                        f"{PROVENANCE_PATH} 'sha256' must be 64-char lowercase hex"
+                    )
+                exe_sha = provenance.get("exe_sha256")
+                if not is_lower_sha256(exe_sha):
+                    errors.append(
+                        f"{PROVENANCE_PATH} missing valid 64-char lowercase hex 'exe_sha256'"
+                    )
+                elif ffmpeg_sha is not None and exe_sha != ffmpeg_sha:
+                    errors.append(
+                        f"FFmpeg hash mismatch: dist/ffmpeg.exe is {ffmpeg_sha} "
+                        f"but ffmpeg-provenance.json records exe_sha256={exe_sha}"
+                    )
 
     return errors, ffmpeg_bytes, ffmpeg_sha
+
+
+def atomic_copy(src: Path, dst: Path) -> None:
+    tmp_path = dst.with_name(dst.name + ".tmp")
+    try:
+        shutil.copy2(src, tmp_path)
+        os.replace(tmp_path, dst)
+    except OSError as exc:
+        tmp_path.unlink(missing_ok=True)
+        holders = _query_windows_locking_processes(dst)
+        detail = f" (locked by {', '.join(holders)})" if holders else ""
+        raise OSError(f"Failed to replace {dst}: {exc}{detail}") from exc
 
 
 def write_manifest(exe_bytes: int, exe_sha: str, ffmpeg_bytes: int, ffmpeg_sha: str) -> None:
@@ -372,9 +399,13 @@ def build_and_package(skip_build: bool) -> int:
         return 1
 
     DIST_DIR.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(RELEASE_EXE, DIST_EXE)
-    for src_name, dst_name in SYNCED_DOCS:
-        shutil.copy2(ROOT / src_name, DIST_DIR / dst_name)
+    try:
+        atomic_copy(RELEASE_EXE, DIST_EXE)
+        for src_name, dst_name in SYNCED_DOCS:
+            atomic_copy(ROOT / src_name, DIST_DIR / dst_name)
+    except OSError as exc:
+        print(f"Packaging failed: {exc}", file=sys.stderr)
+        return 1
 
     exe_bytes = DIST_EXE.stat().st_size
     exe_sha = sha256_file(DIST_EXE)

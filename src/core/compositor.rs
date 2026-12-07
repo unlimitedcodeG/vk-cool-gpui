@@ -4,7 +4,7 @@ use crate::usb_display::{FRAME_HEIGHT, FRAME_WIDTH};
 use ab_glyph::{Font, FontArc, PxScale, ScaleFont};
 use image::codecs::gif::GifDecoder;
 use image::imageops::FilterType;
-use image::{AnimationDecoder, DynamicImage};
+use image::{AnimationDecoder, DynamicImage, ImageDecoder, Limits};
 use std::collections::BTreeMap;
 use std::fs::File;
 use std::io::BufReader;
@@ -979,8 +979,15 @@ pub fn decode_media_frames_cancellable(
             }
             let p = path.ok_or("未提供 GIF 路径")?;
             let file = File::open(p).map_err(|e| format!("无法打开 GIF: {e}"))?;
-            let decoder =
+            let mut decoder =
                 GifDecoder::new(BufReader::new(file)).map_err(|e| format!("GIF 解码失败: {e}"))?;
+            let mut limits = Limits::default();
+            limits.max_image_width = Some(8192);
+            limits.max_image_height = Some(8192);
+            limits.max_alloc = Some(64 * 1024 * 1024);
+            decoder
+                .set_limits(limits)
+                .map_err(|e| format!("GIF 尺寸或内存超出限制: {e}"))?;
             let frames = decoder.into_frames();
             let limit = if target_fps == 0 {
                 1
@@ -1316,10 +1323,41 @@ fn load_system_font() -> Option<FontArc> {
     None
 }
 
-fn resize_cover_to_rgb565(img: &DynamicImage, width: u32, height: u32) -> Vec<u16> {
-    let rgb = img
-        .resize_to_fill(width, height, FilterType::Triangle)
-        .to_rgb8();
+pub(crate) fn crop_cover_rect(src_w: u32, src_h: u32, dst_w: u32, dst_h: u32) -> (u32, u32, u32, u32) {
+    if src_w == 0 || src_h == 0 || dst_w == 0 || dst_h == 0 {
+        return (0, 0, src_w, src_h);
+    }
+    let lhs = u64::from(src_w) * u64::from(dst_h);
+    let rhs = u64::from(dst_w) * u64::from(src_h);
+    if lhs > rhs {
+        let cw = ((u64::from(src_h) * u64::from(dst_w) + u64::from(dst_h) / 2) / u64::from(dst_h))
+            .clamp(1, u64::from(src_w)) as u32;
+        ((src_w - cw) / 2, 0, cw, src_h)
+    } else if lhs < rhs {
+        let ch = ((u64::from(src_w) * u64::from(dst_h) + u64::from(dst_w) / 2) / u64::from(dst_w))
+            .clamp(1, u64::from(src_h)) as u32;
+        (0, (src_h - ch) / 2, src_w, ch)
+    } else {
+        (0, 0, src_w, src_h)
+    }
+}
+
+pub(crate) fn resize_cover_to_rgb565(img: &DynamicImage, width: u32, height: u32) -> Vec<u16> {
+    if width == 0 || height == 0 {
+        return Vec::new();
+    }
+    let (src_w, src_h) = (img.width(), img.height());
+    if src_w == 0 || src_h == 0 {
+        return vec![0; (width as usize).saturating_mul(height as usize)];
+    }
+    let (cx, cy, cw, ch) = crop_cover_rect(src_w, src_h, width, height);
+    let cropped = if cx == 0 && cy == 0 && cw == src_w && ch == src_h {
+        img.resize_exact(width, height, FilterType::Triangle)
+    } else {
+        img.crop_imm(cx, cy, cw, ch)
+            .resize_exact(width, height, FilterType::Triangle)
+    };
+    let rgb = cropped.to_rgb8();
     rgb.as_raw()
         .as_chunks::<3>()
         .0
@@ -2604,5 +2642,48 @@ mod native_tests {
         .err()
         .expect("cancelled decode must return Err");
         assert!(err.contains("取消"), "unexpected error: {err}");
+    }
+
+    #[test]
+    fn oversized_gif_logical_canvas_is_rejected_without_oom() {
+        let path = std::env::temp_dir().join(format!(
+            "vk-gpui-giant-gif-header-{}.gif",
+            std::process::id()
+        ));
+        // Minimal GIF89a header with 65535x65535 logical screen descriptor + trailer.
+        let giant_gif = [
+            b'G', b'I', b'F', b'8', b'9', b'a', 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x3B,
+        ];
+        std::fs::write(&path, giant_gif).expect("write test gif");
+        let cancel = AtomicBool::new(false);
+        let result = decode_media_frames_cancellable(
+            &MediaKind::Gif,
+            &BuiltinTheme::Glacier,
+            Some(path.to_str().unwrap()),
+            24,
+            320,
+            240,
+            VideoDecoder::Ffmpeg,
+            None,
+            &cancel,
+        );
+        let _ = std::fs::remove_file(&path);
+        assert!(
+            result.is_err(),
+            "65535x65535 GIF must be rejected by decoder limits"
+        );
+    }
+
+    #[test]
+    fn extreme_aspect_ratio_cover_crops_before_resize() {
+        assert_eq!(crop_cover_rect(10, 50_000, 1600, 600), (0, 24_998, 10, 4));
+        let img = DynamicImage::ImageRgba8(image::RgbaImage::from_pixel(
+            10,
+            50_000,
+            image::Rgba([200, 100, 50, 255]),
+        ));
+        let rgb565 = resize_cover_to_rgb565(&img, 1600, 600);
+        assert_eq!(rgb565.len(), 1600 * 600);
+        assert_eq!(rgb565[0], pack_rgb565(200, 100, 50));
     }
 }

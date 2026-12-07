@@ -5,7 +5,7 @@ use crate::{
 };
 use parking_lot::Mutex;
 use std::{
-    collections::BTreeMap,
+    collections::{BTreeMap, VecDeque},
     path::{Path, PathBuf},
     sync::{
         Arc,
@@ -44,12 +44,33 @@ fn save_config_to(path: &Path, cfg: &DisplayConfig) -> Result<(), String> {
         std::fs::create_dir_all(parent).map_err(|e| e.to_string())?;
     }
     let tmp = path.with_extension("json.tmp");
-    std::fs::write(
-        &tmp,
-        serde_json::to_vec_pretty(cfg).map_err(|e| e.to_string())?,
-    )
-    .map_err(|e| e.to_string())?;
-    std::fs::rename(tmp, path).map_err(|e| e.to_string())
+    let payload = serde_json::to_vec_pretty(cfg).map_err(|e| e.to_string())?;
+    if let Err(e) = std::fs::write(&tmp, payload) {
+        let _ = std::fs::remove_file(&tmp);
+        return Err(e.to_string());
+    }
+    let mut last_err = None;
+    for attempt in 0..4 {
+        match std::fs::rename(&tmp, path) {
+            Ok(()) => return Ok(()),
+            Err(e)
+                if (e.kind() == std::io::ErrorKind::PermissionDenied
+                    || e.raw_os_error() == Some(32))
+                    && attempt < 3 =>
+            {
+                last_err = Some(e);
+                thread::sleep(Duration::from_millis(25));
+            }
+            Err(e) => {
+                last_err = Some(e);
+                break;
+            }
+        }
+    }
+    let _ = std::fs::remove_file(&tmp);
+    Err(last_err
+        .map(|e| e.to_string())
+        .unwrap_or_else(|| "无法替换配置文件".to_string()))
 }
 fn save_config(cfg: &DisplayConfig, override_path: Option<&Path>) -> Result<(), String> {
     match override_path {
@@ -89,7 +110,7 @@ pub fn fixture_telemetry() -> TelemetrySnapshot {
         gpu_freq_mhz: Some(472),
         ram_usage: 44,
         clock: "14:20".into(),
-        clock_sec: "32".into(),
+        clock_sec: "14:20:32".into(),
         hour: 14,
         minute: 20,
         second: 32,
@@ -107,6 +128,7 @@ pub enum Command {
 }
 pub struct Snapshot {
     pub config: DisplayConfig,
+    pub active_config: DisplayConfig,
     pub targets: Vec<DisplayTarget>,
     pub selected: String,
     pub telemetry: TelemetrySnapshot,
@@ -137,6 +159,12 @@ impl Snapshot {
     fn set_config(&mut self, config: DisplayConfig) {
         if self.config != config {
             self.config = config;
+            self.state_revision += 1;
+        }
+    }
+    fn set_active_config(&mut self, config: DisplayConfig) {
+        if self.active_config != config {
+            self.active_config = config;
             self.state_revision += 1;
         }
     }
@@ -197,6 +225,7 @@ impl Engine {
         let targets = mock_targets();
         let selected = targets[0].id.clone();
         let state = Arc::new(Mutex::new(Snapshot {
+            active_config: config.clone(),
             config,
             targets,
             selected,
@@ -405,27 +434,41 @@ struct PushStepOutcome {
     usb_error: Option<String>,
 }
 
-fn push_entries_step<S: FrameSink>(
-    entries: &mut [crate::compositor::DisplayRenderer],
-    cfg: &DisplayConfig,
-    telemetry: &TelemetrySnapshot,
+struct PushStepOpts<'a> {
     dirty: bool,
     due: bool,
     push_enabled: bool,
+    only_target: Option<&'a str>,
+}
+
+fn push_entries_step_selected<S: FrameSink>(
+    entries: &mut [crate::compositor::DisplayRenderer],
+    cfg: &DisplayConfig,
+    telemetry: &TelemetrySnapshot,
+    opts: PushStepOpts<'_>,
     sink: &mut S,
 ) -> PushStepOutcome {
     let mut pushed_any = false;
     let mut disconnected = false;
     let mut usb_error = None;
     for entry in entries {
+        if !opts.push_enabled
+            && let Some(target_id) = opts.only_target
+            && entry.target.id != target_id
+        {
+            continue;
+        }
         let entry_animated = entry.is_animated(cfg);
         // Static panels only update when dirty or retrying a failed USB frame push.
-        if !dirty && !(due && entry_animated) && !(push_enabled && entry.needs_frame) {
+        if !opts.dirty
+            && !(opts.due && entry_animated)
+            && !(opts.push_enabled && entry.needs_frame)
+        {
             continue;
         }
         let id = entry.target.id.clone();
-        let frame = entry.render_next(cfg, telemetry, due && entry_animated);
-        if push_enabled {
+        let frame = entry.render_next(cfg, telemetry, opts.due && entry_animated);
+        if opts.push_enabled {
             pushed_any = true;
             match sink.push_frame(&id, frame) {
                 Ok(()) => {
@@ -459,6 +502,30 @@ fn push_entries_step<S: FrameSink>(
     }
 }
 
+#[cfg(test)]
+fn push_entries_step<S: FrameSink>(
+    entries: &mut [crate::compositor::DisplayRenderer],
+    cfg: &DisplayConfig,
+    telemetry: &TelemetrySnapshot,
+    dirty: bool,
+    due: bool,
+    push_enabled: bool,
+    sink: &mut S,
+) -> PushStepOutcome {
+    push_entries_step_selected(
+        entries,
+        cfg,
+        telemetry,
+        PushStepOpts {
+            dirty,
+            due,
+            push_enabled,
+            only_target: None,
+        },
+        sink,
+    )
+}
+
 fn run(
     state: Arc<Mutex<Snapshot>>,
     rx: mpsc::Receiver<Command>,
@@ -478,17 +545,17 @@ fn run(
     let mut last_connect = Instant::now();
     let mut renderers = RenderSet::new();
     let mut dirty = true;
-    let mut last_tick = Instant::now() - Duration::from_secs(2);
-    let mut last_sample = last_tick;
-    let mut last_preview = last_tick;
-    let mut last_keepalive = last_tick;
+    let mut last_tick: Option<Instant> = None;
+    let mut last_sample: Option<Instant> = None;
+    let mut last_preview: Option<Instant> = None;
+    let mut last_keepalive: Option<Instant> = None;
     let mut telemetry = fixture_telemetry();
     let mut usb_error: Option<String> = None;
     let mut media_errors: BTreeMap<String, String> = BTreeMap::new();
     let mut save_error: Option<String> = None;
     let mut last_engine_error: Option<String> = None;
     let mut visible = true;
-    let mut pending_command = None;
+    let mut pending_commands: VecDeque<Command> = VecDeque::new();
     let mut pending_save: Option<Instant> = None;
 
     let fallback_to_preview = |hardware: &mut bool,
@@ -497,8 +564,10 @@ fn run(
                                renderers: &mut RenderSet,
                                media_errors: &mut BTreeMap<String, String>,
                                dirty: &mut bool,
+                               last_connect: &mut Instant,
                                hardware_requested: bool| {
         *hardware = false;
+        *last_connect = Instant::now();
         *targets = mock_targets();
         if !targets.iter().any(|t| t.id == *selected) {
             *selected = targets.first().map(|t| t.id.clone()).unwrap_or_default();
@@ -509,23 +578,27 @@ fn run(
         let mut s = state.lock();
         s.set_hardware(*hardware, hardware_requested);
         s.set_targets_and_selected(targets.clone(), selected.clone(), true);
-        s.set_status("本地预览 · 未访问 USB");
+        s.set_status(if hardware_requested {
+            "正在连接 USB 屏幕…"
+        } else {
+            "本地预览 · 未访问 USB"
+        });
     };
 
     loop {
         if stop_requested.load(Ordering::SeqCst) {
-            if pending_save.is_some() {
+            if pending_save.is_some() || persisted_cfg != last_saved_cfg {
                 let _ = save_config(&persisted_cfg, config_path_override.as_deref());
             }
             usb.disconnect();
             return;
         }
         // Coalesce rapid slider/config changes before expensive decoding.
-        while let Some(command) = pending_command.take().or_else(|| rx.try_recv().ok()) {
+        while let Some(command) = pending_commands.pop_front().or_else(|| rx.try_recv().ok()) {
             match command {
                 Command::Stop => {
                     stop_requested.store(true, Ordering::SeqCst);
-                    if pending_save.is_some() {
+                    if pending_save.is_some() || persisted_cfg != last_saved_cfg {
                         let _ = save_config(&persisted_cfg, config_path_override.as_deref());
                     }
                     usb.disconnect();
@@ -548,9 +621,15 @@ fn run(
                     dirty = true;
                     save_error = None;
                     sync_non_media_fields(&mut persisted_cfg, &cfg);
-                    if persisted_cfg != last_saved_cfg {
-                        pending_save = Some(Instant::now());
-                        state.lock().set_config(persisted_cfg.clone());
+                    pending_save = if persisted_cfg != last_saved_cfg {
+                        Some(Instant::now())
+                    } else {
+                        None
+                    };
+                    {
+                        let mut s = state.lock();
+                        s.set_active_config(cfg.clone());
+                        s.set_config(persisted_cfg.clone());
                     }
                     sync_engine_error(
                         &state,
@@ -717,7 +796,9 @@ fn run(
                 }
             }
         }
-        if hardware && last_keepalive.elapsed() >= Duration::from_millis(100) {
+        if hardware
+            && last_keepalive.is_none_or(|at| at.elapsed() >= Duration::from_millis(100))
+        {
             if original_running() {
                 usb.disconnect();
                 hardware_requested = false;
@@ -729,6 +810,7 @@ fn run(
                     &mut renderers,
                     &mut media_errors,
                     &mut dirty,
+                    &mut last_connect,
                     hardware_requested,
                 );
                 sync_engine_error(
@@ -739,47 +821,91 @@ fn run(
                     &mut last_engine_error,
                     true,
                 );
-            } else if let Err(e) = usb.keep_alive() {
-                usb_error = Some(e);
-                sync_engine_error(
-                    &state,
-                    &usb_error,
-                    &media_errors,
-                    &save_error,
-                    &mut last_engine_error,
-                    true,
-                );
+            } else {
+                let report = usb.keep_alive();
+                for recovered_id in &report.recovered {
+                    for entry in &mut renderers.entries {
+                        if entry.target.id == *recovered_id {
+                            entry.needs_frame = true;
+                        }
+                    }
+                }
+                if let Some(e) = report.error {
+                    usb_error = Some(e);
+                    if hardware && !usb.is_connected() {
+                        fallback_to_preview(
+                            &mut hardware,
+                            &mut targets,
+                            &mut selected,
+                            &mut renderers,
+                            &mut media_errors,
+                            &mut dirty,
+                            &mut last_connect,
+                            hardware_requested,
+                        );
+                    }
+                    sync_engine_error(
+                        &state,
+                        &usb_error,
+                        &media_errors,
+                        &save_error,
+                        &mut last_engine_error,
+                        true,
+                    );
+                } else {
+                    // Clear stale transient keep-alive error once all panels answer cleanly.
+                    let next_usb_err = usb.status().error;
+                    if usb_error != next_usb_err {
+                        usb_error = next_usb_err;
+                        sync_engine_error(
+                            &state,
+                            &usb_error,
+                            &media_errors,
+                            &save_error,
+                            &mut last_engine_error,
+                            false,
+                        );
+                    }
+                }
             }
-            last_keepalive = Instant::now();
-            if hardware && !usb.is_connected() {
-                fallback_to_preview(
-                    &mut hardware,
-                    &mut targets,
-                    &mut selected,
-                    &mut renderers,
-                    &mut media_errors,
-                    &mut dirty,
-                    hardware_requested,
-                );
-            }
+            last_keepalive = Some(Instant::now());
         }
         state.lock().set_hardware(hardware, hardware_requested);
-        if last_sample.elapsed() >= Duration::from_secs(1) {
+        if last_sample.is_none_or(|at| at.elapsed() >= Duration::from_secs(1)) {
             if let Some(collector) = collector.as_mut() {
                 telemetry = collector.sample();
             }
             state.lock().set_telemetry(telemetry.clone());
-            last_sample = Instant::now();
+            last_sample = Some(Instant::now());
             dirty = true;
         }
-        if !renderers.matches(&cfg, &targets) {
+        let push_enabled = hardware && cfg.pushing;
+        let need_render = visible || push_enabled;
+        if need_render && !renderers.matches(&cfg, &targets) {
             let pending = renderers.pending_targets(&cfg, &targets);
             state.lock().set_status("正在解码媒体…");
             let mut vktool_detected = false;
+            let mut interrupted_by_cmd = false;
+            let mut interrupted_cmds = Vec::new();
+            let mut recovered_during_decode = Vec::new();
             let result =
                 RenderSet::prepare_with_maintenance(&cfg, &pending, &stop_requested, || {
                     if stop_requested.load(Ordering::SeqCst) {
                         return Err("程序正在退出".into());
+                    }
+                    while let Ok(cmd) = rx.try_recv() {
+                        let interrupts = matches!(
+                            cmd,
+                            Command::Stop
+                                | Command::Apply(_)
+                                | Command::Hardware(_)
+                                | Command::Refresh
+                        );
+                        interrupted_cmds.push(cmd);
+                        if interrupts {
+                            interrupted_by_cmd = true;
+                            return Err(String::new());
+                        }
                     }
                     if hardware {
                         if original_running() {
@@ -787,16 +913,59 @@ fn run(
                             usb.disconnect();
                             return Err("检测到 VKtool 启动，已释放 USB 并返回预览。".into());
                         }
-                        usb.keep_alive()?;
+                        let report = usb.keep_alive();
+                        recovered_during_decode.extend(report.recovered);
+                        if let Some(err) = report.error {
+                            if !usb.is_connected() {
+                                return Err(err);
+                            }
+                            // Transient single-panel keep-alive failure while USB remains
+                            // connected: surface USB error without aborting media decode.
+                            usb_error = Some(err);
+                            sync_engine_error(
+                                &state,
+                                &usb_error,
+                                &media_errors,
+                                &save_error,
+                                &mut last_engine_error,
+                                false,
+                            );
+                        } else {
+                            let next_usb_err = usb.status().error;
+                            if usb_error != next_usb_err {
+                                usb_error = next_usb_err;
+                                sync_engine_error(
+                                    &state,
+                                    &usb_error,
+                                    &media_errors,
+                                    &save_error,
+                                    &mut last_engine_error,
+                                    false,
+                                );
+                            }
+                        }
                     }
                     Ok(())
                 });
+            for recovered_id in &recovered_during_decode {
+                for entry in &mut renderers.entries {
+                    if entry.target.id == *recovered_id {
+                        entry.needs_frame = true;
+                    }
+                }
+            }
+            for cmd in interrupted_cmds.into_iter().rev() {
+                pending_commands.push_front(cmd);
+            }
             if stop_requested.load(Ordering::SeqCst) {
-                if pending_save.is_some() {
+                if pending_save.is_some() || persisted_cfg != last_saved_cfg {
                     let _ = save_config(&persisted_cfg, config_path_override.as_deref());
                 }
                 usb.disconnect();
                 return;
+            }
+            if interrupted_by_cmd {
+                continue;
             }
             match result {
                 Ok(report) => {
@@ -821,10 +990,12 @@ fn run(
                         &targets,
                         &media_errors,
                     );
-                    if persisted_cfg != last_saved_cfg {
-                        pending_save = Some(Instant::now());
-                        state.lock().set_config(persisted_cfg.clone());
-                    }
+                    pending_save = if persisted_cfg != last_saved_cfg {
+                        Some(Instant::now())
+                    } else {
+                        None
+                    };
+                    state.lock().set_config(persisted_cfg.clone());
                     sync_engine_error(
                         &state,
                         &usb_error,
@@ -846,6 +1017,7 @@ fn run(
                             &mut renderers,
                             &mut media_errors,
                             &mut dirty,
+                            &mut last_connect,
                             hardware_requested,
                         );
                         sync_engine_error(
@@ -856,6 +1028,7 @@ fn run(
                             &mut last_engine_error,
                             true,
                         );
+                        continue;
                     } else if hardware && !usb.is_connected() {
                         // USB keepalive failure during decode falls back to local preview without
                         // poisoning local media rebuilds.
@@ -867,6 +1040,7 @@ fn run(
                             &mut renderers,
                             &mut media_errors,
                             &mut dirty,
+                            &mut last_connect,
                             hardware_requested,
                         );
                         sync_engine_error(
@@ -877,6 +1051,7 @@ fn run(
                             &mut last_engine_error,
                             true,
                         );
+                        continue;
                     } else {
                         renderers.commit_or_fallback(&cfg, &targets, RenderSet::new());
                         media_errors.insert("_prepare".into(), e);
@@ -893,21 +1068,29 @@ fn run(
                 }
             }
         }
-        let animated = renderers.entries.iter().any(|e| e.is_animated(&cfg));
+        let animated = need_render && renderers.entries.iter().any(|e| e.is_animated(&cfg));
         let any_needs_frame =
-            hardware && cfg.pushing && renderers.entries.iter().any(|e| e.needs_frame);
+            push_enabled && renderers.entries.iter().any(|e| e.needs_frame);
         let due = animated
             && cfg.fps > 0
-            && last_tick.elapsed() >= Duration::from_secs_f64(1.0 / cfg.fps as f64);
-        if dirty || due || any_needs_frame {
+            && last_tick
+                .is_none_or(|at| at.elapsed() >= Duration::from_secs_f64(1.0 / cfg.fps as f64));
+        if need_render && (dirty || due || any_needs_frame) {
             let started = Instant::now();
-            let outcome = push_entries_step(
+            let outcome = push_entries_step_selected(
                 &mut renderers.entries,
                 &cfg,
                 &telemetry,
-                dirty,
-                due,
-                hardware && cfg.pushing,
+                PushStepOpts {
+                    dirty,
+                    due,
+                    push_enabled,
+                    only_target: if push_enabled {
+                        None
+                    } else {
+                        Some(selected.as_str())
+                    },
+                },
                 &mut usb,
             );
             if outcome.pushed_any {
@@ -920,6 +1103,7 @@ fn run(
                         &mut renderers,
                         &mut media_errors,
                         &mut dirty,
+                        &mut last_connect,
                         hardware_requested,
                     );
                     sync_engine_error(
@@ -943,13 +1127,15 @@ fn run(
                 }
             }
             if !outcome.disconnected {
-                let packet =
-                    if visible && (dirty || last_preview.elapsed() >= Duration::from_millis(65)) {
-                        last_preview = Instant::now();
-                        Some(renderers.preview(&selected).unwrap_or_default())
-                    } else {
-                        None
-                    };
+                let packet = if visible
+                    && (dirty
+                        || last_preview.is_none_or(|at| at.elapsed() >= Duration::from_millis(65)))
+                {
+                    last_preview = Some(Instant::now());
+                    Some(renderers.preview(&selected).unwrap_or_default())
+                } else {
+                    None
+                };
                 let mut s = state.lock();
                 let mut changed = false;
                 if let Some(packet) = packet {
@@ -981,6 +1167,8 @@ fn run(
                     } else {
                         "USB 已连接 · 暂停输出"
                     }
+                } else if hardware_requested {
+                    "正在连接 USB 屏幕…"
                 } else {
                     "本地预览 · 未访问 USB"
                 };
@@ -995,19 +1183,50 @@ fn run(
             }
             // Only advance the animation cadence timer when an animation frame was actually due.
             if due {
-                last_tick = started;
+                last_tick = Some(started);
             }
+        } else if !need_render && dirty {
+            // Hidden with no active USB output: sync status metadata without rendering/rotating pixels.
+            let mut s = state.lock();
+            let mut changed = false;
+            if s.selected != selected {
+                s.selected = selected.clone();
+                changed = true;
+            }
+            if s.targets != targets {
+                s.targets = targets.clone();
+                changed = true;
+            }
+            let next_status = if hardware {
+                "USB 已连接 · 暂停输出"
+            } else if hardware_requested {
+                "正在连接 USB 屏幕…"
+            } else {
+                "后台低功耗 · 未访问 USB"
+            };
+            if s.status != next_status {
+                s.status = next_status.into();
+                changed = true;
+            }
+            if changed {
+                s.state_revision += 1;
+            }
+            dirty = false;
         }
-        let wait = if dirty {
+        let wait = if dirty && need_render {
             Duration::ZERO
         } else if animated && cfg.fps > 0 {
-            Duration::from_secs_f64(1.0 / cfg.fps as f64)
-                .saturating_sub(last_tick.elapsed())
+            let period = Duration::from_secs_f64(1.0 / cfg.fps as f64);
+            last_tick
+                .map(|at| period.saturating_sub(at.elapsed()))
+                .unwrap_or(Duration::ZERO)
                 .min(Duration::from_millis(50))
         } else {
             Duration::from_millis(50)
         };
-        pending_command = rx.recv_timeout(wait).ok();
+        if let Ok(cmd) = rx.recv_timeout(wait) {
+            pending_commands.push_back(cmd);
+        }
     }
 }
 
@@ -1460,6 +1679,118 @@ mod tests {
         assert!(
             advanced,
             "animated GIF must keep advancing despite rapid dirty Apply updates"
+        );
+    }
+
+    #[test]
+    fn reverting_config_within_debounce_window_keeps_snapshot_synced_and_active_config_tracks_bad_media()
+    {
+        let dir = unique_temp_dir("debounce-revert");
+        let cfg_file = dir.join("cfg.json");
+        let initial = DisplayConfig {
+            brightness: 88,
+            ..Default::default()
+        };
+        let engine = Engine::start_with_config_path(initial.clone(), true, Some(cfg_file.clone()));
+        let deadline = Instant::now() + Duration::from_secs(5);
+        while engine.state.lock().preview_revision == 0 && Instant::now() < deadline {
+            thread::sleep(Duration::from_millis(10));
+        }
+
+        // Mutate brightness to 50 and revert back to 88 well before the 350ms debounce fires.
+        let mut temp = initial.clone();
+        temp.brightness = 50;
+        engine.send(Command::Apply(temp));
+        thread::sleep(Duration::from_millis(40));
+        engine.send(Command::Apply(initial.clone()));
+        thread::sleep(Duration::from_millis(120));
+        {
+            let s = engine.state.lock();
+            assert_eq!(s.config.brightness, 88);
+            assert_eq!(s.active_config.brightness, 88);
+        }
+
+        // Bad media keeps active_config reflecting the attempted file while persisted config stays clean.
+        let bad_img = dir.join("broken.png");
+        std::fs::write(&bad_img, b"not png").unwrap();
+        let bad_path = bad_img.to_string_lossy().into_owned();
+        let mut with_bad = initial.clone();
+        with_bad.screen_media.insert(
+            "preview:case".into(),
+            MediaConfig {
+                media_path: Some(bad_path.clone()),
+                ..Default::default()
+            },
+        );
+        engine.send(Command::Apply(with_bad));
+        let err_deadline = Instant::now() + Duration::from_secs(5);
+        while engine.state.lock().error.is_none() && Instant::now() < err_deadline {
+            thread::sleep(Duration::from_millis(10));
+        }
+        {
+            let s = engine.state.lock();
+            assert_eq!(
+                s.active_config.media_for("preview:case").media_path.as_deref(),
+                Some(bad_path.as_str())
+            );
+            assert!(s.config.media_for("preview:case").media_path.is_none());
+        }
+
+        engine.shutdown();
+        let _ = std::fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn hidden_without_usb_stops_background_animation_rendering() {
+        let dir = unique_temp_dir("hidden-idle");
+        let gif_file = dir.join("tiny.gif");
+        {
+            let mut encoder =
+                image::codecs::gif::GifEncoder::new(std::fs::File::create(&gif_file).unwrap());
+            encoder
+                .set_repeat(image::codecs::gif::Repeat::Infinite)
+                .unwrap();
+            for rgb in [[200u8, 40, 40], [40, 200, 40]] {
+                let rgba =
+                    image::RgbaImage::from_pixel(8, 8, image::Rgba([rgb[0], rgb[1], rgb[2], 255]));
+                encoder
+                    .encode_frame(image::Frame::from_parts(
+                        rgba,
+                        0,
+                        0,
+                        image::Delay::from_numer_denom_ms(1000, 24),
+                    ))
+                    .unwrap();
+            }
+        }
+        let mut cfg = DisplayConfig {
+            fps: 30,
+            ..Default::default()
+        };
+        cfg.screen_media.insert(
+            "preview:case".into(),
+            MediaConfig {
+                media_path: Some(gif_file.to_string_lossy().into_owned()),
+                ..Default::default()
+            },
+        );
+        cfg.normalize_media();
+
+        let engine = Engine::start_with_config_path(cfg, true, Some(dir.join("cfg.json")));
+        let deadline = Instant::now() + Duration::from_secs(5);
+        while engine.state.lock().preview_revision == 0 && Instant::now() < deadline {
+            thread::sleep(Duration::from_millis(10));
+        }
+        engine.send(Command::Visibility(false));
+        thread::sleep(Duration::from_millis(80));
+        let frames_after_hide = engine.state.lock().frames;
+        thread::sleep(Duration::from_millis(250));
+        let frames_later = engine.state.lock().frames;
+        engine.shutdown();
+        let _ = std::fs::remove_dir_all(dir);
+        assert_eq!(
+            frames_later, frames_after_hide,
+            "hidden engine without USB must not keep rendering/rotating animation frames"
         );
     }
 }

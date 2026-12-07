@@ -7,7 +7,7 @@ use std::{
     time::{Duration, Instant},
 };
 use tray_icon::{
-    TrayIconBuilder, TrayIconEvent,
+    TrayIconBuilder,
     menu::{Menu, MenuEvent, MenuItem},
 };
 use vk_cool_gpui::engine::{Command, Engine};
@@ -33,6 +33,7 @@ pub fn run(
     let _ = menu.append(&quit);
     let tray = vk_cool_gpui::branding::tray_icon().ok().and_then(|icon| {
         TrayIconBuilder::new()
+            .with_guid(vk_cool_gpui::branding::tray_guid())
             .with_icon(icon)
             .with_tooltip("VK-Cool GPUI · 低内存后台")
             .with_menu(Box::new(menu))
@@ -62,11 +63,6 @@ pub fn run(
             }
             if event.id == *quit.id() {
                 return Action::Quit;
-            }
-        }
-        while let Ok(event) = TrayIconEvent::receiver().try_recv() {
-            if vk_cool_gpui::branding::is_tray_wake_event(&event) {
-                return Action::Show;
             }
         }
         if engine.is_stopped() {

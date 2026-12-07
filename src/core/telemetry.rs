@@ -5,6 +5,7 @@ use nvml_wrapper::enum_wrappers::device::{Clock, TemperatureSensor};
 use parking_lot::Mutex;
 use std::collections::HashMap;
 use std::ffi::c_void;
+use std::os::windows::ffi::OsStrExt;
 use std::sync::atomic::{AtomicBool, AtomicIsize, Ordering};
 use std::thread::JoinHandle;
 
@@ -12,6 +13,7 @@ static SINGLE_INSTANCE_MUTEX: AtomicIsize = AtomicIsize::new(0);
 static WAKE_EVENT_HANDLE: Mutex<Option<isize>> = Mutex::new(None);
 static WAKE_EVENT_STOPPING: AtomicBool = AtomicBool::new(false);
 static WAKE_LISTENER_THREAD: Mutex<Option<JoinHandle<()>>> = Mutex::new(None);
+static RELAUNCHING_ADMIN: AtomicBool = AtomicBool::new(false);
 
 #[repr(C)]
 struct SecurityAttributes {
@@ -119,6 +121,12 @@ unsafe extern "system" {
         b_initial_owner: i32,
         lp_name: *const u16,
     ) -> *mut c_void;
+    fn OpenMutexW(
+        dw_desired_access: u32,
+        b_inherit_handle: i32,
+        lp_name: *const u16,
+    ) -> *mut c_void;
+    fn ReleaseMutex(h_mutex: *mut c_void) -> i32;
     fn CreateEventW(
         lp_event_attributes: *mut SecurityAttributes,
         b_manual_reset: i32,
@@ -237,6 +245,7 @@ fn object_name(kind: &str) -> String {
     format!("Local\\VKCoolGPUI{extra}{kind}\0")
 }
 
+const ERROR_FILE_NOT_FOUND: u32 = 2;
 const ERROR_ACCESS_DENIED: u32 = 5;
 const ERROR_ALREADY_EXISTS: u32 = 183;
 
@@ -303,7 +312,7 @@ fn acquire_named_mutex_with_retry(
 pub fn acquire_single_instance_mutex() -> bool {
     let name: Vec<u16> = object_name("SingleInstanceMutex").encode_utf16().collect();
     let wait_handoff = std::env::args().any(|a| a == "--wait-handoff");
-    let max_attempts = if wait_handoff { 50 } else { 1 };
+    let max_attempts = if wait_handoff { 150 } else { 1 };
 
     match acquire_named_mutex_with_retry(&name, max_attempts, std::time::Duration::from_millis(100))
     {
@@ -329,10 +338,17 @@ fn signal_named_wake_event(name: &[u16]) {
     const ASFW_ANY: u32 = 0xFFFF_FFFF;
     unsafe {
         AllowSetForegroundWindow(ASFW_ANY);
-        let ev = OpenEventW(EVENT_MODIFY_STATE, 0, name.as_ptr());
-        if !ev.is_null() {
-            SetEvent(ev);
-            CloseHandle(ev);
+        for attempt in 0..10 {
+            let ev = OpenEventW(EVENT_MODIFY_STATE, 0, name.as_ptr());
+            if !ev.is_null() {
+                SetEvent(ev);
+                CloseHandle(ev);
+                return;
+            }
+            if GetLastError() != ERROR_FILE_NOT_FOUND || attempt == 9 {
+                return;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(50));
         }
     }
 }
@@ -527,10 +543,24 @@ pub fn release_single_instance_mutex() {
 
 /// Relaunch current executable with UAC elevation so Global\HWiNFO_SENS_SM2 / PawnIO can be read.
 pub fn relaunch_as_admin() -> Result<(), String> {
+    if RELAUNCHING_ADMIN
+        .compare_exchange(false, true, Ordering::SeqCst, Ordering::SeqCst)
+        .is_err()
+    {
+        return Err("管理员重启请求正在进行中，请完成当前 UAC 提示".to_string());
+    }
+    struct RelaunchGuard;
+    impl Drop for RelaunchGuard {
+        fn drop(&mut self) {
+            RELAUNCHING_ADMIN.store(false, Ordering::SeqCst);
+        }
+    }
+    let _guard = RelaunchGuard;
+
     let exe = std::env::current_exe().map_err(|e| format!("Failed to get exe path: {e}"))?;
     let exe_w: Vec<u16> = exe
-        .to_string_lossy()
-        .encode_utf16()
+        .as_os_str()
+        .encode_wide()
         .chain(std::iter::once(0))
         .collect();
     let verb_w: Vec<u16> = "runas\0".encode_utf16().collect();
@@ -562,7 +592,7 @@ pub struct TelemetryCollector {
     pdh_query: *mut c_void,
     pdh_perf_counter: *mut c_void,
     pdh_gpu_counter: *mut c_void,
-    pdh_gpu_buf: Vec<u8>,
+    pdh_gpu_buf: Vec<u64>,
 }
 
 // SAFETY: `pdh_query`, `pdh_perf_counter`, and `pdh_gpu_counter` are opaque Win32 PDH handles
@@ -714,7 +744,11 @@ impl TelemetryCollector {
                     &mut val,
                 ) == 0
             };
-            if ok && val.double_value > 10.0 && val.double_value < 300.0 {
+            if ok
+                && (val.c_status == 0 || val.c_status == 1)
+                && val.double_value > 10.0
+                && val.double_value < 600.0
+            {
                 let ghz = (self.cpu_base_mhz as f64 * (val.double_value / 100.0)) / 1000.0;
                 cpu_freq = Some(((ghz * 100.0).round() / 100.0) as f32);
             }
@@ -737,10 +771,12 @@ impl TelemetryCollector {
                 )
             };
             if (st1 == PDH_MORE_DATA || st1 == 0) && buf_size > 0 && buf_size < 4 * 1024 * 1024 {
-                if self.pdh_gpu_buf.len() < buf_size as usize {
-                    self.pdh_gpu_buf.resize(buf_size as usize, 0);
+                let needed_words = (buf_size as usize).div_ceil(std::mem::size_of::<u64>());
+                if self.pdh_gpu_buf.len() < needed_words {
+                    self.pdh_gpu_buf.resize(needed_words, 0);
                 }
-                let mut actual_size = self.pdh_gpu_buf.len() as u32;
+                let buf_byte_len = self.pdh_gpu_buf.len() * std::mem::size_of::<u64>();
+                let mut actual_size = buf_byte_len as u32;
                 let mut actual_count = 0u32;
                 let st2 = unsafe {
                     PdhGetFormattedCounterArrayW(
@@ -751,7 +787,14 @@ impl TelemetryCollector {
                         self.pdh_gpu_buf.as_mut_ptr() as *mut PdhFmtCountervalueItemW,
                     )
                 };
-                if st2 == 0 && actual_count > 0 {
+                let item_bytes = (actual_count as usize)
+                    .checked_mul(std::mem::size_of::<PdhFmtCountervalueItemW>());
+                if st2 == 0
+                    && actual_count > 0
+                    && item_bytes.is_some_and(|bytes| bytes <= buf_byte_len)
+                {
+                    // SAFETY: `self.pdh_gpu_buf` is `Vec<u64>`, which satisfies the 8-byte alignment
+                    // of `PdhFmtCountervalueItemW`, and we verified `actual_count * size_of` fits.
                     let items = unsafe {
                         std::slice::from_raw_parts(
                             self.pdh_gpu_buf.as_ptr() as *const PdhFmtCountervalueItemW,
@@ -759,16 +802,23 @@ impl TelemetryCollector {
                         )
                     };
                     let mut by_engine: HashMap<String, f64> = HashMap::new();
+                    let mut saw_valid_engine = false;
                     for item in items {
-                        if item.fmt_value.c_status != 0 || item.sz_name.is_null() {
+                        if (item.fmt_value.c_status != 0 && item.fmt_value.c_status != 1)
+                            || item.sz_name.is_null()
+                        {
                             continue;
                         }
                         let v = item.fmt_value.double_value;
-                        if !v.is_finite() || v <= 0.0 {
+                        if !v.is_finite() || v < 0.0 {
                             continue;
                         }
                         let name = wide_ptr_to_string(item.sz_name);
                         if let Some(eng_pos) = name.find("engtype_") {
+                            saw_valid_engine = true;
+                            if v == 0.0 {
+                                continue;
+                            }
                             let eng = &name[eng_pos + 8..];
                             let luid = name
                                 .find("luid_")
@@ -782,8 +832,10 @@ impl TelemetryCollector {
                             *by_engine.entry(key).or_insert(0.0) += v;
                         }
                     }
-                    let max_val = by_engine.values().copied().fold(0.0_f64, f64::max);
-                    gpu_pct = Some(max_val.round().clamp(0.0, 100.0) as u32);
+                    if saw_valid_engine {
+                        let max_val = by_engine.values().copied().fold(0.0_f64, f64::max);
+                        gpu_pct = Some(max_val.round().clamp(0.0, 100.0) as u32);
+                    }
                 }
             }
         }
@@ -854,10 +906,30 @@ impl TelemetryCollector {
                     Some("需安装内置 PawnIO 签名驱动以直读 CPU 温度".to_string()),
                     Some("install_pawnio".to_string()),
                 ),
-                PawnIoStatus::NeedAdmin => (
+                PawnIoStatus::NeedAdmin => {
+                    if is_elevated() {
+                        (
+                            None,
+                            Some("已以管理员运行，但访问 PawnIO 驱动仍被系统拦截".to_string()),
+                            None,
+                        )
+                    } else {
+                        (
+                            None,
+                            Some("需管理员权限访问 PawnIO 温度传感器".to_string()),
+                            Some("relaunch_admin".to_string()),
+                        )
+                    }
+                }
+                PawnIoStatus::Unsupported => (
                     None,
-                    Some("需管理员权限访问 PawnIO 温度传感器".to_string()),
-                    Some("relaunch_admin".to_string()),
+                    Some("内置 PawnIO 仅支持 AMD Ryzen，可开启 HWiNFO64 共享内存".to_string()),
+                    None,
+                ),
+                PawnIoStatus::LoadFailed => (
+                    None,
+                    Some("PawnIO 传感器模块加载失败，请检查安全策略或改用 HWiNFO64".to_string()),
+                    None,
                 ),
                 PawnIoStatus::Ready => (None, Some("未能解析 CPU 温度传感器".to_string()), None),
             }
@@ -917,10 +989,92 @@ impl TelemetryCollector {
     }
 }
 
+fn parse_hwinfo_header(hdr: &[u8]) -> Option<(usize, usize, usize, usize)> {
+    if hdr.len() < 44 {
+        return None;
+    }
+    let magic = u32::from_le_bytes([hdr[0], hdr[1], hdr[2], hdr[3]]);
+    if magic != 0x53695748 {
+        return None;
+    }
+    // HWiNFO_SENSORS_SHARED_MEM2 (#pragma pack(1)):
+    // 0..4 dwSignature, 4..8 dwVersion, 8..12 dwRevision, 12..20 __time64_t poll_time,
+    // 20..24 dwOffsetOfSensorSection, 24..28 dwSizeOfSensorElement, 28..32 dwNumSensorElements,
+    // 32..36 dwOffsetOfReadingSection, 36..40 dwSizeOfReadingElement, 40..44 dwNumReadingElements.
+    let reading_offset = u32::from_le_bytes([hdr[32], hdr[33], hdr[34], hdr[35]]) as usize;
+    let reading_size = u32::from_le_bytes([hdr[36], hdr[37], hdr[38], hdr[39]]) as usize;
+    let reading_count = u32::from_le_bytes([hdr[40], hdr[41], hdr[42], hdr[43]]) as usize;
+
+    if !(44..=16 * 1024 * 1024).contains(&reading_offset)
+        || reading_count == 0
+        || reading_count > 4096
+        || !(300..=4096).contains(&reading_size)
+    {
+        return None;
+    }
+    let readings_bytes = reading_size.checked_mul(reading_count)?;
+    let total_size = reading_offset.checked_add(readings_bytes)?;
+    if total_size > 32 * 1024 * 1024 {
+        return None;
+    }
+    Some((reading_offset, reading_size, reading_count, total_size))
+}
+
+fn parse_hwinfo_cpu_temp(
+    data: &[u8],
+    reading_offset: usize,
+    reading_size: usize,
+    reading_count: usize,
+) -> Option<u32> {
+    for idx in 0..reading_count {
+        let base = reading_offset.checked_add(idx.checked_mul(reading_size)?)?;
+        let end = base.checked_add(reading_size)?;
+        if end > data.len() {
+            break;
+        }
+        let entry = &data[base..end];
+        let t_reading = u32::from_le_bytes([entry[0], entry[1], entry[2], entry[3]]);
+        if t_reading != 1 {
+            continue;
+        }
+
+        let label_orig = cstr_lossy(&entry[12..140]).trim().to_ascii_lowercase();
+        let label_user = cstr_lossy(&entry[140..268]).trim().to_ascii_lowercase();
+        let matches_cpu_label = |label: &str| {
+            label.contains("tctl/tdie")
+                || label.contains("cpu package")
+                || label.contains("cpu (tctl")
+                || label == "cpu"
+        };
+
+        if (matches_cpu_label(&label_orig) || matches_cpu_label(&label_user)) && entry.len() >= 292
+        {
+            let val = f64::from_le_bytes(entry[284..292].try_into().unwrap_or([0; 8]));
+            if val > 10.0 && val < 120.0 {
+                return Some(val.round() as u32);
+            }
+        }
+    }
+    None
+}
+
+unsafe fn copy_shared_memory_snapshot(ptr: *const u8, len: usize) -> Vec<u8> {
+    let mut snapshot = Vec::with_capacity(len);
+    for i in 0..len {
+        snapshot.push(unsafe { std::ptr::read_volatile(ptr.add(i)) });
+    }
+    snapshot
+}
+
 /// Read CPU temperature from HWiNFO Shared Memory (Global\HWiNFO_SENS_SM2) if available.
 fn read_hwinfo_cpu_temp() -> (Option<u32>, Option<String>) {
     const FILE_MAP_READ: u32 = 0x0004;
+    const SYNCHRONIZE: u32 = 0x0010_0000;
+    const WAIT_OBJECT_0: u32 = 0;
+    const WAIT_ABANDONED: u32 = 0x0000_0080;
+
     let name: Vec<u16> = "Global\\HWiNFO_SENS_SM2\0".encode_utf16().collect();
+    let mutex_name: Vec<u16> = "Global\\HWiNFO_SM2_MUTEX\0".encode_utf16().collect();
 
     unsafe {
         let handle = OpenFileMappingW(FILE_MAP_READ, 0, name.as_ptr());
@@ -931,73 +1085,49 @@ fn read_hwinfo_cpu_temp() -> (Option<u32>, Option<String>) {
             );
         }
 
-        let hdr_ptr = MapViewOfFile(handle, FILE_MAP_READ, 0, 0, 44);
-        if hdr_ptr.is_null() {
-            CloseHandle(handle);
-            return (None, Some("无法映射 HWiNFO 共享内存".to_string()));
-        }
+        let mutex = OpenMutexW(SYNCHRONIZE, 0, mutex_name.as_ptr());
+        let mutex_locked = if !mutex.is_null() {
+            let wait = WaitForSingleObject(mutex, 50);
+            wait == WAIT_OBJECT_0 || wait == WAIT_ABANDONED
+        } else {
+            false
+        };
 
-        let hdr = std::slice::from_raw_parts(hdr_ptr, 44);
-        let magic = u32::from_le_bytes([hdr[0], hdr[1], hdr[2], hdr[3]]);
-        if magic != 0x53695748 {
+        let result = (|| {
+            let hdr_ptr = MapViewOfFile(handle, FILE_MAP_READ, 0, 0, 44);
+            if hdr_ptr.is_null() {
+                return (None, Some("无法映射 HWiNFO 共享内存".to_string()));
+            }
+            let hdr = copy_shared_memory_snapshot(hdr_ptr, 44);
             UnmapViewOfFile(hdr_ptr);
-            CloseHandle(handle);
-            return (None, Some("HWiNFO 共享内存格式不匹配".to_string()));
-        }
 
-        let reading_offset = u32::from_le_bytes([hdr[28], hdr[29], hdr[30], hdr[31]]) as usize;
-        let reading_size = u32::from_le_bytes([hdr[32], hdr[33], hdr[34], hdr[35]]) as usize;
-        let reading_count = u32::from_le_bytes([hdr[36], hdr[37], hdr[38], hdr[39]]) as usize;
+            let Some((reading_offset, reading_size, reading_count, total_size)) =
+                parse_hwinfo_header(&hdr)
+            else {
+                return (None, Some("HWiNFO 共享内存格式不匹配".to_string()));
+            };
 
-        UnmapViewOfFile(hdr_ptr);
-
-        if reading_count == 0 || reading_size < 300 || reading_count > 4096 {
-            CloseHandle(handle);
-            return (None, None);
-        }
-
-        let total_size = reading_offset + reading_size * reading_count;
-        let full_ptr = MapViewOfFile(handle, FILE_MAP_READ, 0, 0, total_size);
-        if full_ptr.is_null() {
-            CloseHandle(handle);
-            return (None, None);
-        }
-
-        let data = std::slice::from_raw_parts(full_ptr, total_size);
-        let mut best_temp: Option<u32> = None;
-
-        for idx in 0..reading_count {
-            let base = reading_offset + idx * reading_size;
-            if base + reading_size > data.len() {
-                break;
+            let full_ptr = MapViewOfFile(handle, FILE_MAP_READ, 0, 0, total_size);
+            if full_ptr.is_null() {
+                return (None, None);
             }
-            let entry = &data[base..base + reading_size];
-            let t_reading = u32::from_le_bytes([entry[0], entry[1], entry[2], entry[3]]);
-            if t_reading != 1 {
-                continue;
-            }
+            let snapshot = copy_shared_memory_snapshot(full_ptr, total_size);
+            UnmapViewOfFile(full_ptr);
 
-            let label_orig = cstr_lossy(&entry[12..140]);
-            let label_user = cstr_lossy(&entry[140..268]);
-            let combined = format!("{label_orig} {label_user}").to_ascii_lowercase();
+            (
+                parse_hwinfo_cpu_temp(&snapshot, reading_offset, reading_size, reading_count),
+                None,
+            )
+        })();
 
-            if (combined.contains("tctl/tdie")
-                || combined.contains("cpu package")
-                || combined.contains("cpu (tctl")
-                || combined == "cpu")
-                && entry.len() >= 292
-            {
-                let val = f64::from_le_bytes(entry[284..292].try_into().unwrap_or([0; 8]));
-                if val > 10.0 && val < 120.0 {
-                    best_temp = Some(val.round() as u32);
-                    break;
-                }
-            }
+        if mutex_locked {
+            ReleaseMutex(mutex);
         }
-
-        UnmapViewOfFile(full_ptr);
+        if !mutex.is_null() {
+            CloseHandle(mutex);
+        }
         CloseHandle(handle);
-        (best_temp, None)
+        result
     }
 }
 
@@ -1162,5 +1292,49 @@ mod tests {
         signal_named_wake_event(&name);
         std::thread::sleep(Duration::from_millis(30));
         assert_eq!(wakes.load(Ordering::SeqCst), 2);
+    }
+
+    #[test]
+    fn hwinfo_sm2_header_parses_8byte_poll_time_offsets_and_exact_cpu_label() {
+        let reading_offset = 1024usize;
+        let reading_size = 316usize;
+        let reading_count = 2usize;
+        let total = reading_offset + reading_size * reading_count;
+        let mut buf = vec![0u8; total];
+
+        // Signature "HWiS" (0x53695748), version 1, revision 1, 8-byte poll_time at 12..20
+        buf[0..4].copy_from_slice(&0x53695748u32.to_le_bytes());
+        buf[4..8].copy_from_slice(&1u32.to_le_bytes());
+        buf[8..12].copy_from_slice(&1u32.to_le_bytes());
+        buf[12..20].copy_from_slice(&1_796_635_800i64.to_le_bytes());
+        // Sensor section metadata at 20..32
+        buf[20..24].copy_from_slice(&44u32.to_le_bytes());
+        buf[24..28].copy_from_slice(&264u32.to_le_bytes());
+        buf[28..32].copy_from_slice(&3u32.to_le_bytes());
+        // Reading section metadata at 32..44
+        buf[32..36].copy_from_slice(&(reading_offset as u32).to_le_bytes());
+        buf[36..40].copy_from_slice(&(reading_size as u32).to_le_bytes());
+        buf[40..44].copy_from_slice(&(reading_count as u32).to_le_bytes());
+
+        let parsed = parse_hwinfo_header(&buf[..44]).expect("valid HWiNFO SM2 header");
+        assert_eq!(parsed, (reading_offset, reading_size, reading_count, total));
+
+        // Reading 0: non-temp reading (type 2 = voltage)
+        buf[reading_offset..reading_offset + 4].copy_from_slice(&2u32.to_le_bytes());
+        // Reading 1: temp reading (type 1) with exact "CPU" label
+        let e1 = reading_offset + reading_size;
+        buf[e1..e1 + 4].copy_from_slice(&1u32.to_le_bytes());
+        buf[e1 + 12..e1 + 15].copy_from_slice(b"CPU");
+        buf[e1 + 140..e1 + 143].copy_from_slice(b"CPU");
+        buf[e1 + 284..e1 + 292].copy_from_slice(&63.6f64.to_le_bytes());
+
+        assert_eq!(
+            parse_hwinfo_cpu_temp(&buf, reading_offset, reading_size, reading_count),
+            Some(64)
+        );
+
+        // Overflowing reading_size must be rejected safely.
+        buf[36..40].copy_from_slice(&u32::MAX.to_le_bytes());
+        assert!(parse_hwinfo_header(&buf[..44]).is_none());
     }
 }

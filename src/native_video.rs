@@ -1,30 +1,44 @@
 //! Video decoding through Windows Media Foundation. No child process or codec executable.
-use image::{DynamicImage, RgbaImage, imageops::FilterType};
+use image::{DynamicImage, RgbaImage};
 use std::sync::atomic::{AtomicBool, Ordering};
+use windows::Win32::Foundation::RPC_E_CHANGED_MODE;
 use windows::Win32::Media::MediaFoundation::*;
 use windows::Win32::System::Com::{COINIT_MULTITHREADED, CoInitializeEx, CoUninitialize};
 use windows::core::{Interface, PCWSTR};
 
 const CANCELLED_ERR: &str = "媒体解码已取消";
 
-struct Runtime;
+struct Runtime {
+    com_initialized: bool,
+}
 impl Runtime {
     unsafe fn start() -> windows::core::Result<Self> {
         unsafe {
-            CoInitializeEx(None, COINIT_MULTITHREADED).ok()?;
+            let hr = CoInitializeEx(None, COINIT_MULTITHREADED);
+            let com_initialized = if hr.is_ok() {
+                true
+            } else if hr == RPC_E_CHANGED_MODE {
+                false
+            } else {
+                return Err(hr.into());
+            };
             if let Err(e) = MFStartup(MF_VERSION, MFSTARTUP_FULL) {
-                CoUninitialize();
+                if com_initialized {
+                    CoUninitialize();
+                }
                 return Err(e);
             }
+            Ok(Self { com_initialized })
         }
-        Ok(Self)
     }
 }
 impl Drop for Runtime {
     fn drop(&mut self) {
         unsafe {
             let _ = MFShutdown();
-            CoUninitialize();
+            if self.com_initialized {
+                CoUninitialize();
+            }
         }
     }
 }
@@ -70,14 +84,64 @@ fn validate_2d_lock(data: *const u8, pitch: i32, source_w: u32) -> windows::core
     Ok(())
 }
 
-unsafe fn copy_2d_rows(
+fn validate_2d_bounds(
+    buffer_start: *const u8,
+    buffer_len: usize,
+    scanline0: *const u8,
+    pitch: i32,
+    source_w: u32,
+    source_h: u32,
+) -> windows::core::Result<()> {
+    validate_2d_lock(scanline0, pitch, source_w)?;
+    if buffer_start.is_null() || source_w == 0 || source_h == 0 || buffer_len == 0 {
+        return Err(invalid_arg_error());
+    }
+    let row_bytes = (source_w as usize)
+        .checked_mul(4)
+        .ok_or_else(invalid_arg_error)?;
+    let abs_pitch = pitch.unsigned_abs() as usize;
+    let span_between_rows = abs_pitch
+        .checked_mul(source_h as usize - 1)
+        .ok_or_else(invalid_arg_error)?;
+    let buf_begin = buffer_start as usize;
+    let buf_end = buf_begin
+        .checked_add(buffer_len)
+        .ok_or_else(invalid_arg_error)?;
+    let first = scanline0 as usize;
+
+    let (min_addr, max_end) = if pitch >= 0 {
+        let last_row = first
+            .checked_add(span_between_rows)
+            .ok_or_else(invalid_arg_error)?;
+        let last_end = last_row
+            .checked_add(row_bytes)
+            .ok_or_else(invalid_arg_error)?;
+        (first, last_end)
+    } else {
+        let lowest_row = first
+            .checked_sub(span_between_rows)
+            .ok_or_else(invalid_arg_error)?;
+        let top_end = first
+            .checked_add(row_bytes)
+            .ok_or_else(invalid_arg_error)?;
+        (lowest_row, top_end)
+    };
+    if min_addr < buf_begin || max_end > buf_end {
+        return Err(invalid_arg_error());
+    }
+    Ok(())
+}
+
+unsafe fn copy_2d_rows_bounded(
+    buffer_start: *const u8,
+    buffer_len: usize,
     data: *const u8,
     pitch: i32,
     source_w: u32,
     source_h: u32,
     rgba: &mut [u8],
 ) -> windows::core::Result<()> {
-    validate_2d_lock(data, pitch, source_w)?;
+    validate_2d_bounds(buffer_start, buffer_len, data, pitch, source_w, source_h)?;
     let row_bytes = (source_w as usize)
         .checked_mul(4)
         .ok_or_else(invalid_arg_error)?;
@@ -87,7 +151,7 @@ unsafe fn copy_2d_rows(
     if rgba.len() < total_bytes {
         return Err(invalid_arg_error());
     }
-    // Lock2D returns the top scanline, with a signed stride (including bottom-up images).
+    // Lock2DSize returns the top scanline, with a signed stride (including bottom-up images).
     for y in 0..source_h as usize {
         let offset = (y as isize)
             .checked_mul(pitch as isize)
@@ -339,20 +403,46 @@ unsafe fn decode_inner(
         if flags & MF_SOURCE_READERF_CURRENTMEDIATYPECHANGED.0 as u32 != 0 {
             format = unsafe { query_video_format(&reader, video)? };
         }
-        let Some(sample) = sample else { continue };
-        let elapsed = timestamp - *origin.get_or_insert(timestamp);
+        let Some(sample) = sample else {
+            if flags & MF_SOURCE_READERF_STREAMTICK.0 as u32 != 0 && origin.is_some() {
+                next = timestamp.saturating_sub(origin.unwrap_or(timestamp));
+            }
+            continue;
+        };
+        let elapsed = timestamp.saturating_sub(*origin.get_or_insert(timestamp));
         if elapsed < next {
             continue;
+        }
+        // Guard against VFR timestamp discontinuities: resync instead of cloning one frame to fill the cache.
+        if elapsed.saturating_sub(next) > 10_000_000 {
+            next = elapsed;
         }
         let (source_w, source_h, stride) = (format.width, format.height, format.stride);
         let buffer = unsafe { sample.ConvertToContiguousBuffer()? };
         let mut rgba = vec![0u8; (source_w * source_h * 4) as usize];
-        if let Ok(two_d) = buffer.cast::<IMF2DBuffer>() {
-            let (mut data, mut pitch) = (std::ptr::null_mut(), 0);
+        if let Ok(two_d) = buffer.cast::<IMF2DBuffer2>() {
+            let (mut data, mut pitch, mut buf_start, mut buf_len) =
+                (std::ptr::null_mut(), 0, std::ptr::null_mut(), 0);
             unsafe {
-                two_d.Lock2D(&mut data, &mut pitch)?;
+                two_d.Lock2DSize(
+                    MF2DBuffer_LockFlags_Read,
+                    &mut data,
+                    &mut pitch,
+                    &mut buf_start,
+                    &mut buf_len,
+                )?;
             }
-            let copy_result = unsafe { copy_2d_rows(data, pitch, source_w, source_h, &mut rgba) };
+            let copy_result = unsafe {
+                copy_2d_rows_bounded(
+                    buf_start,
+                    buf_len as usize,
+                    data,
+                    pitch,
+                    source_w,
+                    source_h,
+                    &mut rgba,
+                )
+            };
             let unlock_result = unsafe { two_d.Unlock2D() };
             copy_result?;
             unlock_result?;
@@ -374,17 +464,26 @@ unsafe fn decode_inner(
         }
         let rgba_image =
             RgbaImage::from_raw(source_w, source_h, rgba).ok_or_else(invalid_arg_error)?;
-        let image = DynamicImage::ImageRgba8(rgba_image)
-            .resize_to_fill(width, height, FilterType::Triangle)
-            .to_rgb8();
-        let frame: Vec<u16> = image
-            .pixels()
-            .map(|p| ((p[0] as u16 & 248) << 8) | ((p[1] as u16 & 252) << 3) | (p[2] as u16 >> 3))
-            .collect();
-        // Resample to a fixed presentation cadence without dropping every second 24/30fps sample.
-        while next <= elapsed && frames.len() < limit {
-            frames.push(frame.clone());
+        let frame = crate::compositor::resize_cover_to_rgb565(
+            &DynamicImage::ImageRgba8(rgba_image),
+            width,
+            height,
+        );
+        // Resample to a fixed presentation cadence without dropping every second 24/30fps sample,
+        // capping repeats per sample so VFR stalls never flood the frame budget.
+        let mut repeats = 0usize;
+        while next <= elapsed && frames.len() < limit && repeats < 8 {
             next += interval;
+            repeats += 1;
+            if next <= elapsed && frames.len() + 1 < limit && repeats < 8 {
+                frames.push(frame.clone());
+            } else {
+                frames.push(frame);
+                break;
+            }
+        }
+        if next <= elapsed {
+            next = elapsed.saturating_add(interval);
         }
     }
     if frames.is_empty() {
@@ -417,18 +516,54 @@ mod tests {
             11, 12, 13, 14, 15, 16, 17, 18, 88, 88, 88, 88, // row B
         ];
         let mut top_down = vec![0u8; 16];
-        unsafe { copy_2d_rows(src.as_ptr(), 12, 2, 2, &mut top_down).unwrap() };
+        unsafe {
+            copy_2d_rows_bounded(src.as_ptr(), src.len(), src.as_ptr(), 12, 2, 2, &mut top_down)
+                .unwrap()
+        };
         assert_eq!(
             top_down,
             [1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 14, 15, 16, 17, 18]
         );
 
         let mut bottom_up = vec![0u8; 16];
-        // Lock2D returns pointer to the top scanline (row B at offset 12), stepping backward by -12.
-        unsafe { copy_2d_rows(src.as_ptr().add(12), -12, 2, 2, &mut bottom_up).unwrap() };
+        // Lock2DSize returns pointer to the top scanline (row B at offset 12), stepping backward by -12.
+        unsafe {
+            copy_2d_rows_bounded(
+                src.as_ptr(),
+                src.len(),
+                src.as_ptr().add(12),
+                -12,
+                2,
+                2,
+                &mut bottom_up,
+            )
+            .unwrap()
+        };
         assert_eq!(
             bottom_up,
             [11, 12, 13, 14, 15, 16, 17, 18, 1, 2, 3, 4, 5, 6, 7, 8]
+        );
+
+        // Out-of-bounds buffer length must be rejected safely for both positive and negative pitch.
+        assert!(
+            unsafe {
+                copy_2d_rows_bounded(src.as_ptr(), 16, src.as_ptr(), 12, 2, 2, &mut top_down)
+            }
+            .is_err()
+        );
+        assert!(
+            unsafe {
+                copy_2d_rows_bounded(
+                    src.as_ptr().add(4),
+                    src.len() - 4,
+                    src.as_ptr().add(12),
+                    -12,
+                    2,
+                    2,
+                    &mut bottom_up,
+                )
+            }
+            .is_err()
         );
     }
 

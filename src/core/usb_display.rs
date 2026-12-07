@@ -37,6 +37,57 @@ enum Link {
     Ms(crate::ms9132::Session),
 }
 
+#[derive(Debug)]
+struct PushError {
+    message: String,
+    disconnected: bool,
+}
+
+impl PushError {
+    fn from_usb(prefix: &str, err: UsbError) -> Self {
+        Self {
+            disconnected: matches!(err, UsbError::NoDevice | UsbError::NotFound),
+            message: format!("{prefix}: {err}"),
+        }
+    }
+}
+
+fn write_bulk_chunks<F>(data: &[u8], mut write_fn: F) -> Result<(), UsbError>
+where
+    F: FnMut(&[u8]) -> Result<usize, UsbError>,
+{
+    let mut offset = 0;
+    while offset < data.len() {
+        let end = (offset + CHUNK_SIZE).min(data.len());
+        let chunk = &data[offset..end];
+        let written = write_fn(chunk)?;
+        if written == 0 || written > chunk.len() {
+            return Err(UsbError::Io);
+        }
+        offset += written;
+
+        if (written == chunk.len() || offset == data.len()) && written.is_multiple_of(4096) {
+            write_fn(&[])?;
+        }
+    }
+    Ok(())
+}
+
+#[derive(Debug, Default)]
+pub struct KeepAliveReport {
+    pub recovered: Vec<String>,
+    pub error: Option<String>,
+}
+
+impl KeepAliveReport {
+    pub fn into_result(self) -> Result<Vec<String>, String> {
+        match self.error {
+            None => Ok(self.recovered),
+            Some(err) => Err(err),
+        }
+    }
+}
+
 pub struct UsbDisplay {
     link: Option<Link>,
     transfer_errors: BTreeMap<String, (u32, String)>,
@@ -178,7 +229,7 @@ impl UsbDisplay {
             if let Err(e) = self.send_cmd_v2(0x1003, &0x00012345u32.to_le_bytes()) {
                 self.drain_in();
                 if let Err(e2) = self.send_cmd_v2(0x1003, &0x00012345u32.to_le_bytes()) {
-                    let msg = format!("设备握手失败: {e2} ({e})");
+                    let msg = format!("设备握手失败: {} ({})", e2.message, e.message);
                     self.last_error = Some(msg.clone());
                     self.disconnect();
                     return Err(msg);
@@ -208,15 +259,36 @@ impl UsbDisplay {
     }
 
     /// Keep static MS9132 images alive without retransmitting every frame.
-    pub fn keep_alive(&mut self) -> Result<(), String> {
-        if let Some(Link::Ms(session)) = self.link.as_mut()
-            && let Err(err) = session.keep_alive()
-        {
-            self.last_error = Some(err.clone());
-            self.disconnect();
-            return Err(err);
+    pub fn keep_alive(&mut self) -> KeepAliveReport {
+        if let Some(Link::Ms(session)) = self.link.as_mut() {
+            match session.keep_alive() {
+                crate::ms9132::KeepAliveOutcome::Ok { recovered } => {
+                    if self.transfer_errors.is_empty() {
+                        self.last_error = None;
+                    }
+                    return KeepAliveReport {
+                        recovered,
+                        error: None,
+                    };
+                }
+                crate::ms9132::KeepAliveOutcome::TransientError { error, recovered } => {
+                    self.last_error = Some(error.clone());
+                    return KeepAliveReport {
+                        recovered,
+                        error: Some(error),
+                    };
+                }
+                crate::ms9132::KeepAliveOutcome::FatalDisconnect(err) => {
+                    self.last_error = Some(err.clone());
+                    self.disconnect();
+                    return KeepAliveReport {
+                        recovered: Vec::new(),
+                        error: Some(err),
+                    };
+                }
+            }
         }
-        Ok(())
+        KeepAliveReport::default()
     }
 
     fn a005(&self) -> Option<(&DeviceHandle<Context>, u8, u8)> {
@@ -249,57 +321,63 @@ impl UsbDisplay {
     fn write_bulk(&self, data: &[u8]) -> Result<(), UsbError> {
         let (handle, ep_out, _) = self.a005().ok_or(UsbError::NoDevice)?;
         let timeout = Duration::from_secs(2);
-        let mut offset = 0;
-
-        while offset < data.len() {
-            let end = (offset + CHUNK_SIZE).min(data.len());
-            let chunk = &data[offset..end];
-            handle.write_bulk(ep_out, chunk, timeout)?;
-
-            if chunk.len().is_multiple_of(4096) {
-                let _ = handle.write_bulk(ep_out, &[], timeout);
-            }
-            offset = end;
-        }
-        Ok(())
+        write_bulk_chunks(data, |buf| handle.write_bulk(ep_out, buf, timeout))
     }
 
-    fn send_cmd_v2(&self, cmd: u16, payload: &[u8]) -> Result<Vec<u8>, String> {
-        let (handle, _, ep_in) = self.a005().ok_or("设备未连接")?;
+    fn send_cmd_v2(&self, cmd: u16, payload: &[u8]) -> Result<Vec<u8>, PushError> {
+        let (handle, _, ep_in) = self.a005().ok_or_else(|| PushError {
+            message: "设备未连接".to_string(),
+            disconnected: true,
+        })?;
         let mut pkt = Vec::with_capacity(6 + payload.len());
         pkt.extend_from_slice(&cmd.to_le_bytes());
         pkt.extend_from_slice(&(payload.len() as u32).to_le_bytes());
         pkt.extend_from_slice(payload);
 
         self.write_bulk(&pkt)
-            .map_err(|e| format!("命令写入失败: {e}"))?;
+            .map_err(|e| PushError::from_usb("命令写入失败", e))?;
 
         let mut resp = [0u8; 512];
         let n = handle
             .read_bulk(ep_in, &mut resp, Duration::from_secs(2))
-            .map_err(|e| format!("命令响应失败: {e}"))?;
+            .map_err(|e| PushError::from_usb("命令响应失败", e))?;
 
         if n < 2 {
-            return Err("设备响应包过短".to_string());
+            return Err(PushError {
+                message: "设备响应包过短".to_string(),
+                disconnected: false,
+            });
         }
         let resp_cmd = u16::from_le_bytes([resp[0], resp[1]]);
         if resp_cmd != (cmd | 0x8000) {
-            return Err(format!("响应指令不匹配: {resp_cmd:#06x}"));
+            return Err(PushError {
+                message: format!("响应指令不匹配: {resp_cmd:#06x}"),
+                disconnected: false,
+            });
         }
         Ok(resp[..n].to_vec())
     }
 
-    fn push_attempt(&mut self, target: &str, frame_rgb565: &[u8]) -> Result<(), String> {
+    fn push_attempt(&mut self, target: &str, frame_rgb565: &[u8]) -> Result<(), PushError> {
         if matches!(self.link, Some(Link::Ms(_))) {
             return match self.link.as_mut() {
-                Some(Link::Ms(session)) => session.push(target, frame_rgb565),
-                _ => Err("设备未连接".to_string()),
+                Some(Link::Ms(session)) => session.push(target, frame_rgb565).map_err(|message| {
+                    let disconnected = crate::ms9132::is_disconnect_error(&message);
+                    PushError {
+                        message,
+                        disconnected,
+                    }
+                }),
+                _ => Err(PushError {
+                    message: "设备未连接".to_string(),
+                    disconnected: true,
+                }),
             };
         }
         let len_bytes = (frame_rgb565.len() as u32).to_le_bytes();
         self.send_cmd_v2(0x1001, &len_bytes)?;
         self.write_bulk(frame_rgb565)
-            .map_err(|e| format!("像素传输失败: {e}"))
+            .map_err(|e| PushError::from_usb("像素传输失败", e))
     }
 
     fn recover(&mut self, target: &str) {
@@ -354,11 +432,19 @@ impl UsbDisplay {
                 Ok(())
             }
             Err(first_err) => {
-                eprintln!("USB frame error {target}: {first_err}");
-                self.recover(target);
-                if self.push_attempt(target, frame_rgb565).is_ok() {
-                    self.clear_transfer_error(target);
-                    return Ok(());
+                eprintln!("USB frame error {target}: {}", first_err.message);
+                let mut disconnected = first_err.disconnected;
+                if !disconnected {
+                    self.recover(target);
+                    match self.push_attempt(target, frame_rgb565) {
+                        Ok(()) => {
+                            self.clear_transfer_error(target);
+                            return Ok(());
+                        }
+                        Err(retry_err) => {
+                            disconnected |= retry_err.disconnected;
+                        }
+                    }
                 }
 
                 let error = self
@@ -366,14 +452,14 @@ impl UsbDisplay {
                     .entry(target.into())
                     .or_insert((0, String::new()));
                 error.0 += 1;
-                error.1 = format!("{}: {first_err}", screen.name);
+                error.1 = format!("{}: {}", screen.name, first_err.message);
                 let count = error.0;
                 self.last_error = Some(error.1.clone());
-                if count >= 3 || first_err.contains("NoDevice") {
-                    self.last_error = Some(first_err.clone());
+                if count >= 3 || disconnected {
+                    self.last_error = Some(first_err.message.clone());
                     self.disconnect();
                 }
-                Err(first_err)
+                Err(first_err.message)
             }
         }
     }
@@ -394,6 +480,48 @@ mod tests {
         usb.clear_transfer_error("first");
         assert!(usb.transfer_errors.is_empty());
         assert!(usb.status().error.is_none());
+    }
+
+    #[test]
+    fn write_bulk_chunks_resumes_partial_writes_and_propagates_zlp_errors() {
+        let payload: Vec<u8> = (0..8192u32).map(|i| (i & 0xFF) as u8).collect();
+        let mut received = Vec::new();
+        let mut zlp_count = 0usize;
+        let mut step = 0usize;
+
+        write_bulk_chunks(&payload, |buf| {
+            if buf.is_empty() {
+                zlp_count += 1;
+                return Ok(0);
+            }
+            step += 1;
+            let take = if step == 1 { 3000 } else { buf.len() };
+            received.extend_from_slice(&buf[..take]);
+            Ok(take)
+        })
+        .expect("partial write must continue until full payload is sent");
+        assert_eq!(received, payload);
+        assert_eq!(zlp_count, 0, "final transfer 5192 is not a multiple of 4096");
+
+        // Zero-byte transfer must fail instead of looping infinitely.
+        let err = write_bulk_chunks(&payload[..16], |_| Ok(0)).unwrap_err();
+        assert_eq!(err, UsbError::Io);
+
+        // ZLP error on 4096-byte boundary must propagate instead of being swallowed.
+        let err = write_bulk_chunks(&payload[..4096], |buf| {
+            if buf.is_empty() {
+                Err(UsbError::Timeout)
+            } else {
+                Ok(buf.len())
+            }
+        })
+        .unwrap_err();
+        assert_eq!(err, UsbError::Timeout);
+
+        // Structured disconnect classification must catch rusb::Error::NoDevice directly.
+        let push_err = PushError::from_usb("像素传输失败", UsbError::NoDevice);
+        assert!(push_err.disconnected);
+        assert!(!push_err.message.contains("NoDevice"));
     }
 
     #[test]
@@ -425,7 +553,9 @@ mod tests {
         println!("Checking static keep-alive...");
         for _ in 0..12 {
             std::thread::sleep(Duration::from_millis(180));
-            usb.keep_alive().expect("static keep-alive failed");
+            usb.keep_alive()
+                .into_result()
+                .expect("static keep-alive failed");
         }
         for (target, frame) in &frames {
             usb.push_frame(&target.id, frame)

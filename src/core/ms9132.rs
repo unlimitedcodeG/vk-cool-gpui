@@ -428,6 +428,7 @@ impl Bulk {
             primed: false,
             last_alive: Instant::now(),
             last_output_enable: Instant::now(),
+            keepalive_errors: 0,
         })
     }
 }
@@ -441,6 +442,7 @@ struct Panel {
     primed: bool,
     last_alive: Instant,
     last_output_enable: Instant,
+    keepalive_errors: u8,
 }
 
 impl Panel {
@@ -503,6 +505,7 @@ impl Panel {
                 self.frame.len()
             );
         }
+        self.keepalive_errors = 0;
         self.keep_alive()
     }
 
@@ -514,13 +517,18 @@ impl Panel {
         Ok(())
     }
 
+    fn probe_alive(&mut self) -> Result<(), String> {
+        self.bulk
+            .report([0xB5, 0, 0x32, 0, 0, 0, 0, 0], true, false)?;
+        self.last_alive = Instant::now();
+        Ok(())
+    }
+
     fn keep_alive(&mut self) -> Result<(), String> {
         // Initial media decoding can take seconds. The gate needs status
         // traffic even before the very first pixel frame has been submitted.
         if self.last_alive.elapsed() >= KEEP_ALIVE {
-            self.bulk
-                .report([0xB5, 0, 0x32, 0, 0, 0, 0, 0], true, false)?;
-            self.last_alive = Instant::now();
+            self.probe_alive()?;
         }
         // The panel can silently disable video after an idle interval while
         // USB still answers. Reassert the idempotent output-on commands.
@@ -543,6 +551,51 @@ impl Panel {
         }
         self.last_alive = Instant::now();
         Ok(())
+    }
+}
+
+pub enum KeepAliveOutcome {
+    Ok { recovered: Vec<String> },
+    TransientError { error: String, recovered: Vec<String> },
+    FatalDisconnect(String),
+}
+
+impl KeepAliveOutcome {
+    pub fn into_result(self) -> Result<(), String> {
+        match self {
+            Self::Ok { .. } => Ok(()),
+            Self::TransientError { error, .. } | Self::FatalDisconnect(error) => Err(error),
+        }
+    }
+}
+
+pub fn is_disconnect_error(err: &str) -> bool {
+    let lower = err.to_ascii_lowercase();
+    lower.contains("nodevice")
+        || lower.contains("no such device")
+        || lower.contains("not connected")
+        || lower.contains("device does not exist")
+        || lower.contains("disconnected")
+        || lower.contains("enodev")
+        || lower.contains("1167")
+}
+
+fn deduplicate_panel_ids(ids: &mut [String]) {
+    let mut used = std::collections::HashSet::with_capacity(ids.len());
+    for id in ids.iter_mut() {
+        if used.insert(id.clone()) {
+            continue;
+        }
+        let base = id.clone();
+        let mut suffix = 2usize;
+        loop {
+            let candidate = format!("{base}#{suffix}");
+            if used.insert(candidate.clone()) {
+                *id = candidate;
+                break;
+            }
+            suffix += 1;
+        }
     }
 }
 
@@ -589,11 +642,44 @@ impl Session {
         }
         panel.push(rgb565)
     }
-    pub fn keep_alive(&mut self) -> Result<(), String> {
+    pub fn keep_alive(&mut self) -> KeepAliveOutcome {
+        let mut first_err: Option<String> = None;
+        let mut recovered = Vec::new();
+        let mut fatal = false;
+        let mut failed_panels = 0usize;
+        let total = self.panels.len();
+
         for panel in &mut self.panels {
-            panel.keep_alive()?;
+            match panel.keep_alive() {
+                Ok(()) => {
+                    panel.keepalive_errors = 0;
+                }
+                Err(err) => {
+                    // Actively probe the control read channel after recover(); calling keep_alive()
+                    // directly would be a no-op because recover() resets last_alive and primed.
+                    let ok_after_recover = panel.recover().is_ok() && panel.probe_alive().is_ok();
+                    if ok_after_recover {
+                        panel.keepalive_errors = 0;
+                        recovered.push(panel.id.clone());
+                        continue;
+                    }
+                    panel.keepalive_errors = panel.keepalive_errors.saturating_add(1);
+                    failed_panels += 1;
+                    if is_disconnect_error(&err) || panel.keepalive_errors >= 3 {
+                        fatal = true;
+                    }
+                    if first_err.is_none() {
+                        first_err = Some(err);
+                    }
+                }
+            }
         }
-        Ok(())
+
+        match first_err {
+            None => KeepAliveOutcome::Ok { recovered },
+            Some(err) if fatal || failed_panels >= total => KeepAliveOutcome::FatalDisconnect(err),
+            Some(error) => KeepAliveOutcome::TransientError { error, recovered },
+        }
     }
     pub fn recover(&mut self, target: &str) -> Result<(), String> {
         self.panels
@@ -607,6 +693,13 @@ impl Session {
 fn open_bulks() -> Result<Vec<Bulk>, String> {
     let api = libusb()?;
     let mut bulks = Vec::new();
+    let mut first_err: Option<String> = None;
+    let mut record_err = |msg: String| {
+        eprintln!("MS9132 open skipped device: {msg}");
+        if first_err.is_none() {
+            first_err = Some(msg);
+        }
+    };
     unsafe {
         (api.init)();
         if (api.find_busses)() < 0 || (api.find_devices)() < 0 {
@@ -623,10 +716,12 @@ fn open_bulks() -> Result<Vec<Bulk>, String> {
                     let label = String::from_utf8_lossy(&raw[..end]).into_owned();
                     let handle = (api.open)(device);
                     if handle.is_null() {
-                        return Err(format!(
+                        record_err(format!(
                             "打开 MS9132 {label} 失败: {}，请退出其他控制软件",
                             usb_error(api)
                         ));
+                        device = (*device).next;
+                        continue;
                     }
                     let mut bulk = Bulk {
                         handle,
@@ -646,20 +741,33 @@ fn open_bulks() -> Result<Vec<Bulk>, String> {
                         config.len() as i32,
                     );
                     if n < 9 || n as usize > config.len() {
-                        return Err(format!("读取 MS9132 配置失败: {n} {}", usb_error(api)));
+                        record_err(format!("读取 MS9132 配置失败: {n} {}", usb_error(api)));
+                        device = (*device).next;
+                        continue;
                     }
-                    bulk.endpoint = parse_video_endpoint(&config[..n as usize])?;
+                    match parse_video_endpoint(&config[..n as usize]) {
+                        Ok(ep) => bulk.endpoint = ep,
+                        Err(err) => {
+                            record_err(err);
+                            device = (*device).next;
+                            continue;
+                        }
+                    }
                     let result = (api.claim)(handle, bulk.endpoint.iface);
                     if result < 0 {
-                        return Err(format!(
+                        record_err(format!(
                             "占用 MS9132 视频接口失败: {}，请退出其他控制软件",
                             usb_error(api)
                         ));
+                        device = (*device).next;
+                        continue;
                     }
                     bulk.claimed = true;
                     let result = (api.clear_halt)(handle, bulk.endpoint.address as u32);
                     if result < 0 {
-                        return Err(format!("重置 MS9132 像素端点失败: {}", usb_error(api)));
+                        record_err(format!("重置 MS9132 像素端点失败: {}", usb_error(api)));
+                        device = (*device).next;
+                        continue;
                     }
                     bulks.push(bulk);
                 }
@@ -669,16 +777,35 @@ fn open_bulks() -> Result<Vec<Bulk>, String> {
         }
     }
     if bulks.is_empty() {
-        return Err("未找到 MS9132 屏幕 (345F:9132)，请检查连接和视频接口驱动".into());
+        return Err(first_err.unwrap_or_else(|| {
+            "未找到 MS9132 屏幕 (345F:9132)，请检查连接和视频接口驱动".into()
+        }));
     }
     Ok(bulks)
 }
 
 pub fn open() -> Result<Session, String> {
-    let panels = open_bulks()?
-        .into_iter()
-        .map(Bulk::initialize)
-        .collect::<Result<Vec<_>, _>>()?;
+    let mut panels = Vec::new();
+    let mut first_err: Option<String> = None;
+    for bulk in open_bulks()? {
+        match bulk.initialize() {
+            Ok(panel) => panels.push(panel),
+            Err(err) => {
+                eprintln!("MS9132 panel init skipped: {err}");
+                if first_err.is_none() {
+                    first_err = Some(err);
+                }
+            }
+        }
+    }
+    if panels.is_empty() {
+        return Err(first_err.unwrap_or_else(|| "MS9132 面板初始化失败".into()));
+    }
+    let mut ids: Vec<String> = panels.iter().map(|p| p.id.clone()).collect();
+    deduplicate_panel_ids(&mut ids);
+    for (panel, id) in panels.iter_mut().zip(ids) {
+        panel.id = id;
+    }
     Ok(Session { panels })
 }
 
@@ -833,7 +960,7 @@ mod tests {
         let prepared =
             crate::compositor::RenderSet::prepare_with_maintenance(&cfg, &targets, &cancel, || {
                 maintenance_ticks += 1;
-                session.keep_alive()
+                session.keep_alive().into_result()
             })
             .expect("decode current per-panel media");
         assert!(
@@ -848,7 +975,7 @@ mod tests {
         );
         for index in 0..60 {
             let started = Instant::now();
-            session.keep_alive().expect("keep alive");
+            session.keep_alive().into_result().expect("keep alive");
             if index == 20 {
                 let target = targets
                     .iter()
@@ -1007,5 +1134,35 @@ mod tests {
             .unwrap();
         assert_eq!(ok2, 42);
         assert_eq!(attempts, 3);
+    }
+
+    #[test]
+    fn duplicate_ms9132_serials_are_disambiguated_preserving_first_id() {
+        let mut ids = vec![
+            "ms9132:MCVK0480*0480".to_string(),
+            "ms9132:MCVK0480*0480".to_string(),
+            "ms9132:MCVK0480*0480#2".to_string(),
+            "ms9132:MCVK0480*0480".to_string(),
+        ];
+        deduplicate_panel_ids(&mut ids);
+        assert_eq!(
+            ids,
+            vec![
+                "ms9132:MCVK0480*0480",
+                "ms9132:MCVK0480*0480#2",
+                "ms9132:MCVK0480*0480#2#2",
+                "ms9132:MCVK0480*0480#3",
+            ]
+        );
+    }
+
+    #[test]
+    fn disconnect_error_classifier_matches_rusb_and_libusb0_messages() {
+        assert!(is_disconnect_error(
+            "像素传输失败: No such device (it may have been disconnected)"
+        ));
+        assert!(is_disconnect_error("NoDevice"));
+        assert!(is_disconnect_error("win32 error 1167: device is not connected"));
+        assert!(!is_disconnect_error("Operation timed out"));
     }
 }

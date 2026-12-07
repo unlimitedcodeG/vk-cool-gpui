@@ -404,18 +404,24 @@ fn hud_with_ops(
                 );
             }
         } else if tall {
-            let ch = 142.0 * s;
-            let y = if builtin {
-                h * 0.52 + index as f32 * (ch + 14.0 * s)
+            let has_footer = (!builtin && cfg.show_clock) || cfg.show_ram_usage;
+            let footer_reserve = if has_footer {
+                pad + 30.0 * s + 8.0 * s
             } else {
-                pad + index as f32 * (ch + 14.0 * s)
+                pad
             };
-            c.rect(pad, y, w - 2.0 * pad, ch, 12.0 * s, card);
+            let start_y = if builtin { h * 0.52 } else { pad };
+            let gap = (14.0 * s).min(((h - start_y - footer_reserve) * 0.08).max(4.0));
+            let avail_for_two = (h - start_y - footer_reserve - gap).max(40.0);
+            let ch = (142.0 * s).min(avail_for_two / 2.0);
+            let card_scale = (ch / (142.0 * s)).min(1.0);
+            let y = start_y + index as f32 * (ch + gap);
+            c.rect(pad, y, w - 2.0 * pad, ch, 12.0 * s * card_scale, card);
             c.text(
                 title,
                 pad + 16.0 * s,
-                y + 12.0 * s,
-                18.0 * s,
+                y + 12.0 * s * card_scale,
+                (18.0 * s * card_scale).max(11.0),
                 w - 4.0 * pad,
                 color,
                 false,
@@ -424,8 +430,8 @@ fn hud_with_ops(
                 c.text(
                     line,
                     pad + 16.0 * s,
-                    y + (42.0 + i as f32 * 23.0) * s,
-                    19.0 * s,
+                    y + (42.0 + i as f32 * 23.0) * s * card_scale,
+                    (19.0 * s * card_scale).max(11.0),
                     w - 4.0 * pad,
                     fg,
                     false,
@@ -575,6 +581,58 @@ fn hud_with_ops(
             w - 4.0 * pad,
             accent,
             true,
+        );
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn portrait_272x480_tall_hud_fits_above_ram_footer_without_overflow() {
+        let cfg = DisplayConfig {
+            show_cpu_temp: true,
+            show_cpu_usage: true,
+            show_cpu_power: true,
+            show_cpu_freq: true,
+            show_gpu_temp: true,
+            show_gpu_usage: true,
+            show_gpu_power: true,
+            show_gpu_freq: true,
+            show_ram_usage: true,
+            show_clock: true,
+            ..Default::default()
+        };
+        let t = crate::engine::fixture_telemetry();
+
+        let (width, height) = (272u32, 480u32);
+        let mut pixels = background(BuiltinTheme::Glacier, width, height);
+        let mut ops = Vec::new();
+        record_hud(&mut pixels, width, height, None, &cfg, &t, &mut ops);
+        // Verify recorded card pixels exist above the footer band and GPU card never overlaps RAM bar.
+        let s = 272.0f32 / 320.0;
+        let pad = 12.0 * s;
+        let footer_top = (480.0 - pad - 30.0 * s) as u32;
+        let gpu_start_y = 340u32;
+        let has_gpu_card_pixels = ops.iter().any(|op| {
+            let y = match *op {
+                PaintOp::Fill { index, .. } | PaintOp::Blend { index, .. } => index / width,
+            };
+            y >= gpu_start_y && y < footer_top - 4
+        });
+        assert!(has_gpu_card_pixels, "expected GPU card pixels above footer");
+        // Ensure gap between GPU card bottom and RAM footer top has no card pixels.
+        let gap_y = footer_top - 3;
+        let overlap_in_gap = ops.iter().any(|op| {
+            let y = match *op {
+                PaintOp::Fill { index, .. } | PaintOp::Blend { index, .. } => index / width,
+            };
+            y == gap_y
+        });
+        assert!(
+            !overlap_in_gap,
+            "GPU card must not overflow into the gap above RAM footer (y={gap_y})"
         );
     }
 }

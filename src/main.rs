@@ -25,10 +25,10 @@ fn main() {
     if !telemetry::acquire_single_instance_mutex() {
         return;
     }
-    let fixed = args.iter().any(|a| a == "--fixed-telemetry");
-    let engine = Engine::start(vk_cool_gpui::engine::load_config(), fixed);
     let wake = Arc::new(AtomicBool::new(false));
     let wake_event = wake.clone();
+    // Register the wake event listener immediately after acquiring the single-instance mutex,
+    // before config disk probes or engine startup, so a concurrent second launch never misses it.
     telemetry::spawn_wake_event_listener(move || wake_event.store(true, Ordering::Relaxed));
     let tray_wake = wake.clone();
     tray_icon::TrayIconEvent::set_event_handler(Some(move |event| {
@@ -36,6 +36,8 @@ fn main() {
             tray_wake.store(true, Ordering::Relaxed);
         }
     }));
+    let fixed = args.iter().any(|a| a == "--fixed-telemetry");
+    let engine = Engine::start(vk_cool_gpui::engine::load_config(), fixed);
     let deadline = args
         .windows(2)
         .find(|a| a[0] == "--duration-ms")
@@ -43,18 +45,22 @@ fn main() {
         .map(|ms| Instant::now() + Duration::from_millis(ms));
     let cycle_test = args.iter().any(|a| a == "--cycle-test");
     let mut background_mode = args.iter().any(|a| a == "--hidden" || a == "--silent");
+    let mut foreground_on_open = false;
     let mut windows_opened = 0;
     loop {
         if background_mode {
             match background::run(&engine, &wake, deadline, cycle_test) {
                 background::Action::Quit => break,
-                background::Action::Show => {}
+                background::Action::Show => {
+                    foreground_on_open = true;
+                }
             }
         }
         let requested = Arc::new(AtomicBool::new(false));
         let next = requested.clone();
         let ui_engine = engine.clone();
         let ui_wake = wake.clone();
+        let should_foreground = std::mem::take(&mut foreground_on_open);
         let ui_args = args
             .iter()
             .filter(|a| a.as_str() != "--hidden" && a.as_str() != "--silent")
@@ -83,7 +89,17 @@ fn main() {
                 ..Default::default()
             };
             open_window(options, cx, move |window, cx| {
-                cx.new(|cx| ui::NativeApp::new(ui_engine, window, cx, &ui_args, ui_wake, next))
+                cx.new(|cx| {
+                    ui::NativeApp::new(
+                        ui_engine,
+                        window,
+                        cx,
+                        &ui_args,
+                        ui_wake,
+                        next,
+                        should_foreground,
+                    )
+                })
             })
             .expect("open native window");
         });
